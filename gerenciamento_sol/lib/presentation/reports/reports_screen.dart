@@ -2,16 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gerenciamento_sol/providers.dart';
 import 'package:intl/intl.dart';
+import 'package:fl_chart/fl_chart.dart';
 
 class ReportsScreen extends ConsumerWidget {
   const ReportsScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final categoryMixAsync = ref.watch(categoryMixProvider);
     final selectedYear = ref.watch(selectedYearProvider);
     final selectedMonth = ref.watch(selectedMonthProvider);
     final opportunitiesAsync = ref.watch(opportunityProvider);
-
     final dateToFormat = DateTime(selectedYear, selectedMonth);
     final formatadorDeMes = DateFormat('MMMM de yyyy', 'pt_BR');
     final mesFormatado = formatadorDeMes.format(dateToFormat);
@@ -24,6 +25,40 @@ class ReportsScreen extends ConsumerWidget {
       body: Column(
         children: [
           _buildDateNavigator(context, ref, selectedYear, selectedMonth, mesFormatado),
+
+          const Divider(),
+
+          categoryMixAsync.when(
+            data: (data) => data.isEmpty 
+              ? const SizedBox.shrink() 
+              : Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  child: SizedBox(
+                    height: 200,
+                    child: PieChart(
+                      PieChartData(
+                        sectionsSpace: 2,
+                        centerSpaceRadius: 40,
+                        sections: data.map((item) {
+                          return PieChartSectionData(
+                            color: _getCategoryColor(item['categoria'] ?? ''),
+                            value: (item['qtd_comprada'] as num).toDouble(),
+                            title: '${item['qtd_comprada']}',
+                            radius: 50,
+                            titleStyle: const TextStyle(
+                              fontSize: 12, 
+                              fontWeight: FontWeight.bold, 
+                              color: Colors.white
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                    ),
+                  ),
+                ),
+            loading: () => const SizedBox(height: 200, child: Center(child: CircularProgressIndicator())),
+            error: (err, _) => const SizedBox(height: 200, child: Center(child: Text('Erro no gráfico'))),
+          ),
 
           const Divider(),
 
@@ -74,6 +109,20 @@ class ReportsScreen extends ConsumerWidget {
       ),
     );
   }
+
+  Color _getCategoryColor(String categoria) {
+    switch (categoria.toLowerCase()) {
+      case 'perfumes': return Colors.orange;
+      case 'hidratantes': return Colors.blue;
+      case 'maquiagens': return Colors.pink;
+      case 'sabonetes': return Colors.teal;
+      case 'infantil': return Colors.purple;
+      case 'cabelos': return Colors.brown;
+      case 'rosto': return Colors.green;
+      default: return Colors.blueGrey;
+    }
+  }
+
 
   Widget _buildDateNavigator(BuildContext context, WidgetRef ref, int year, int month, String mesStr) {
     return Padding(
