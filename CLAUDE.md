@@ -9,8 +9,11 @@ Plano completo e fases: `docs/PLANO.md`. Trabalhar uma fase por vez.
 ## Estrutura
 
 - `gerenciamento_sol/` — app Flutter (Riverpod 2, Drift/SQLite, fl_chart, intl).
-  - `lib/data/` — banco Drift (Fase 2).
-  - `lib/ingestion/` — leitura IMAP, parser dos e-mails, validação, deduplicação (Fases 1 e 3).
+  - `lib/data/` — banco Drift: `tabelas.dart` (esquema), `database.dart`, e as extensões
+    `compras.dart`, `vendas.dart`, `resumo.dart`. Esquemas salvos em `drift_schemas/`.
+  - `lib/core/datas.dart` — mês e dia sempre no fuso de Brasília.
+  - `lib/ingestion/` — parser dos e-mails, validação, categorizador, deduplicação e
+    `importador.dart` (.eml → banco); leitura IMAP na Fase 3.
   - `lib/presentation/` — telas. `lib/core/constants.dart` — cores das categorias.
   - `test/fixtures/emails/` — e-mails de teste **anonimizados** + `*.esperado.json`.
 - `tools/` — scripts Python (só biblioteca padrão) para baixar, anonimizar e gerar o esperado dos e-mails.
@@ -22,6 +25,7 @@ Plano completo e fases: `docs/PLANO.md`. Trabalhar uma fase por vez.
 ```bash
 flutter pub get
 dart run build_runner build --delete-conflicting-outputs   # gera código do Drift
+dart run drift_dev make-migrations                          # após subir schemaVersion
 flutter analyze
 flutter test
 flutter build apk --release --split-per-abi                 # APK: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
@@ -54,5 +58,6 @@ flutter build apk --release --split-per-abi                 # APK: build/app/out
 - Não mudar o `applicationId` (`com.caioborges.gerenciamento_sol`) nem a keystore de release:
   isso impede atualizar o app por cima no celular dela.
 - Toda mudança de esquema do Drift vem com migração e teste de migração (os dados dela
-  precisam sobreviver às atualizações).
+  precisam sobreviver às atualizações): subir `schemaVersion`, `make-migrations`, passo em
+  `onUpgrade`, teste em `test/drift/`. Nunca renomear valores de enum gravados no banco.
 - Textos da interface em português do Brasil, simples e com letra grande.

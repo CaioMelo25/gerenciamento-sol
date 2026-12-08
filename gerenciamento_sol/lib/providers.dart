@@ -1,7 +1,16 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-// Fase 0: o Supabase saiu e o banco local (Drift) entra na Fase 2.
-// Até lá estes providers devolvem dados vazios para o app abrir sem erro.
+import 'data/database.dart';
+
+/// Banco local, aberto uma vez e fechado junto com o app.
+final bancoProvider = Provider<AppDatabase>((ref) {
+  final db = AppDatabase();
+  ref.onDispose(db.close);
+  return db;
+});
+
+// Os providers abaixo ainda devolvem dados vazios: as telas passam a ler do banco
+// (resumo.dart, vendas.dart) na Fase 5.
 
 final selectedYearProvider = StateProvider<int>((ref) => DateTime.now().year);
 final selectedMonthProvider = StateProvider<int>((ref) => DateTime.now().month);

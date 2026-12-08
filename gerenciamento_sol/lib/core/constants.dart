@@ -1,20 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Cor de cada categoria nos gráficos e listas.
-/// Na Fase 2 a cor passa a ficar na tabela `categorias` do banco.
-/// As categorias vêm de `lib/ingestion/categorizador.dart`.
+import '../data/categorias_padrao.dart';
+
+/// Cor de cada categoria nos gráficos e listas (mesma fonte que semeia o banco).
+/// Quando as telas lerem do banco (Fase 5), a cor vem da tabela `categorias`.
 final Map<String, Color> coresCategorias = {
-  'Perfumes': Colors.purple.shade400,
-  'Corpo': Colors.green.shade400,
-  'Sabonetes': Colors.cyan.shade400,
-  'Cabelos': Colors.teal.shade400,
-  'Maquiagens': Colors.pink.shade300,
-  'Rosto': Colors.indigo.shade400,
-  'Infantil': Colors.orange.shade300,
-  'Presentes': Colors.red.shade300,
-  'Amostras': Colors.amber.shade400,
-  'Embalagens': Colors.brown.shade300,
-  'Outros': Colors.blueGrey.shade400,
+  for (final MapEntry(:key, :value) in coresPadrao.entries) key: Color(value),
 };
 
 Color obterCorCategoria(String? categoria) {

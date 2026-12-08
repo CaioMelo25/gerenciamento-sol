@@ -7,6 +7,10 @@ import 'money.dart';
 import 'pedido_extraido.dart';
 import 'validacao.dart';
 
+/// Versão do parser gravada com cada e-mail: quando subir, a tela de contas pode
+/// oferecer "reprocessar" os e-mails guardados com versão menor.
+const versaoParser = 1;
+
 /// Lê o e-mail "Seu pedido foi aprovado!" da Natura (modelos cf e Minha Loja).
 ///
 /// O texto visível da tabela vem em ordem limpa:

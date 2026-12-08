@@ -33,12 +33,9 @@ void main() {
       test(nome, () => expect(categorizar(nome), esperada));
     });
 
-    test(
-      '"una" só casa como palavra inteira: "Fortuna" não vira perfume',
-      () {
-        expect(categorizar('Fortuna Loção'), 'Outros');
-      },
-    );
+    test('"una" só casa como palavra inteira: "Fortuna" não vira perfume', () {
+      expect(categorizar('Fortuna Loção'), 'Outros');
+    });
   });
 
   test(

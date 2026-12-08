@@ -1,0 +1,12 @@
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          # Esquemas de cada versão do banco ficam em drift_schemas/ (gerados por
+          # `dart run drift_dev make-migrations`) e alimentam os testes de migração.
+          databases:
+            app: lib/data/database.dart
+          schema_dir: drift_schemas/
+          test_dir: test/drift/
+          store_date_time_values_as_text: false

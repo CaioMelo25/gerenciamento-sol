@@ -82,6 +82,13 @@ Gastei = Σ (total − cashback utilizado) dos pedidos · Vendi = Σ vendas · R
 - Consultas como streams (padrão do Drift antigo em `git show 1ac4d13:gerenciamento_sol/lib/data/database.dart`, ex. `watchDashboardData`).
 - Migrações versionadas desde já (schema dumps + testes de migração do `drift_dev`). Cada atualização do APK tem que preservar os dados dela.
 
+**Feito (dez/2026):** esquema v1 em `lib/data/tabelas.dart`; `Importador` (.eml → e-mail guardado
+compactado + pedido, numa transação; repetido entre contas é ligado ao pedido existente pela
+impressão digital); pedido `cancelado` sai do gasto e das comissões; gasto por categoria rateia
+(total − cashback) entre os itens pelo maior resto, então soma exatamente o "Gastei"; venda fiado
+exige cliente e pagamento não passa do saldo. O teste de esquema (`test/drift/`) falha se uma
+tabela mudar sem subir a versão.
+
 ### Fase 3 — Sincronização no celular
 - `lib/ingestion/imap_sync.dart`: login com senha de app, pasta "Todos os e-mails" (flag `\All`), busca incremental por UID (respeitando UIDVALIDITY), baixa só o novo, grava bruto → parse → valida → dedup numa transação.
 - Tela **Contas** (adicionar Gmail + senha de app, testar conexão) e tela **Revisar pedidos** (os `revisar`, com o e-mail renderizado ao lado para corrigir/aceitar).

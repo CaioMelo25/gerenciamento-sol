@@ -45,6 +45,7 @@ dependencies:
   material_ui: ^1.13.0
   enough_mail: ^3.0.0
   html: ^0.15.7
+  crypto: ^3.0.8
 
 dev_dependencies:
   flutter_test:
