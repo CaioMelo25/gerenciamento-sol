@@ -1,68 +1,37 @@
-import 'package:flutter/material.dart';
-import '../../services/supabase_service.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gerenciamento_sol/providers.dart';
 import '../../core/constants.dart';
 
-final Map<String, Color> coresCategorias = {
-  'Perfumes': Colors.purple.shade400,
-  'Hidratantes': Colors.blue.shade400,
-  'Sabonetes': Colors.cyan.shade400,
-  'Maquiagens': Colors.pink.shade300,
-  'Infantil': Colors.orange.shade300,
-  'Cabelos': Colors.teal.shade400,
-  'Corpo': Colors.green.shade400,
-  'Presentes': Colors.red.shade300,
-  'Rosto': Colors.indigo.shade400,
-};
-
-Color obterCorCategoria(String? categoria) {
-  return coresCategorias[categoria] ?? Colors.blueGrey.shade800;
-}
-
-class ExpenditureRankingScreen extends StatefulWidget {
+class ExpenditureRankingScreen extends ConsumerWidget {
   final int? year;
   final int? month;
 
   const ExpenditureRankingScreen({super.key, this.year, this.month});
 
   @override
-  State<ExpenditureRankingScreen> createState() => _ExpenditureRankingScreenState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final rankingAsync =
+        ref.watch(expenditureRankingProvider((year: year, month: month)));
 
-class _ExpenditureRankingScreenState extends State<ExpenditureRankingScreen> {
-  final SupabaseService _service = SupabaseService();
-  late Future<List<Map<String, dynamic>>> _rankingFuture;
-
-  @override
-  void initState() {
-    super.initState();
-    _rankingFuture = _service.fetchExpenditureRanking(year: widget.year, month: widget.month);
-  }
-
-  @override
-  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.month != null 
-          ? "Investimento em ${widget.month}/${widget.year}" 
+        title: Text(month != null 
+          ? "Investimento em $month/$year" 
           : "Ranking Geral de Compras"),
         backgroundColor: Colors.white,
         foregroundColor: Colors.black,
         elevation: 0,
       ),
-      body: FutureBuilder<List<Map<String, dynamic>>>(
-        future: _rankingFuture,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(child: CircularProgressIndicator());
-          }
-          if (snapshot.hasError) {
-            return Center(child: Text("Erro ao carregar ranking: ${snapshot.error}"));
-          }
-          if (!snapshot.hasData || snapshot.data!.isEmpty) {
+      body: rankingAsync.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (error, _) =>
+            Center(child: Text("Erro ao carregar ranking: $error")),
+        data: (items) {
+          if (items.isEmpty) {
             return const Center(child: Text("Nenhuma compra encontrada para este período."));
           }
 
-          final items = snapshot.data!;
           final topProduct = items.first;
           final corDestaque = obterCorCategoria(topProduct['categoria']);
 
@@ -75,7 +44,7 @@ class _ExpenditureRankingScreenState extends State<ExpenditureRankingScreen> {
                   borderRadius: BorderRadius.circular(15),
                   side: BorderSide(color: corDestaque, width: 2), 
                 ),
-                color: corDestaque.withOpacity(0.05),
+                color: corDestaque.withValues(alpha: 0.05),
                 child: Padding(
                   padding: const EdgeInsets.all(20),
                   child: Column(
@@ -86,7 +55,7 @@ class _ExpenditureRankingScreenState extends State<ExpenditureRankingScreen> {
                         "MAIOR INVESTIMENTO NO MÊS", 
                         style: TextStyle(
                           fontWeight: FontWeight.bold, 
-                          color: corDestaque.withOpacity(0.7), 
+                          color: corDestaque.withValues(alpha: 0.7), 
                           fontSize: 12,
                           letterSpacing: 1.1
                         )
@@ -111,7 +80,7 @@ class _ExpenditureRankingScreenState extends State<ExpenditureRankingScreen> {
                 final corItem = obterCorCategoria(item['categoria']);
                 return ListTile(
                   leading: CircleAvatar(
-                    backgroundColor: corItem.withOpacity(0.2),
+                    backgroundColor: corItem.withValues(alpha: 0.2),
                     child: Text("${items.indexOf(item) + 1}", style: TextStyle(color: corItem, fontWeight: FontWeight.bold)),
                   ),
                   title: Text(item['nome']),

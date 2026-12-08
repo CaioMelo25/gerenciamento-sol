@@ -1,31 +1,28 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:gerenciamento_sol/services/supabase_service.dart';
-import 'package:gerenciamento_sol/models/opportunity_model.dart';
 
-final supabaseServiceProvider = Provider<SupabaseService>((ref) {
-  return SupabaseService();
-});
+// Fase 0: o Supabase saiu e o banco local (Drift) entra na Fase 2.
+// Até lá estes providers devolvem dados vazios para o app abrir sem erro.
 
 final selectedYearProvider = StateProvider<int>((ref) => DateTime.now().year);
 final selectedMonthProvider = StateProvider<int>((ref) => DateTime.now().month);
 
-final opportunityProvider = FutureProvider<List<OpportunityModel>>((ref) async {
-  final service = ref.watch(supabaseServiceProvider);
-  return service.fetchOpportunities();
+/// Linhas `{categoria, qtd_comprada}` do mês selecionado.
+final categoryMixProvider =
+    FutureProvider<List<Map<String, dynamic>>>((ref) async {
+  ref.watch(selectedYearProvider);
+  ref.watch(selectedMonthProvider);
+  return const [];
 });
 
-final categoryMixProvider = FutureProvider<List<Map<String, dynamic>>>((ref) async {
-  final service = ref.watch(supabaseServiceProvider);
-  final year = ref.watch(selectedYearProvider);
-  final month = ref.watch(selectedMonthProvider);
-  
-  return service.fetchCategoryMix(year, month);
+/// Totais do mês selecionado: `totalVendas` e `totalCompras`.
+final dashboardProvider = FutureProvider<Map<String, double>>((ref) async {
+  ref.watch(selectedYearProvider);
+  ref.watch(selectedMonthProvider);
+  return const {'totalVendas': 0.0, 'totalCompras': 0.0};
 });
 
-final dashboardProvider = FutureProvider<Map<String, dynamic>>((ref) async {
-  final service = ref.watch(supabaseServiceProvider);
-  final year = ref.watch(selectedYearProvider);
-  final month = ref.watch(selectedMonthProvider);
-  
-  return service.fetchDashboardData(year, month);
+/// Ranking de compras `{nome, categoria, quantidade, valor_total}`.
+final expenditureRankingProvider = FutureProvider.family<
+    List<Map<String, dynamic>>, ({int? year, int? month})>((ref, periodo) async {
+  return const [];
 });

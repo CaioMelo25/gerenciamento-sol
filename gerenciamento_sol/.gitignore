@@ -43,3 +43,11 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Assinatura do APK de release (nunca versionar)
+/android/key.properties
+*.jks
+*.keystore
+
+# Saída de build do Gradle
+/android/build/

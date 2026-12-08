@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Necessária no APK release para sincronizar os e-mails (IMAP). -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <application
-        android:label="gerenciamento_sol"
+        android:label="Gerenciamento Sol"
         android:name="${applicationName}"
         android:icon="@mipmap/launcher_icon">
         <activity

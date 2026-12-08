@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gerenciamento_sol/presentation/history/history_screen.dart';
 import 'package:gerenciamento_sol/presentation/reports/reports_screen.dart';
@@ -7,22 +7,7 @@ import 'package:gerenciamento_sol/providers.dart';
 import 'package:intl/intl.dart';
 import 'package:fl_chart/fl_chart.dart';
 import '../reports/ranking_screen.dart';
-
-final Map<String, Color> coresCategorias = {
-  'Perfumes': Colors.purple.shade400,
-  'Hidratantes': Colors.blue.shade400,
-  'Sabonetes': Colors.cyan.shade400,
-  'Maquiagens': Colors.pink.shade300,
-  'Infantil': Colors.orange.shade300,
-  'Cabelos': Colors.teal.shade400,
-  'Corpo': Colors.green.shade400,
-  'Presentes': Colors.red.shade300,
-  'Rosto': Colors.indigo.shade400,
-};
-
-Color obterCorCategoria(String? categoria) {
-  return coresCategorias[categoria] ?? Colors.blueGrey.shade800;
-}
+import '../../core/constants.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
@@ -61,7 +46,7 @@ class HomePage extends ConsumerWidget {
           padding: const EdgeInsets.all(16.0),
           children: [
             Text(
-              'Acompanhando as vendas de ${selectedMonth}/${selectedYear}',
+              'Acompanhando as vendas de $selectedMonth/$selectedYear',
               style: TextStyle(color: Theme.of(context).colorScheme.secondary),
             ),
             const SizedBox(height: 24),

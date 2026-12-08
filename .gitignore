@@ -56,3 +56,5 @@ app.*.map.json
 
 # --- Supabase ---
 gerenciamento_sol/lib/core/supabase_config.dart
+# Dados pessoais locais (e-mails brutos, termos proibidos)
+dados-locais/
