@@ -12,8 +12,11 @@ import '../ingestion/pedido_extraido.dart';
 // - Toda mudança aqui: subir `schemaVersion`, rodar `dart run drift_dev make-migrations`,
 //   escrever o passo em `onUpgrade` e o teste em test/drift/.
 
-/// Situação de um pedido de compra. `revisar`: as contas do e-mail não fecham ou falta dado.
-enum StatusCompra { ok, revisar, cancelado }
+/// Situação de um pedido de compra.
+/// `revisar`: as contas do e-mail não fecham ou falta dado.
+/// `conferido`: ela olhou na tela de revisão e confirmou (ou corrigiu o cashback).
+/// `cancelado` e `conferido` são escolhas dela: reprocessar os e-mails nunca desfaz.
+enum StatusCompra { ok, revisar, cancelado, conferido }
 
 /// O que aconteceu com um e-mail guardado.
 /// `importado`: virou pedido (novo ou ligado a um que já existia, de outra conta).

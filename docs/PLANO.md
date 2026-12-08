@@ -95,6 +95,18 @@ tabela mudar sem subir a versão.
 - "Reprocessar tudo" quando a versão do parser subir (por isso guardamos o bruto).
 - Sincronização em segundo plano (`workmanager`) fica opcional, depois que o manual estiver estável.
 
+**Feito (dez/2026):** `CaixaImapGmail` (pasta com flag `\All`, busca `OR FROM "natura" FROM "minhaloja"
+SUBJECT "aprovado"` a partir do último UID, `BODY.PEEK[]` sem marcar como lido) atrás da interface
+`CaixaDeEmail` (testes usam um servidor falso com as fixtures); progresso salvo a cada e-mail;
+UIDVALIDITY novo → relê tudo sem duplicar. Testado contra as 3 contas reais: 70 pedidos (65 ok,
+5 revisar), igual ao levantamento em Python; segunda busca vazia. Telas: Contas (adicionar com teste
+da senha, remover, buscar agora), Revisar pedido (avisos em palavras simples, números, produtos,
+e-mail original em texto, informar cashback, "Está certo" → `conferido`, "foi cancelado"), faixa
+de avisos no Início. Busca sozinha ao abrir/voltar ao app se a última tiver mais de 6 h; reprocessa
+e-mails de parser antigo sem desfazer o que ela conferiu ou cancelou.
+Pendente para a Fase 6: excluir o armazenamento seguro do Auto Backup (senha restaurada não
+decifra; hoje o app só pede a senha de novo).
+
 ### Fase 4 — Vendas, clientes e fiado (o mínimo de digitação)
 - **Venda rápida**: valor total + cliente (opcional) + "pagou tudo / pagou parte / fiado". Itens opcionais, escolhidos da lista de produtos já comprados, com preço livre.
 - Clientes/Fiado: quem deve quanto, registrar pagamento com 1 toque.

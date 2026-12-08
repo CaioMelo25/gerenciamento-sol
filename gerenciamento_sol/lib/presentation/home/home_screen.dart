@@ -6,7 +6,9 @@ import 'package:gerenciamento_sol/presentation/transactions/add_transaction_scre
 import 'package:gerenciamento_sol/providers.dart';
 import 'package:intl/intl.dart';
 import 'package:fl_chart/fl_chart.dart';
+import '../contas/contas_screen.dart';
 import '../reports/ranking_screen.dart';
+import 'faixa_de_avisos.dart';
 import '../../core/constants.dart';
 
 class HomePage extends ConsumerWidget {
@@ -32,6 +34,13 @@ class HomePage extends ConsumerWidget {
         centerTitle: true,
         actions: [
           IconButton(
+            icon: const Icon(Icons.mail_outline),
+            onPressed: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const ContasScreen())),
+            tooltip: 'Contas de e-mail',
+          ),
+          IconButton(
             icon: const Icon(Icons.assessment_outlined),
             onPressed: () => Navigator.of(
               context,
@@ -53,70 +62,83 @@ class HomePage extends ConsumerWidget {
         ).push(MaterialPageRoute(builder: (_) => const AddTransactionScreen())),
         child: const Icon(Icons.add),
       ),
-      body: dashboardAsync.when(
-        data: (data) => ListView(
-          padding: const EdgeInsets.all(16.0),
-          children: [
-            Text(
-              'Acompanhando as vendas de $selectedMonth/$selectedYear',
-              style: TextStyle(color: Theme.of(context).colorScheme.secondary),
-            ),
-            const SizedBox(height: 24),
-            const _FilterCard(),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  child: _DashboardCard(
-                    title: 'Entradas',
-                    value: formatadorMoeda.format(data['totalVendas'] ?? 0),
-                    icon: Icons.trending_up,
-                    iconColor: const Color(0xFF16A34A),
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => ExpenditureRankingScreen(
-                            year: selectedYear,
-                            month: selectedMonth,
-                          ),
-                        ),
-                      );
-                    },
-                    child: _DashboardCard(
-                      title: 'Gastos',
-                      value: formatadorMoeda.format(data['totalCompras'] ?? 0),
-                      icon: Icons.trending_down,
-                      iconColor: const Color(0xFFDC2626),
+      body: Column(
+        children: [
+          const FaixaDeAvisos(),
+          Expanded(
+            child: dashboardAsync.when(
+              data: (data) => ListView(
+                padding: const EdgeInsets.all(16.0),
+                children: [
+                  Text(
+                    'Acompanhando as vendas de $selectedMonth/$selectedYear',
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.secondary,
                     ),
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            _DashboardCard(
-              title: 'Saldo do Mês',
-              value: formatadorMoeda.format(
-                (data['totalVendas'] ?? 0) - (data['totalCompras'] ?? 0),
+                  const SizedBox(height: 24),
+                  const _FilterCard(),
+                  const SizedBox(height: 16),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _DashboardCard(
+                          title: 'Entradas',
+                          value: formatadorMoeda.format(
+                            data['totalVendas'] ?? 0,
+                          ),
+                          icon: Icons.trending_up,
+                          iconColor: const Color(0xFF16A34A),
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => ExpenditureRankingScreen(
+                                  year: selectedYear,
+                                  month: selectedMonth,
+                                ),
+                              ),
+                            );
+                          },
+                          child: _DashboardCard(
+                            title: 'Gastos',
+                            value: formatadorMoeda.format(
+                              data['totalCompras'] ?? 0,
+                            ),
+                            icon: Icons.trending_down,
+                            iconColor: const Color(0xFFDC2626),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  _DashboardCard(
+                    title: 'Saldo do Mês',
+                    value: formatadorMoeda.format(
+                      (data['totalVendas'] ?? 0) - (data['totalCompras'] ?? 0),
+                    ),
+                    icon: Icons.account_balance_wallet_outlined,
+                    iconColor: Theme.of(context).colorScheme.secondary,
+                    isTotal: true,
+                  ),
+                  const SizedBox(height: 24),
+                  const _GastosPieChartCard(),
+                  const SizedBox(height: 16),
+                  const _VendasPieChartCard(),
+                ],
               ),
-              icon: Icons.account_balance_wallet_outlined,
-              iconColor: Theme.of(context).colorScheme.secondary,
-              isTotal: true,
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (err, _) =>
+                  Center(child: Text('Erro ao carregar dashboard: $err')),
             ),
-            const SizedBox(height: 24),
-            const _GastosPieChartCard(),
-            const SizedBox(height: 16),
-            const _VendasPieChartCard(),
-          ],
-        ),
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (err, _) =>
-            Center(child: Text('Erro ao carregar dashboard: $err')),
+          ),
+        ],
       ),
     );
   }

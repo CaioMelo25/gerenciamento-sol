@@ -12,9 +12,10 @@ Plano completo e fases: `docs/PLANO.md`. Trabalhar uma fase por vez.
   - `lib/data/` — banco Drift: `tabelas.dart` (esquema), `database.dart`, e as extensões
     `compras.dart`, `vendas.dart`, `resumo.dart`. Esquemas salvos em `drift_schemas/`.
   - `lib/core/datas.dart` — mês e dia sempre no fuso de Brasília.
-  - `lib/ingestion/` — parser dos e-mails, validação, categorizador, deduplicação e
-    `importador.dart` (.eml → banco); leitura IMAP na Fase 3.
-  - `lib/presentation/` — telas. `lib/core/constants.dart` — cores das categorias.
+  - `lib/ingestion/` — parser dos e-mails, validação, categorizador, deduplicação,
+    `importador.dart` (.eml → banco, reprocessar), `caixa_de_email.dart` (IMAP do Gmail),
+    `cofre_senhas.dart` (senhas de app no armazenamento seguro) e `sincronizador.dart`.
+  - `lib/presentation/` — telas (`contas/`, `revisao/`, `home/`...). Providers em `lib/providers.dart`. `lib/core/constants.dart` — cores das categorias.
   - `test/fixtures/emails/` — e-mails de teste **anonimizados** + `*.esperado.json`.
 - `tools/` — scripts Python (só biblioteca padrão) para baixar, anonimizar e gerar o esperado dos e-mails.
   `tools/hooks/pre-commit` bloqueia dados pessoais (ativar: `git config core.hooksPath tools/hooks`).
@@ -28,6 +29,7 @@ dart run build_runner build --delete-conflicting-outputs   # gera código do Dri
 dart run drift_dev make-migrations                          # após subir schemaVersion
 flutter analyze
 flutter test
+IMAP_REAL=1 flutter test test/integracao                    # busca de verdade nas contas do .env (só contagens)
 flutter build apk --release --split-per-abi                 # APK: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 ```
 
