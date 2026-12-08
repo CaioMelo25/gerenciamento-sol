@@ -1,0 +1,56 @@
+{
+  "modelo": "minhaloja",
+  "formato": "de_por",
+  "data": "2026-11-26T13:03:18Z",
+  "itens": [
+    {
+      "marca": "Natura",
+      "nome": "Batom Matte Faces 3,5g",
+      "precoDe": 2490,
+      "precoPor": 1992,
+      "quantidade": 1,
+      "valor": 1992
+    },
+    {
+      "marca": "Natura",
+      "nome": "Batom Color Hidra FPS 8 Faces",
+      "precoDe": 2154,
+      "precoPor": 2154,
+      "quantidade": 1,
+      "valor": 2154
+    },
+    {
+      "marca": "Natura",
+      "nome": "Sabonete em Barra Puro Vegetal Cremoso Ekos Castanha 4 un de 100 g",
+      "precoDe": 3213,
+      "precoPor": 3213,
+      "quantidade": 1,
+      "valor": 3213
+    },
+    {
+      "marca": "Natura",
+      "nome": "Refil Creme Noturno Para o Corpo Tododia Todanoite 400 ml",
+      "precoDe": 2940,
+      "precoPor": 2940,
+      "quantidade": 1,
+      "valor": 2940
+    },
+    {
+      "marca": "Avon",
+      "nome": "Avon Color Trend Brilho Rollette para Lábios Menta Queridinha",
+      "precoDe": 1499,
+      "precoPor": 1499,
+      "quantidade": 1,
+      "valor": 1499
+    }
+  ],
+  "subtotal": 11798,
+  "consultoria": 3319,
+  "desconto": 498,
+  "cashback": 963,
+  "frete": 0,
+  "total": 11798,
+  "formaPagamento": "CASHBACK",
+  "status": "ok",
+  "avisos": []
+}

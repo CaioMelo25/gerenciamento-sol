@@ -1,0 +1,64 @@
+{
+  "modelo": "minhaloja",
+  "formato": "de_por",
+  "data": "2026-09-03T18:50:27Z",
+  "itens": [
+    {
+      "marca": "Natura",
+      "nome": "Desodorante Colônia Kaiak Sonar Masculino Miniatura 25 ml",
+      "precoDe": 2572,
+      "precoPor": 2572,
+      "quantidade": 1,
+      "valor": 2572
+    },
+    {
+      "marca": "Natura",
+      "nome": "Desodorante Antitranspirante em Creme Tododia Noz Pecã 50g",
+      "precoDe": 2390,
+      "precoPor": 693,
+      "quantidade": 1,
+      "valor": 693
+    },
+    {
+      "marca": "Natura",
+      "nome": "Body Splash Desodorante Colônia Tododia Flores 200 ml",
+      "precoDe": 9690,
+      "precoPor": 6783,
+      "quantidade": 1,
+      "valor": 6783
+    },
+    {
+      "marca": "Natura",
+      "nome": "Desodorante Antitranspirante Roll-on Tododia Ameixa e Flor de Baunilha 70 ml",
+      "precoDe": 2990,
+      "precoPor": 2093,
+      "quantidade": 1,
+      "valor": 2093
+    },
+    {
+      "marca": "Natura",
+      "nome": "Batom Cremoso Faces 3,5g",
+      "precoDe": 2090,
+      "precoPor": 2090,
+      "quantidade": 2,
+      "valor": 4180
+    },
+    {
+      "marca": "Natura",
+      "nome": "Desodorante Antitranspirante em Creme Tododia Leite de Algodão 50g",
+      "precoDe": 2390,
+      "precoPor": 1673,
+      "quantidade": 1,
+      "valor": 1673
+    }
+  ],
+  "subtotal": 17994,
+  "consultoria": 4691,
+  "desconto": 6218,
+  "cashback": 2355,
+  "frete": 0,
+  "total": 17994,
+  "formaPagamento": "CASHBACK",
+  "status": "ok",
+  "avisos": []
+}

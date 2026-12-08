@@ -1,0 +1,64 @@
+{
+  "modelo": "cf",
+  "formato": "de_por",
+  "data": "2025-05-11T13:47:20Z",
+  "itens": [
+    {
+      "marca": null,
+      "nome": "Desodorante Colônia Ekos Frescor Pitanga Feminino 150 ml",
+      "precoDe": 8490,
+      "precoPor": 8490,
+      "quantidade": 1,
+      "valor": 8490
+    },
+    {
+      "marca": null,
+      "nome": "Sabonete em Barra Puro Vegetal Cremoso Ekos Castanha 4 un de 100 g",
+      "precoDe": 3432,
+      "precoPor": 3432,
+      "quantidade": 1,
+      "valor": 3432
+    },
+    {
+      "marca": null,
+      "nome": "Sabonete Mamãe e Bebê 5 un de 100 g cada",
+      "precoDe": 3830,
+      "precoPor": 3830,
+      "quantidade": 1,
+      "valor": 3830
+    },
+    {
+      "marca": null,
+      "nome": "Amostra Essencial Atrai Feminino 3 un de 1 ml",
+      "precoDe": 500,
+      "precoPor": 0,
+      "quantidade": 1,
+      "valor": 0
+    },
+    {
+      "marca": null,
+      "nome": "Amostra Creme Desodorante Nutritivo para o Corpo Tododia Cereja Negra e Praliné 5 ml",
+      "precoDe": 500,
+      "precoPor": 0,
+      "quantidade": 1,
+      "valor": 0
+    },
+    {
+      "marca": null,
+      "nome": "Sabonete em Barra Puro Vegetal Tododia Algodão",
+      "precoDe": 1440,
+      "precoPor": 0,
+      "quantidade": 1,
+      "valor": 0
+    }
+  ],
+  "subtotal": 15752,
+  "consultoria": 5041,
+  "desconto": 2440,
+  "cashback": null,
+  "frete": 0,
+  "total": 15752,
+  "formaPagamento": "PIX",
+  "status": "ok",
+  "avisos": []
+}

@@ -1,0 +1,32 @@
+{
+  "modelo": "minhaloja",
+  "formato": "de_por",
+  "data": "2026-12-04T21:52:21Z",
+  "itens": [
+    {
+      "marca": "Natura",
+      "nome": "Desodorante Colônia Natura Homem Masculino 100 ml",
+      "precoDe": 12890,
+      "precoPor": 12890,
+      "quantidade": 1,
+      "valor": 12890
+    },
+    {
+      "marca": "Natura",
+      "nome": "Sabonetes em Barra Puro Vegetal Tododia Algodão 2 un de 90 g",
+      "precoDe": 1365,
+      "precoPor": 1365,
+      "quantidade": 1,
+      "valor": 1365
+    }
+  ],
+  "subtotal": 14255,
+  "consultoria": 3541,
+  "desconto": null,
+  "cashback": 2451,
+  "frete": 0,
+  "total": 14255,
+  "formaPagamento": "CASHBACK",
+  "status": "ok",
+  "avisos": []
+}

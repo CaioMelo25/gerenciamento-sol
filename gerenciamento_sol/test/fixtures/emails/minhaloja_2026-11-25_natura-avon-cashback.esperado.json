@@ -1,0 +1,32 @@
+{
+  "modelo": "minhaloja",
+  "formato": "de_por",
+  "data": "2026-11-26T02:34:13Z",
+  "itens": [
+    {
+      "marca": "Avon",
+      "nome": "Batom Avon Ultramatte",
+      "precoDe": 1520,
+      "precoPor": 1520,
+      "quantidade": 2,
+      "valor": 3040
+    },
+    {
+      "marca": "Avon",
+      "nome": "Protetor Solar Rosto Controle de Brilho FPS 50 40g",
+      "precoDe": 2090,
+      "precoPor": 2090,
+      "quantidade": 1,
+      "valor": 2090
+    }
+  ],
+  "subtotal": 5130,
+  "consultoria": 1346,
+  "desconto": null,
+  "cashback": 1283,
+  "frete": 0,
+  "total": 5130,
+  "formaPagamento": "CASHBACK",
+  "status": "ok",
+  "avisos": []
+}

@@ -1,0 +1,58 @@
+{
+  "modelo": "cf",
+  "formato": "de_por",
+  "data": "2026-04-04T20:39:19Z",
+  "itens": [
+    {
+      "marca": null,
+      "nome": "Caixa de Presente Natura Mamãe e Bebê 1 un",
+      "precoDe": 500,
+      "precoPor": 500,
+      "quantidade": 1,
+      "valor": 500
+    },
+    {
+      "marca": null,
+      "nome": "Batom Multimix Cremoso Faces",
+      "precoDe": 1790,
+      "precoPor": 1790,
+      "quantidade": 1,
+      "valor": 1790
+    },
+    {
+      "marca": null,
+      "nome": "Creme Desodorante Nutritivo para o Corpo Tododia Cereja e Avelã 200 ml",
+      "precoDe": 2790,
+      "precoPor": 2790,
+      "quantidade": 1,
+      "valor": 2790
+    },
+    {
+      "marca": null,
+      "nome": "Shampoo 2 em 1 Sintonia 100 ml",
+      "precoDe": 1074,
+      "precoPor": 1074,
+      "quantidade": 1,
+      "valor": 1074
+    },
+    {
+      "marca": null,
+      "nome": "Sabonete em Barra Puro Vegetal Ekos Madeira em Flor 100 g",
+      "precoDe": 954,
+      "precoPor": 954,
+      "quantidade": 1,
+      "valor": 954
+    }
+  ],
+  "subtotal": 7108,
+  "consultoria": 822,
+  "desconto": null,
+  "cashback": null,
+  "frete": 0,
+  "total": 7108,
+  "formaPagamento": "CASHBACK",
+  "status": "revisar",
+  "avisos": [
+    "pago com cashback, mas o e-mail não informa o valor usado"
+  ]
+}

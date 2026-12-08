@@ -6,7 +6,9 @@ class HistoryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Histórico (Em manutenção)')),
-      body: const Center(child: Text('Em breve: histórico de compras e vendas.')),
+      body: const Center(
+        child: Text('Em breve: histórico de compras e vendas.'),
+      ),
     );
   }
 }

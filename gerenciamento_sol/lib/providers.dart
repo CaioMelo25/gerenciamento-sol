@@ -7,8 +7,9 @@ final selectedYearProvider = StateProvider<int>((ref) => DateTime.now().year);
 final selectedMonthProvider = StateProvider<int>((ref) => DateTime.now().month);
 
 /// Linhas `{categoria, qtd_comprada}` do mês selecionado.
-final categoryMixProvider =
-    FutureProvider<List<Map<String, dynamic>>>((ref) async {
+final categoryMixProvider = FutureProvider<List<Map<String, dynamic>>>((
+  ref,
+) async {
   ref.watch(selectedYearProvider);
   ref.watch(selectedMonthProvider);
   return const [];
@@ -22,7 +23,10 @@ final dashboardProvider = FutureProvider<Map<String, double>>((ref) async {
 });
 
 /// Ranking de compras `{nome, categoria, quantidade, valor_total}`.
-final expenditureRankingProvider = FutureProvider.family<
-    List<Map<String, dynamic>>, ({int? year, int? month})>((ref, periodo) async {
-  return const [];
-});
+final expenditureRankingProvider =
+    FutureProvider.family<
+      List<Map<String, dynamic>>,
+      ({int? year, int? month})
+    >((ref, periodo) async {
+      return const [];
+    });

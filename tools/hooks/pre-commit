@@ -1,0 +1,21 @@
+#!/bin/sh
+# Bloqueia commit com dados pessoais (repositório público).
+# Ativar uma vez por clone:  git config core.hooksPath tools/hooks
+arquivos=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$arquivos" ] && exit 0
+
+# Nunca commitar nada de dados-locais/ nem e-mails brutos fora das fixtures.
+for f in $arquivos; do
+  case "$f" in
+    dados-locais/*) echo "pre-commit: '$f' está em dados-locais/ (dados pessoais)."; exit 1 ;;
+    *.eml) case "$f" in gerenciamento_sol/test/fixtures/emails/*) ;; *) echo "pre-commit: e-mail '$f' fora das fixtures."; exit 1 ;; esac ;;
+  esac
+done
+
+# Termos proibidos + rede de segurança nos arquivos de texto do commit.
+# shellcheck disable=SC2086
+python3 -I tools/anonimizar_eml.py checar $arquivos >/dev/null || {
+  python3 -I tools/anonimizar_eml.py checar $arquivos
+  echo "pre-commit: commit bloqueado. Remova os dados pessoais (ou rode o anonimizador) e tente de novo."
+  exit 1
+}

@@ -1,0 +1,64 @@
+{
+  "modelo": "minhaloja",
+  "formato": "de_por",
+  "data": "2026-11-22T19:42:11Z",
+  "itens": [
+    {
+      "marca": "Natura",
+      "nome": "Creme Desodorante Nutritivo Corporal Tododia Algodão 200 ml",
+      "precoDe": 2845,
+      "precoPor": 2845,
+      "quantidade": 1,
+      "valor": 2845
+    },
+    {
+      "marca": "Natura",
+      "nome": "Desodorante Antitranspirante Roll-on Tododia Ameixa e Flor de Baunilha 70 ml",
+      "precoDe": 1914,
+      "precoPor": 1914,
+      "quantidade": 1,
+      "valor": 1914
+    },
+    {
+      "marca": "Natura",
+      "nome": "Refil Máscara Reconstrutora para Cabelos Crespos Lumina 250 ml",
+      "precoDe": 2990,
+      "precoPor": 2990,
+      "quantidade": 1,
+      "valor": 2990
+    },
+    {
+      "marca": "Natura",
+      "nome": "Presente Natura Ekos Sabonetes Sortidos 4 unidades de 100 g",
+      "precoDe": 3592,
+      "precoPor": 3592,
+      "quantidade": 1,
+      "valor": 3592
+    },
+    {
+      "marca": "Natura",
+      "nome": "Polpa Desodorante Hidratante para o Corpo Ekos Andiroba 200 ml",
+      "precoDe": 3490,
+      "precoPor": 3490,
+      "quantidade": 1,
+      "valor": 3490
+    },
+    {
+      "marca": "Natura",
+      "nome": "Conjunto Desodorante Antitranspirante Roll-on e Desodorante em Creme Tododia Leite de Algodão com 2 produtos",
+      "precoDe": 2990,
+      "precoPor": 2990,
+      "quantidade": 1,
+      "valor": 2990
+    }
+  ],
+  "subtotal": 17821,
+  "consultoria": 5347,
+  "desconto": null,
+  "cashback": null,
+  "frete": 0,
+  "total": 17821,
+  "formaPagamento": "CARTÃO DE CRÉDITO (Mastercard) em 5x",
+  "status": "ok",
+  "avisos": []
+}

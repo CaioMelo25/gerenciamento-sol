@@ -2,11 +2,11 @@
 
 ## Contexto
 
-A mãe do Caio é revendedora Natura e não sabe quanto gasta, vende e lucra. A 1ª versão (set/2025) era um app Flutter offline com lançamentos manuais (Drift). Em fev/2026 virou um robô Python que lia os e-mails "Seu pedido foi aprovado!" e gravava no Supabase, e o app passou a ler do Supabase. Ficou pela metade: itens faltando, totais estranhos, telas de histórico/lançamento viraram "em manutenção", e o app deixou de ser offline.
+A mãe do autor é revendedora Natura e não sabe quanto gasta, vende e lucra. A 1ª versão (set/2025) era um app Flutter offline com lançamentos manuais (Drift). Em fev/2026 virou um robô Python que lia os e-mails "Seu pedido foi aprovado!" e gravava no Supabase, e o app passou a ler do Supabase. Ficou pela metade: itens faltando, totais estranhos, telas de histórico/lançamento viraram "em manutenção", e o app deixou de ser offline.
 
 Objetivo: um APK **offline** no celular dela que (1) importa sozinho as compras a partir dos e-mails da Natura, (2) deixa registrar vendas em poucos toques (preço variável, fiado, pagamento parcial) e (3) mostra quanto gastou, recebeu, tem a receber e lucrou.
 
-Decisões já tomadas em out/2026 (mantidas): leitura dos e-mails **no próprio celular** (IMAP), Supabase sai, várias contas Gmail com remoção de pedidos repetidos, vendas com preço variável e fiado, "CONSULTORIA" não conta como receita até a mãe confirmar o que é.
+Decisões já tomadas em out/2026 (mantidas): leitura dos e-mails **no próprio celular** (IMAP), Supabase sai, várias contas Gmail com remoção de pedidos repetidos, vendas com preço variável e fiado, "CONSULTORIA" é comissão recebida em dinheiro e o cashback é abatido do preço (confirmados pela mãe em 2026-12-08).
 
 ## Diagnóstico — o que está errado hoje
 
@@ -45,13 +45,13 @@ Por que assim: o parser por regras + e-mails de teste reais + checagem das somas
 **Esquema Drift (novo, em `lib/data/`)**
 - `contas_email` (endereço, uidvalidity, último UID, última sync). A senha fica só no secure storage.
 - `emails_brutos` (conta, message_id, uid, data, assunto, html gzip, versao_parser, status `ok|revisar|ignorado`, erro, pedido_id). Unique (conta, message_id).
-- `pedidos_compra` (data, subtotal, consultoria, desconto, frete, total, forma_pgto, impressao_digital UNIQUE, status_validacao)
+- `pedidos_compra` (data, subtotal, consultoria, desconto, cashback, frete, total, forma_pgto, impressao_digital UNIQUE, status_validacao)
 - `itens_compra` (pedido, produto, qtd, preco_de, preco_por)
 - `produtos` (nome_normalizado UNIQUE, nome, categoria — escolha manual da mãe vence a automática); `categorias` (nome, **cor** → acaba com os 3 mapas duplicados)
 - `clientes` (nome, telefone); `vendas` (cliente?, data, total, obs); `itens_venda` (venda, produto? opcional, descrição, qtd, preço livre); `pagamentos` (venda, data, valor, forma). Fiado = total − Σ pagamentos.
 
 **Definições dos números (para não repetir o erro da consultoria):**
-Gastei = Σ total dos pedidos · Vendi = Σ vendas · Recebi = Σ pagamentos · A receber = Σ saldos de fiado · Caixa do mês = Recebi − Gastei · Lucro estimado = Vendas − custo efetivo dos itens vendidos. Custo efetivo do item = Por×qtd × (TOTAL/SUBTOTAL), o que rateia frete e desconto extra. Consultoria aparece à parte como "a confirmar".
+Gastei = Σ (total − cashback utilizado) dos pedidos · Vendi = Σ vendas · Recebi = Σ pagamentos de clientes + Σ comissões (CONSULTORIA), mostradas em linhas separadas · A receber = Σ saldos de fiado · Caixa do mês = Recebi − Gastei · Lucro estimado = Vendas + comissões − custo efetivo dos itens vendidos. Custo efetivo do item = Por×qtd × ((TOTAL − cashback)/SUBTOTAL), o que rateia frete, desconto extra e cashback.
 
 **Dedup entre contas:** usar número do pedido se existir no HTML (verificar nos e-mails de teste); senão, impressão digital = hash(dia do pedido + total + itens ordenados `nome|qtd|por`). O e-mail repetido é ligado ao pedido existente.
 
@@ -78,7 +78,7 @@ Gastei = Σ total dos pedidos · Vendi = Σ vendas · Recebi = Σ pagamentos · 
 - `data-engine/` é removido ao final da fase (vira `tools/`).
 
 ### Fase 2 — Banco local
-- `lib/data/database.dart` + tabelas acima; categorias semeadas (Perfumes, Hidratantes, Sabonetes, Maquiagens, Infantil, Cabelos, Corpo, Presentes, Rosto, Outros) com cor.
+- `lib/data/database.dart` + tabelas acima; categorias semeadas a partir de `lib/ingestion/categorizador.dart` (Perfumes, Corpo, Sabonetes, Cabelos, Maquiagens, Rosto, Infantil, Presentes, Amostras, Embalagens, Outros) com cor.
 - Consultas como streams (padrão do Drift antigo em `git show 1ac4d13:gerenciamento_sol/lib/data/database.dart`, ex. `watchDashboardData`).
 - Migrações versionadas desde já (schema dumps + testes de migração do `drift_dev`). Cada atualização do APK tem que preservar os dados dela.
 

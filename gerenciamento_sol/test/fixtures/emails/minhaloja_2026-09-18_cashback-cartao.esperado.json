@@ -1,0 +1,48 @@
+{
+  "modelo": "minhaloja",
+  "formato": "de_por",
+  "data": "2026-09-18T10:20:33Z",
+  "itens": [
+    {
+      "marca": "Natura",
+      "nome": "Sabonete em Barra Puro Vegetal Mamãe e Bebê 2 un de 100 g",
+      "precoDe": 2482,
+      "precoPor": 2482,
+      "quantidade": 1,
+      "valor": 2482
+    },
+    {
+      "marca": "Natura",
+      "nome": "Kit Tododia Algodão",
+      "precoDe": 9104,
+      "precoPor": 6828,
+      "quantidade": 2,
+      "valor": 13656
+    },
+    {
+      "marca": "Natura",
+      "nome": "Kit Tododia Sabonete em Barra Macadâmia e Algodão 2 caixas",
+      "precoDe": 6073,
+      "precoPor": 6073,
+      "quantidade": 1,
+      "valor": 6073
+    },
+    {
+      "marca": "Natura",
+      "nome": "Amostra Desodorante Colônia Kaiak 21 K Feminino 3 un de 1 ml",
+      "precoDe": 500,
+      "precoPor": 0,
+      "quantidade": 1,
+      "valor": 0
+    }
+  ],
+  "subtotal": 22211,
+  "consultoria": 6193,
+  "desconto": 5052,
+  "cashback": 1564,
+  "frete": 0,
+  "total": 22211,
+  "formaPagamento": "CARTÃO DE CRÉDITO (VISA) em 5x",
+  "status": "ok",
+  "avisos": []
+}

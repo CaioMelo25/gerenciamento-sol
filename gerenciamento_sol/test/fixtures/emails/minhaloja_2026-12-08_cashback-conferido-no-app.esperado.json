@@ -1,0 +1,32 @@
+{
+  "modelo": "minhaloja",
+  "formato": "de_por",
+  "data": "2026-12-08T21:47:17Z",
+  "itens": [
+    {
+      "marca": "Natura",
+      "nome": "Hidratante Corporal Sève Amêndoas Doces 300 ml",
+      "precoDe": 5566,
+      "precoPor": 5566,
+      "quantidade": 2,
+      "valor": 11132
+    },
+    {
+      "marca": "Natura",
+      "nome": "Sabonete em Barra Puro Vegetal Cremoso Ekos 4 un de 100 g",
+      "precoDe": 2984,
+      "precoPor": 2626,
+      "quantidade": 2,
+      "valor": 5252
+    }
+  ],
+  "subtotal": 16384,
+  "consultoria": 4265,
+  "desconto": 716,
+  "cashback": 2167,
+  "frete": 0,
+  "total": 16384,
+  "formaPagamento": "CASHBACK",
+  "status": "ok",
+  "avisos": []
+}

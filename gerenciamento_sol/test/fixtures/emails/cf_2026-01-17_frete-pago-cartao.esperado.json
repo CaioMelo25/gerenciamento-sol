@@ -1,0 +1,64 @@
+{
+  "modelo": "cf",
+  "formato": "de_por",
+  "data": "2026-01-18T00:46:19Z",
+  "itens": [
+    {
+      "marca": null,
+      "nome": "Protetor Térmico Lumina 150 ml",
+      "precoDe": 7990,
+      "precoPor": 5593,
+      "quantidade": 1,
+      "valor": 5593
+    },
+    {
+      "marca": null,
+      "nome": "Álcool Gel Antisséptico para as Mãos Erva Doce 70 INPM 45g",
+      "precoDe": 2890,
+      "precoPor": 2023,
+      "quantidade": 1,
+      "valor": 2023
+    },
+    {
+      "marca": null,
+      "nome": "Presente Natura Ekos Sabonetes Sortidos (4 unidades)",
+      "precoDe": 3740,
+      "precoPor": 3740,
+      "quantidade": 1,
+      "valor": 3740
+    },
+    {
+      "marca": null,
+      "nome": "Creme Desodorante Nutritivo Para o Corpo Tododia Algodão 400 ml",
+      "precoDe": 3940,
+      "precoPor": 3940,
+      "quantidade": 1,
+      "valor": 3940
+    },
+    {
+      "marca": null,
+      "nome": "Néctar para as Mãos Ekos Maracujá 40 g",
+      "precoDe": 1670,
+      "precoPor": 1670,
+      "quantidade": 1,
+      "valor": 1670
+    },
+    {
+      "marca": null,
+      "nome": "Desodorante Perfume Ilía Ser Feminino 50 ml",
+      "precoDe": 19990,
+      "precoPor": 13993,
+      "quantidade": 1,
+      "valor": 13993
+    }
+  ],
+  "subtotal": 30959,
+  "consultoria": 8049,
+  "desconto": 13391,
+  "cashback": null,
+  "frete": 1299,
+  "total": 28128,
+  "formaPagamento": "CARTÃO DE CRÉDITO",
+  "status": "ok",
+  "avisos": []
+}

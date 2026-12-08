@@ -1,0 +1,80 @@
+{
+  "modelo": "cf",
+  "formato": "de_por",
+  "data": "2025-01-21T18:12:20Z",
+  "itens": [
+    {
+      "marca": null,
+      "nome": "Máscara Concentrada Crono Capilar Tododia Nutre 250 ml",
+      "precoDe": 3890,
+      "precoPor": 3501,
+      "quantidade": 1,
+      "valor": 3501
+    },
+    {
+      "marca": null,
+      "nome": "Shampoo Revitalizante para Cabelos Opacos ou com Coloração Lumina 300 ml",
+      "precoDe": 4890,
+      "precoPor": 4401,
+      "quantidade": 1,
+      "valor": 4401
+    },
+    {
+      "marca": null,
+      "nome": "Refil Condicionador Protetor para Cabelos Opacos ou com Coloração Lumina",
+      "precoDe": 3890,
+      "precoPor": 2451,
+      "quantidade": 1,
+      "valor": 2451
+    },
+    {
+      "marca": null,
+      "nome": "Refil Máscara Concentrada Cronocapilar Tododia Hidrata 250 ml",
+      "precoDe": 3590,
+      "precoPor": 2262,
+      "quantidade": 1,
+      "valor": 2262
+    },
+    {
+      "marca": null,
+      "nome": "Sabonete em Barra Puro Vegetal Tododia Algodão 5 un de 90 g cada",
+      "precoDe": 3290,
+      "precoPor": 2073,
+      "quantidade": 2,
+      "valor": 4146
+    },
+    {
+      "marca": null,
+      "nome": "Sabonete em Barra Puro Vegetal Tododia Alecrim e Sálvia 5 un de 90 g cada",
+      "precoDe": 3290,
+      "precoPor": 2073,
+      "quantidade": 1,
+      "valor": 2073
+    },
+    {
+      "marca": null,
+      "nome": "Desodorante Corporal Luna 100 ml",
+      "precoDe": 5190,
+      "precoPor": 3270,
+      "quantidade": 1,
+      "valor": 3270
+    },
+    {
+      "marca": null,
+      "nome": "Desodorante Antitranspirante em Creme Erva Doce 80g",
+      "precoDe": 3090,
+      "precoPor": 1947,
+      "quantidade": 1,
+      "valor": 1947
+    }
+  ],
+  "subtotal": 24051,
+  "consultoria": 7695,
+  "desconto": 10359,
+  "cashback": null,
+  "frete": 0,
+  "total": 24051,
+  "formaPagamento": "CARTÃO DE CRÉDITO",
+  "status": "ok",
+  "avisos": []
+}

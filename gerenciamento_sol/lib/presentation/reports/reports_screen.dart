@@ -24,52 +24,72 @@ class ReportsScreen extends ConsumerWidget {
       ),
       body: Column(
         children: [
-          _buildDateNavigator(context, ref, selectedYear, selectedMonth, mesFormatado),
+          _buildDateNavigator(
+            context,
+            ref,
+            selectedYear,
+            selectedMonth,
+            mesFormatado,
+          ),
 
           const Divider(),
 
           categoryMixAsync.when(
-            data: (data) => data.isEmpty 
-              ? const SizedBox.shrink() 
-              : Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  child: SizedBox(
-                    height: 200,
-                    child: PieChart(
-                      PieChartData(
-                        sectionsSpace: 2,
-                        centerSpaceRadius: 40,
-                        sections: data.map((item) {
-                          return PieChartSectionData(
-                            color: obterCorCategoria(item['categoria']),
-                            value: (item['qtd_comprada'] as num).toDouble(),
-                            title: '${item['qtd_comprada']}',
-                            radius: 50,
-                            titleStyle: const TextStyle(
-                              fontSize: 12, 
-                              fontWeight: FontWeight.bold, 
-                              color: Colors.white
-                            ),
-                          );
-                        }).toList(),
+            data: (data) => data.isEmpty
+                ? const SizedBox.shrink()
+                : Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 16),
+                    child: SizedBox(
+                      height: 200,
+                      child: PieChart(
+                        PieChartData(
+                          sectionsSpace: 2,
+                          centerSpaceRadius: 40,
+                          sections: data.map((item) {
+                            return PieChartSectionData(
+                              color: obterCorCategoria(item['categoria']),
+                              value: (item['qtd_comprada'] as num).toDouble(),
+                              title: '${item['qtd_comprada']}',
+                              radius: 50,
+                              titleStyle: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            );
+                          }).toList(),
+                        ),
                       ),
                     ),
                   ),
-                ),
-            loading: () => const SizedBox(height: 200, child: Center(child: CircularProgressIndicator())),
-            error: (err, _) => const SizedBox(height: 200, child: Center(child: Text('Erro no gráfico'))),
+            loading: () => const SizedBox(
+              height: 200,
+              child: Center(child: CircularProgressIndicator()),
+            ),
+            error: (err, _) => const SizedBox(
+              height: 200,
+              child: Center(child: Text('Erro no gráfico')),
+            ),
           ),
 
           if (categoryMixAsync.valueOrNull?.isEmpty ?? false)
             const Expanded(
-              child: Center(child: Text('Nenhuma compra registrada neste mês.')),
+              child: Center(
+                child: Text('Nenhuma compra registrada neste mês.'),
+              ),
             ),
         ],
       ),
     );
   }
 
-  Widget _buildDateNavigator(BuildContext context, WidgetRef ref, int year, int month, String mesStr) {
+  Widget _buildDateNavigator(
+    BuildContext context,
+    WidgetRef ref,
+    int year,
+    int month,
+    String mesStr,
+  ) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Row(

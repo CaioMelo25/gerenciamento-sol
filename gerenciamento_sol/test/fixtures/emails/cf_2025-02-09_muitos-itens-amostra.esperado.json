@@ -1,0 +1,104 @@
+{
+  "modelo": "cf",
+  "formato": "de_por",
+  "data": "2025-02-10T00:55:16Z",
+  "itens": [
+    {
+      "marca": null,
+      "nome": "Sacola de Presente P com Laço 1 unidade",
+      "precoDe": 500,
+      "precoPor": 500,
+      "quantidade": 1,
+      "valor": 500
+    },
+    {
+      "marca": null,
+      "nome": "Desodorante Corporal Sr N 100 ml",
+      "precoDe": 2590,
+      "precoPor": 2590,
+      "quantidade": 1,
+      "valor": 2590
+    },
+    {
+      "marca": null,
+      "nome": "Desodorante Antitranspirante Roll on Tododia Aclarar 70 ml",
+      "precoDe": 2990,
+      "precoPor": 1570,
+      "quantidade": 1,
+      "valor": 1570
+    },
+    {
+      "marca": null,
+      "nome": "Creme Desodorante Nutritivo para o Corpo Tododia Macadâmia 200 ml",
+      "precoDe": 4990,
+      "precoPor": 2620,
+      "quantidade": 1,
+      "valor": 2620
+    },
+    {
+      "marca": null,
+      "nome": "Sabonete em Barra Puro Vegetal Tododia Alecrim e Sálvia 5 un de 90 g cada",
+      "precoDe": 3290,
+      "precoPor": 2303,
+      "quantidade": 1,
+      "valor": 2303
+    },
+    {
+      "marca": null,
+      "nome": "Sabonete em Barra Tododia Todanoite 5 un de 90 g",
+      "precoDe": 3290,
+      "precoPor": 2303,
+      "quantidade": 1,
+      "valor": 2303
+    },
+    {
+      "marca": null,
+      "nome": "Sabonete em Barra Puro Vegetal Tododia Macadâmia 5 un de 90 g cada",
+      "precoDe": 3290,
+      "precoPor": 2303,
+      "quantidade": 1,
+      "valor": 2303
+    },
+    {
+      "marca": null,
+      "nome": "Kaiak Sonar Deo Colônia Masculino 100 ml",
+      "precoDe": 18590,
+      "precoPor": 9760,
+      "quantidade": 1,
+      "valor": 9760
+    },
+    {
+      "marca": null,
+      "nome": "Batom Matte Faces",
+      "precoDe": 2190,
+      "precoPor": 1533,
+      "quantidade": 1,
+      "valor": 1533
+    },
+    {
+      "marca": null,
+      "nome": "Desodorante Antitranspirante Roll On Luna 75 ml",
+      "precoDe": 2990,
+      "precoPor": 1570,
+      "quantidade": 1,
+      "valor": 1570
+    },
+    {
+      "marca": null,
+      "nome": "HOMEM AMS DES COL AROMATICOS 3X1ML",
+      "precoDe": 1000,
+      "precoPor": 0,
+      "quantidade": 1,
+      "valor": 0
+    }
+  ],
+  "subtotal": 27052,
+  "consultoria": 8656,
+  "desconto": 18658,
+  "cashback": null,
+  "frete": 0,
+  "total": 27052,
+  "formaPagamento": "CARTÃO DE CRÉDITO",
+  "status": "ok",
+  "avisos": []
+}

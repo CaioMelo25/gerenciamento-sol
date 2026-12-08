@@ -1,0 +1,90 @@
+{
+  "modelo": "cf",
+  "formato": "um_preco",
+  "data": "2024-03-14T08:36:23Z",
+  "itens": [
+    {
+      "marca": null,
+      "nome": "Protetor Térmico Lumina 150 ml",
+      "precoDe": 6690,
+      "precoPor": 6690,
+      "quantidade": 1,
+      "valor": 6690
+    },
+    {
+      "marca": null,
+      "nome": "Águas Lavanda Desodorante Colônia Feminino 170 ml",
+      "precoDe": 9690,
+      "precoPor": 9690,
+      "quantidade": 1,
+      "valor": 9690
+    },
+    {
+      "marca": null,
+      "nome": "Essencial Supreme Feminino Deo Parfum 100 ml",
+      "precoDe": 25490,
+      "precoPor": 25490,
+      "quantidade": 1,
+      "valor": 25490
+    },
+    {
+      "marca": null,
+      "nome": "Refil Shampoo Vapt Vupt 2 em 1 Natura Naturé 250 ml",
+      "precoDe": 2690,
+      "precoPor": 2690,
+      "quantidade": 1,
+      "valor": 2690
+    },
+    {
+      "marca": null,
+      "nome": "Lenços Umedecidos com Fragrância 16 folhas",
+      "precoDe": 1060,
+      "precoPor": 1060,
+      "quantidade": 1,
+      "valor": 1060
+    },
+    {
+      "marca": null,
+      "nome": "Sabonetes em Barra Mamãe e Bebê",
+      "precoDe": 2600,
+      "precoPor": 2600,
+      "quantidade": 1,
+      "valor": 2600
+    },
+    {
+      "marca": null,
+      "nome": "Sacola de Presente Natura PP",
+      "precoDe": 350,
+      "precoPor": 350,
+      "quantidade": 1,
+      "valor": 350
+    },
+    {
+      "marca": null,
+      "nome": "Sabonete em Barra Puro Vegetal Tododia Noz Pecã e Cacau",
+      "precoDe": 800,
+      "precoPor": 800,
+      "quantidade": 1,
+      "valor": 800
+    },
+    {
+      "marca": null,
+      "nome": "Sabonete em Barra Puro Vegetal Tododia Noz Pecã e Cacau",
+      "precoDe": 800,
+      "precoPor": 800,
+      "quantidade": 1,
+      "valor": 800
+    }
+  ],
+  "subtotal": 50170,
+  "consultoria": 10561,
+  "desconto": null,
+  "cashback": null,
+  "frete": 0,
+  "total": 35202,
+  "formaPagamento": "CARTÃO DE CRÉDITO",
+  "status": "revisar",
+  "avisos": [
+    "total não fecha com itens − desconto + frete"
+  ]
+}

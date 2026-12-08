@@ -1,0 +1,58 @@
+{
+  "modelo": "cf",
+  "formato": "de_por",
+  "data": "2026-03-13T21:45:42Z",
+  "itens": [
+    {
+      "marca": null,
+      "nome": "Refil Creme Desodorante Nutritivo Corporal Tododia Macadâmia 400 ml",
+      "precoDe": 3820,
+      "precoPor": 3820,
+      "quantidade": 1,
+      "valor": 3820
+    },
+    {
+      "marca": null,
+      "nome": "Batom Multimix Cremoso Faces",
+      "precoDe": 2390,
+      "precoPor": 1673,
+      "quantidade": 2,
+      "valor": 3346
+    },
+    {
+      "marca": null,
+      "nome": "Batom Multimix Cremoso Faces",
+      "precoDe": 2390,
+      "precoPor": 1673,
+      "quantidade": 1,
+      "valor": 1673
+    },
+    {
+      "marca": null,
+      "nome": "Desodorante Colônia Biografia Masculino 100 ml",
+      "precoDe": 14690,
+      "precoPor": 12486,
+      "quantidade": 1,
+      "valor": 12486
+    },
+    {
+      "marca": null,
+      "nome": "Amostra Sérum Intensivo Multiclareador Chronos Derma 1 ml",
+      "precoDe": 500,
+      "precoPor": 0,
+      "quantidade": 1,
+      "valor": 0
+    }
+  ],
+  "subtotal": 21325,
+  "consultoria": 2430,
+  "desconto": 4855,
+  "cashback": null,
+  "frete": 0,
+  "total": 21325,
+  "formaPagamento": "CASHBACK",
+  "status": "revisar",
+  "avisos": [
+    "pago com cashback, mas o e-mail não informa o valor usado"
+  ]
+}

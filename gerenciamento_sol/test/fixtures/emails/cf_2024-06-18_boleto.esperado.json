@@ -1,0 +1,48 @@
+{
+  "modelo": "cf",
+  "formato": "de_por",
+  "data": "2024-06-18T07:01:50Z",
+  "itens": [
+    {
+      "marca": null,
+      "nome": "Sacola de Presente Natura PP",
+      "precoDe": 350,
+      "precoPor": 350,
+      "quantidade": 1,
+      "valor": 350
+    },
+    {
+      "marca": null,
+      "nome": "Desodorante Hidratante Corporal Perfumado Essencial Exclusivo 200 g",
+      "precoDe": 10990,
+      "precoPor": 6539,
+      "quantidade": 1,
+      "valor": 6539
+    },
+    {
+      "marca": null,
+      "nome": "Refil Creme Desodorante Nutritivo Corporal Tododia Macadâmia 400 ml",
+      "precoDe": 4990,
+      "precoPor": 3493,
+      "quantidade": 1,
+      "valor": 3493
+    },
+    {
+      "marca": null,
+      "nome": "Batom Multimix Cremoso Faces Cobre Sunset",
+      "precoDe": 1990,
+      "precoPor": 1184,
+      "quantidade": 2,
+      "valor": 2368
+    }
+  ],
+  "subtotal": 12750,
+  "consultoria": 3825,
+  "desconto": 7560,
+  "cashback": null,
+  "frete": 0,
+  "total": 12750,
+  "formaPagamento": "BOLETO",
+  "status": "ok",
+  "avisos": []
+}

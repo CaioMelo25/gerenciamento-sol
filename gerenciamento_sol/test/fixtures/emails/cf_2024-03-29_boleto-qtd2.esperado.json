@@ -1,0 +1,48 @@
+{
+  "modelo": "cf",
+  "formato": "de_por",
+  "data": "2024-03-29T06:01:59Z",
+  "itens": [
+    {
+      "marca": null,
+      "nome": "Desodorante Antitranspirante Roll on Tododia Algodão 70 ml",
+      "precoDe": 2690,
+      "precoPor": 1883,
+      "quantidade": 1,
+      "valor": 1883
+    },
+    {
+      "marca": null,
+      "nome": "Mamãe e Bebê Água de Colônia 100 ml",
+      "precoDe": 9690,
+      "precoPor": 6783,
+      "quantidade": 1,
+      "valor": 6783
+    },
+    {
+      "marca": null,
+      "nome": "Sabonete Líquido da Cabeça aos Pés Mamãe e Bebê 200 ml",
+      "precoDe": 4690,
+      "precoPor": 3283,
+      "quantidade": 1,
+      "valor": 3283
+    },
+    {
+      "marca": null,
+      "nome": "Sacola de Presente Natura PP",
+      "precoDe": 350,
+      "precoPor": 350,
+      "quantidade": 2,
+      "valor": 700
+    }
+  ],
+  "subtotal": 12649,
+  "consultoria": 3795,
+  "desconto": 5121,
+  "cashback": null,
+  "frete": 0,
+  "total": 12649,
+  "formaPagamento": "BOLETO",
+  "status": "ok",
+  "avisos": []
+}

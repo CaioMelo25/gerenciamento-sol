@@ -1,0 +1,32 @@
+{
+  "modelo": "cf",
+  "formato": "de_por",
+  "data": "2025-08-14T06:02:24Z",
+  "itens": [
+    {
+      "marca": null,
+      "nome": "Sabonete em Barra Puro Vegetal Ekos Castanha 100 g",
+      "precoDe": 990,
+      "precoPor": 990,
+      "quantidade": 1,
+      "valor": 990
+    },
+    {
+      "marca": null,
+      "nome": "Creme Antissinais Preenchimento e Revitalização 60+ Dia Chronos 40 g",
+      "precoDe": 7450,
+      "precoPor": 7450,
+      "quantidade": 1,
+      "valor": 7450
+    }
+  ],
+  "subtotal": 8440,
+  "consultoria": 2532,
+  "desconto": null,
+  "cashback": null,
+  "frete": 690,
+  "total": 9130,
+  "formaPagamento": "BOLETO",
+  "status": "ok",
+  "avisos": []
+}

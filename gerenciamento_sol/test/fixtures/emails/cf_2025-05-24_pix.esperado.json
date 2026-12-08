@@ -1,0 +1,72 @@
+{
+  "modelo": "cf",
+  "formato": "de_por",
+  "data": "2025-05-24T16:14:25Z",
+  "itens": [
+    {
+      "marca": null,
+      "nome": "Desodorante Perfume Ilía Completa Feminino 50 ml",
+      "precoDe": 18590,
+      "precoPor": 9760,
+      "quantidade": 1,
+      "valor": 9760
+    },
+    {
+      "marca": null,
+      "nome": "Sabonete Mamãe e Bebê 5 un de 100 g cada",
+      "precoDe": 4790,
+      "precoPor": 3592,
+      "quantidade": 1,
+      "valor": 3592
+    },
+    {
+      "marca": null,
+      "nome": "Protetor Térmico Força e Reparação Molecular Lumina 150 ml",
+      "precoDe": 7390,
+      "precoPor": 3880,
+      "quantidade": 1,
+      "valor": 3880
+    },
+    {
+      "marca": null,
+      "nome": "Desodorante Corporal Luna 100 ml",
+      "precoDe": 5190,
+      "precoPor": 2725,
+      "quantidade": 1,
+      "valor": 2725
+    },
+    {
+      "marca": null,
+      "nome": "Batom Multimix Cremoso Faces",
+      "precoDe": 1490,
+      "precoPor": 1117,
+      "quantidade": 1,
+      "valor": 1117
+    },
+    {
+      "marca": null,
+      "nome": "Amostra Ekos Frescor Cacau",
+      "precoDe": 500,
+      "precoPor": 0,
+      "quantidade": 1,
+      "valor": 0
+    },
+    {
+      "marca": null,
+      "nome": "Amostra Kaiak Ultra Feminino 3 un de 1 ml",
+      "precoDe": 500,
+      "precoPor": 0,
+      "quantidade": 1,
+      "valor": 0
+    }
+  ],
+  "subtotal": 21074,
+  "consultoria": 5785,
+  "desconto": 20376,
+  "cashback": null,
+  "frete": 0,
+  "total": 18074,
+  "formaPagamento": "PIX",
+  "status": "ok",
+  "avisos": []
+}

@@ -1,0 +1,40 @@
+{
+  "modelo": "cf",
+  "formato": "de_por",
+  "data": "2025-12-30T01:04:52Z",
+  "itens": [
+    {
+      "marca": null,
+      "nome": "Kit Lumina Antissinais Regenerador Capilar Completo (5 produtos)",
+      "precoDe": 18120,
+      "precoPor": 15402,
+      "quantidade": 1,
+      "valor": 15402
+    },
+    {
+      "marca": null,
+      "nome": "Desodorante Antitranspirante em Creme Tododia Macadâmia 80 g",
+      "precoDe": 1790,
+      "precoPor": 1521,
+      "quantidade": 1,
+      "valor": 1521
+    },
+    {
+      "marca": null,
+      "nome": "Amostra Protetor Solar Facial Pele Mista a Oleosa Natura Solar",
+      "precoDe": 500,
+      "precoPor": 0,
+      "quantidade": 1,
+      "valor": 0
+    }
+  ],
+  "subtotal": 16923,
+  "consultoria": 5077,
+  "desconto": 3487,
+  "cashback": null,
+  "frete": 0,
+  "total": 16923,
+  "formaPagamento": "PIX",
+  "status": "ok",
+  "avisos": []
+}

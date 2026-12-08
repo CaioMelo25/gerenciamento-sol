@@ -1,0 +1,50 @@
+{
+  "modelo": "cf",
+  "formato": "de_por",
+  "data": "2026-04-04T18:49:25Z",
+  "itens": [
+    {
+      "marca": null,
+      "nome": "Sabonete em Barra Puro Vegetal Cremoso e Esfoliante Ekos 4 un de 100 g",
+      "precoDe": 4590,
+      "precoPor": 3213,
+      "quantidade": 1,
+      "valor": 3213
+    },
+    {
+      "marca": null,
+      "nome": "Batom Color Hidra FPS 8 Faces",
+      "precoDe": 3590,
+      "precoPor": 2513,
+      "quantidade": 1,
+      "valor": 2513
+    },
+    {
+      "marca": null,
+      "nome": "Refil Creme de Pentear Selador de Cutículas Cabelos Secos ou Ressecados Lumina",
+      "precoDe": 4490,
+      "precoPor": 3143,
+      "quantidade": 1,
+      "valor": 3143
+    },
+    {
+      "marca": null,
+      "nome": "Caixa de Presente Natura Mamãe e Bebê 1 un",
+      "precoDe": 500,
+      "precoPor": 500,
+      "quantidade": 1,
+      "valor": 500
+    }
+  ],
+  "subtotal": 9369,
+  "consultoria": 1103,
+  "desconto": 3801,
+  "cashback": null,
+  "frete": 0,
+  "total": 9369,
+  "formaPagamento": "CASHBACK",
+  "status": "revisar",
+  "avisos": [
+    "pago com cashback, mas o e-mail não informa o valor usado"
+  ]
+}

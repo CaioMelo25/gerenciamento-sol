@@ -1,0 +1,88 @@
+{
+  "modelo": "cf",
+  "formato": "de_por",
+  "data": "2024-06-06T22:20:03Z",
+  "itens": [
+    {
+      "marca": null,
+      "nome": "Fluido Multiprotetor FPS 50 FPUVA 18 Chronos 50 ml",
+      "precoDe": 6890,
+      "precoPor": 6890,
+      "quantidade": 1,
+      "valor": 6890
+    },
+    {
+      "marca": null,
+      "nome": "Batom Matte Faces Cookie Nude 3,5g",
+      "precoDe": 1990,
+      "precoPor": 1393,
+      "quantidade": 1,
+      "valor": 1393
+    },
+    {
+      "marca": null,
+      "nome": "Creme Desodorante Nutritivo para o Corpo Tododia Macadâmia 200 ml",
+      "precoDe": 2290,
+      "precoPor": 2290,
+      "quantidade": 2,
+      "valor": 4580
+    },
+    {
+      "marca": null,
+      "nome": "Sabonete Líquido Cremoso para o Corpo Tododia Macadâmia 300 ml",
+      "precoDe": 3070,
+      "precoPor": 3070,
+      "quantidade": 1,
+      "valor": 3070
+    },
+    {
+      "marca": null,
+      "nome": "Creme Desodorante Nutritivo Para o Corpo Tododia Algodão",
+      "precoDe": 2190,
+      "precoPor": 1533,
+      "quantidade": 1,
+      "valor": 1533
+    },
+    {
+      "marca": null,
+      "nome": "Creme Nutritivo para as Mãos Tododia Algodão 50 ml",
+      "precoDe": 3290,
+      "precoPor": 2303,
+      "quantidade": 1,
+      "valor": 2303
+    },
+    {
+      "marca": null,
+      "nome": "Sabonetes em Barra Puro Vegetal Tododia Noz Pecã e Cacau",
+      "precoDe": 1300,
+      "precoPor": 1300,
+      "quantidade": 2,
+      "valor": 2600
+    },
+    {
+      "marca": null,
+      "nome": "Creme Nutritivo para as Mãos Tododia Noz Pecã e Cacau FPS 20 50 g",
+      "precoDe": 3290,
+      "precoPor": 2303,
+      "quantidade": 2,
+      "valor": 4606
+    },
+    {
+      "marca": null,
+      "nome": "Sabonete em Barra Tododia Todanoite 5 un de 90 g",
+      "precoDe": 2690,
+      "precoPor": 0,
+      "quantidade": 1,
+      "valor": 0
+    }
+  ],
+  "subtotal": 26975,
+  "consultoria": 8093,
+  "desconto": 6905,
+  "cashback": null,
+  "frete": 0,
+  "total": 26975,
+  "formaPagamento": "CARTÃO DE CRÉDITO",
+  "status": "ok",
+  "avisos": []
+}

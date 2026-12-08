@@ -1,0 +1,64 @@
+{
+  "modelo": "cf",
+  "formato": "de_por",
+  "data": "2025-04-02T22:38:27Z",
+  "itens": [
+    {
+      "marca": null,
+      "nome": "Desodorante Colônia Águas Lavanda Feminino 170 ml",
+      "precoDe": 10690,
+      "precoPor": 7483,
+      "quantidade": 1,
+      "valor": 7483
+    },
+    {
+      "marca": null,
+      "nome": "Refil Óleo Trifásico Desodorante Corporal Ekos Andiroba 200 ml",
+      "precoDe": 7190,
+      "precoPor": 5033,
+      "quantidade": 1,
+      "valor": 5033
+    },
+    {
+      "marca": null,
+      "nome": "Sabonete em Barra Puro Vegetal Tododia Acerola e Hibisco 5 un de 90 g",
+      "precoDe": 2630,
+      "precoPor": 2630,
+      "quantidade": 1,
+      "valor": 2630
+    },
+    {
+      "marca": null,
+      "nome": "Máscara Volume Fever Faces 7 ml",
+      "precoDe": 2990,
+      "precoPor": 2093,
+      "quantidade": 1,
+      "valor": 2093
+    },
+    {
+      "marca": null,
+      "nome": "Refil Creme para Pentear Reparador Tododia Flor de Cereja e Abacate 180 ml",
+      "precoDe": 2290,
+      "precoPor": 2290,
+      "quantidade": 1,
+      "valor": 2290
+    },
+    {
+      "marca": null,
+      "nome": "Amostra Multiprotetor Antissinais FPS 50 Chronos Derma 2 gramas",
+      "precoDe": 500,
+      "precoPor": 0,
+      "quantidade": 1,
+      "valor": 0
+    }
+  ],
+  "subtotal": 19529,
+  "consultoria": 6251,
+  "desconto": 6761,
+  "cashback": null,
+  "frete": 0,
+  "total": 19529,
+  "formaPagamento": "PIX",
+  "status": "ok",
+  "avisos": []
+}
