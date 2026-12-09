@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'core/tema.dart';
 import 'presentation/home/home_screen.dart';
 import 'providers.dart';
 
@@ -19,13 +20,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Gerenciamento Sol',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF5A67D8),
-          surface: Colors.white,
-        ),
-        useMaterial3: true,
-      ),
+      theme: temaSol(),
       home: const BuscaAoAbrir(child: HomePage()),
     );
   }

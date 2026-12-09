@@ -137,7 +137,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Relatórios'));
+    await tester.tap(find.text('Relatórios'));
     await tester.pumpAndSettle();
     expect(find.byType(RelatoriosScreen), findsOneWidget);
     expect(find.text('${hoje.ano}'), findsOneWidget);
@@ -151,7 +151,7 @@ void main() {
       expect(find.byType(RelatoriosScreen), findsNothing);
       expect(find.text(nomeDoMes(anterior.ano, anterior.mes)), findsOneWidget);
       expect(find.text('Faltou no mês'), findsOneWidget);
-      await tester.tap(find.byTooltip('Relatórios'));
+      await tester.tap(find.text('Relatórios'));
       await tester.pumpAndSettle();
     }
     await rolarAte(tester, find.text('Estoque estimado'));

@@ -4,13 +4,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/datas.dart';
 import '../../core/formatos.dart';
+import '../../core/tema.dart';
 import '../../data/relatorios.dart';
 import '../../providers.dart';
 import '../comum/mes.dart';
 import 'estoque_screen.dart';
 
-const _entrou = Color(0xFF15803D);
-const _saiu = Color(0xFFB91C1C);
+const _entrou = CoresSol.entrou;
+const _saiu = CoresSol.saiu;
 
 int _recebi(MesDoAno m) => m.recebiDeClientes + m.comissoes;
 

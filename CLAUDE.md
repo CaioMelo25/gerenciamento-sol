@@ -13,6 +13,10 @@ Plano completo e fases: `docs/PLANO.md`. Trabalhar uma fase por vez.
     `compras.dart`, `vendas.dart` (vendas, fiado, pagamentos), `resumo.dart` (números do mês), `relatorios.dart` (rateio por item, custo médio, lucro, ano, estoque), `contas.dart`, `revisao.dart`,
     `backup.dart` (cópia de segurança: gerar, conferir, restaurar). Esquemas salvos em `drift_schemas/`.
   - `lib/core/datas.dart` — mês e dia sempre no fuso de Brasília.
+  - `lib/core/tema.dart` — identidade visual "verde natureza" (`CoresSol`, `temaSol()`); letra Nunito
+    embutida em `assets/fonts/` (funciona offline). Usar `CoresSol.entrou`/`saiu` para dinheiro
+    que entra/sai, em vez de cores soltas. Ícone: `assets/icon.png` + `icon_foreground.png`
+    → `dart run flutter_launcher_icons` (depois desfazer a mudança que ele faz no `project.pbxproj` do iOS).
   - `lib/ingestion/` — parser dos e-mails, validação, categorizador, deduplicação,
     `importador.dart` (.eml → banco, reprocessar), `caixa_de_email.dart` (IMAP do Gmail),
     `cofre_senhas.dart` (senhas de app no armazenamento seguro) e `sincronizador.dart`.

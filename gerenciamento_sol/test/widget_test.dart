@@ -30,7 +30,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Início'), findsOneWidget);
+    expect(find.text('Gerenciamento Sol'), findsOneWidget);
     expect(find.text('Nova venda'), findsOneWidget);
     expect(find.text('Sobrou no mês'), findsOneWidget);
     expect(
