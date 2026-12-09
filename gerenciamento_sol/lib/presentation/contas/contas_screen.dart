@@ -82,19 +82,36 @@ class _CartaoConta extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final semSenha =
+        ref
+            .watch(contasSemSenhaProvider)
+            .valueOrNull
+            ?.contains(conta.endereco) ??
+        false;
     return Card(
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        // tocar: digitar a senha de app de novo (faltando ou trocada no Google)
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => AdicionarContaScreen(endereco: conta.endereco),
+          ),
+        ),
         leading: const Icon(Icons.mail_outline, size: 32),
         title: Text(
           emailQuebravel(conta.endereco),
           style: const TextStyle(fontSize: 18),
         ),
         subtitle: Text(
-          conta.ultimaSync == null
+          semSenha
+              ? 'Falta a senha de app: toque aqui para digitar'
+              : conta.ultimaSync == null
               ? 'Ainda não buscou pedidos'
               : 'Última busca: ${dataEHora(conta.ultimaSync!)}',
-          style: const TextStyle(fontSize: 16),
+          style: TextStyle(
+            fontSize: 16,
+            color: semSenha ? Theme.of(context).colorScheme.error : null,
+          ),
         ),
         trailing: IconButton(
           tooltip: 'Remover conta',

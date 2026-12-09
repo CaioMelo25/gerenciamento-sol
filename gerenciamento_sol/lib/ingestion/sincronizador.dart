@@ -121,6 +121,13 @@ class Sincronizador {
     return db.adicionarContaEmail(limpo);
   }
 
+  /// Senha nova para uma conta já cadastrada (senha trocada no Google, ou
+  /// celular novo/cópia restaurada: a senha não vem junto). Testa antes de gravar.
+  Future<void> trocarSenha(String endereco, String senha) async {
+    await testarConta(endereco, senha);
+    await cofre.gravar(endereco, senha);
+  }
+
   Future<void> removerConta(ContaEmail conta) async {
     await cofre.apagar(conta.endereco);
     await db.removerConta(conta.id);

@@ -10,12 +10,13 @@ Plano completo e fases: `docs/PLANO.md`. Trabalhar uma fase por vez.
 
 - `gerenciamento_sol/` — app Flutter (Riverpod 2, Drift/SQLite, fl_chart, intl).
   - `lib/data/` — banco Drift: `tabelas.dart` (esquema), `database.dart`, e as extensões
-    `compras.dart`, `vendas.dart` (vendas, fiado, pagamentos), `resumo.dart` (números do mês), `relatorios.dart` (rateio por item, custo médio, lucro, ano, estoque), `contas.dart`, `revisao.dart`. Esquemas salvos em `drift_schemas/`.
+    `compras.dart`, `vendas.dart` (vendas, fiado, pagamentos), `resumo.dart` (números do mês), `relatorios.dart` (rateio por item, custo médio, lucro, ano, estoque), `contas.dart`, `revisao.dart`,
+    `backup.dart` (cópia de segurança: gerar, conferir, restaurar). Esquemas salvos em `drift_schemas/`.
   - `lib/core/datas.dart` — mês e dia sempre no fuso de Brasília.
   - `lib/ingestion/` — parser dos e-mails, validação, categorizador, deduplicação,
     `importador.dart` (.eml → banco, reprocessar), `caixa_de_email.dart` (IMAP do Gmail),
     `cofre_senhas.dart` (senhas de app no armazenamento seguro) e `sincronizador.dart`.
-  - `lib/presentation/` — telas (`contas/`, `revisao/`, `vendas/`, `clientes/`, `relatorios/`, `home/`);
+  - `lib/presentation/` — telas (`ajustes/`, `contas/`, `revisao/`, `vendas/`, `clientes/`, `relatorios/`, `home/`);
     `comum/campos.dart` tem o campo de valor, a escolha da forma de pagamento e o diálogo de receber; `comum/mes.dart` o seletor de mês. Providers em `lib/providers.dart`.
     Cores das categorias: tabela `categorias` (semeada de `lib/data/categorias_padrao.dart`).
   - `test/fixtures/emails/` — e-mails de teste **anonimizados** + `*.esperado.json`.
@@ -34,6 +35,9 @@ flutter test
 IMAP_REAL=1 flutter test test/integracao                    # busca de verdade nas contas do .env (só contagens)
 flutter build apk --release --split-per-abi                 # APK: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 ```
+
+Entrega de versão nova para o celular dela: `/entregar-apk` (sobe a versão, testa, confere a
+assinatura da keystore, gera o "o que mudou"). Nunca pedir para ela desinstalar o app.
 
 ## Domínio (e-mail "Seu pedido foi aprovado!" da Natura)
 

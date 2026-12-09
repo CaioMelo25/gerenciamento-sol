@@ -140,6 +140,17 @@ tudo o que foi comprado desde 2024. Sem mudança de esquema (continua v1).
 - Build: `flutter build apk --release --split-per-abi` → `app-arm64-v8a-release.apk`.
 - 1ª instalação: no cabo (`flutter install`), junto com ela, configurando as contas. Atualizações: mandar o APK por WhatsApp/Drive. Mesmo ID + mesma keystore atualiza por cima sem perder dados. Subir o `version: x.y.z+N` do pubspec a cada entrega.
 
+**Feito (dez/2026):** Configurações (engrenagem no Início): contas de e-mail, cópia de segurança
+e versão. "Fazer cópia agora" gera um retrato do banco (`VACUUM INTO`) e abre o compartilhar
+(Drive, WhatsApp, Gmail); "Restaurar uma cópia" escolhe o arquivo, confere se é deste app e não
+é de versão mais nova, mostra quantas vendas/clientes/pedidos tem e a última venda, e só troca
+depois do "Restaurar" (fecha o banco, copia, reabre; o drift migra cópias antigas). Lembrete no
+Início quando há vendas e a última cópia tem mais de 30 dias. Auto Backup do Android continua
+ligado para o banco, mas as senhas de app ficam fora (`res/xml/backup_rules.xml` e
+`data_extraction_rules.xml`); contas sem senha (celular novo, cópia restaurada) aparecem no
+Início e na tela de contas, e tocar na conta deixa digitar a senha de novo. Skill
+`/entregar-apk` (versão, testes, build, conferência da assinatura, tag, "o que mudou").
+
 ## Como trabalhar comigo neste projeto
 
 - **`CLAUDE.md` na raiz (o que mais rende):** propósito, glossário do domínio (De/Por, consultoria, as duas igualdades), comandos (`flutter test`, `dart run build_runner build`, build do APK), regras (dinheiro em centavos; e-mail real nunca no git; UI em PT-BR; mudança no parser começa por um e-mail de teste).

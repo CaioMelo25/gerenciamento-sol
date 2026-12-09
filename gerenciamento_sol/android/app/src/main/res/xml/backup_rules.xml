@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Auto Backup do Android (até o Android 11). O banco (vendas, fiado, compras)
+     continua na cópia automática do Google. As senhas de app NÃO: são cifradas com
+     uma chave que fica presa ao aparelho, e restauradas em outro celular dariam erro
+     ("Failed to unwrap key"). No celular novo o app pede para digitar a senha de novo. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="FlutterSecureStorage.xml" />
+    <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration.xml" />
+</full-backup-content>

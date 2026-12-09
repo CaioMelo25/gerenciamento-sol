@@ -2,11 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../providers.dart';
+import '../ajustes/ajustes_screen.dart';
 import '../contas/contas_screen.dart';
 import '../revisao/revisao_screen.dart';
 
-/// Topo da tela inicial: busca em andamento, pedidos para revisar, ou o convite
-/// para cadastrar a primeira conta.
+/// Topo da tela inicial: busca em andamento, convite para cadastrar a primeira
+/// conta, senha de app faltando, pedidos para revisar e lembrete de cópia.
 class FaixaDeAvisos extends ConsumerWidget {
   const FaixaDeAvisos({super.key});
 
@@ -16,6 +17,8 @@ class FaixaDeAvisos extends ConsumerWidget {
     final semContas = ref.watch(contasProvider).valueOrNull?.isEmpty ?? false;
     final revisar =
         ref.watch(pedidosParaRevisarProvider).valueOrNull?.length ?? 0;
+    final semSenha = ref.watch(contasSemSenhaProvider).valueOrNull ?? const [];
+    final lembrarCopia = ref.watch(lembrarCopiaProvider);
     final cores = Theme.of(context).colorScheme;
 
     void abrir(Widget tela) =>
@@ -38,6 +41,15 @@ class FaixaDeAvisos extends ConsumerWidget {
             texto: 'Cadastre o e-mail da Natura para importar as compras',
             aoTocar: () => abrir(const ContasScreen()),
           ),
+        if (semSenha.isNotEmpty)
+          _Faixa(
+            cor: cores.errorContainer,
+            icone: Icons.key_outlined,
+            texto: semSenha.length == 1
+                ? 'Digite de novo a senha de app de 1 conta'
+                : 'Digite de novo a senha de app de ${semSenha.length} contas',
+            aoTocar: () => abrir(const ContasScreen()),
+          ),
         if (revisar > 0)
           _Faixa(
             cor: cores.errorContainer,
@@ -46,6 +58,13 @@ class FaixaDeAvisos extends ConsumerWidget {
                 ? '1 pedido para revisar'
                 : '$revisar pedidos para revisar',
             aoTocar: () => abrir(const RevisaoScreen()),
+          ),
+        if (lembrarCopia)
+          _Faixa(
+            cor: cores.tertiaryContainer,
+            icone: Icons.cloud_upload_outlined,
+            texto: 'Faça uma cópia de segurança das vendas',
+            aoTocar: () => abrir(const AjustesScreen()),
           ),
       ],
     );

@@ -1,6 +1,13 @@
+import 'dart:io';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:package_info_plus/package_info_plus.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 import 'core/datas.dart';
+import 'data/backup.dart';
 import 'data/contas.dart';
 import 'data/database.dart';
 import 'data/relatorios.dart';
@@ -148,3 +155,72 @@ final pagamentosDaVendaProvider = StreamProvider.autoDispose
     .family<List<Pagamento>, int>(
       (ref, id) => ref.watch(bancoProvider).watchPagamentosDaVenda(id),
     );
+
+// Contas sem senha (celular novo ou cópia restaurada: a senha não vem junto).
+
+final contasSemSenhaProvider = FutureProvider<List<String>>((ref) async {
+  final contas = await ref.watch(contasProvider.future);
+  final cofre = ref.watch(cofreProvider);
+  return [
+    for (final c in contas)
+      if (await cofre.ler(c.endereco) == null) c.endereco,
+  ];
+});
+
+// Cópia de segurança.
+
+final copiaDeSegurancaProvider = Provider<CopiaDeSeguranca>(
+  (ref) => CopiaDeSeguranca(
+    pastaDoApp: getApplicationDocumentsDirectory,
+    pastaTemporaria: getTemporaryDirectory,
+  ),
+);
+
+final ultimaCopiaProvider = FutureProvider<DateTime?>(
+  (ref) => ref.watch(copiaDeSegurancaProvider).ultima(),
+);
+
+final temVendasProvider = StreamProvider<bool>(
+  (ref) => ref.watch(bancoProvider).watchTemVendas(),
+);
+
+/// Já há vendas e a última cópia tem mais de 30 dias (ou nunca foi feita).
+final lembrarCopiaProvider = Provider<bool>((ref) {
+  final ultima = ref.watch(ultimaCopiaProvider);
+  final temVendas = ref.watch(temVendasProvider).valueOrNull;
+  if (!ultima.hasValue || temVendas == null) return false;
+  return precisaLembrarCopia(ultima: ultima.value, temVendas: temVendas);
+});
+
+/// Abre o "compartilhar" do Android com o arquivo. true = ela escolheu para onde.
+/// Nos testes: substituído.
+final compartilharArquivoProvider = Provider<Future<bool> Function(File)>(
+  (ref) => (arquivo) async {
+    final r = await SharePlus.instance.share(
+      ShareParams(
+        files: [XFile(arquivo.path, mimeType: 'application/octet-stream')],
+        subject: 'Cópia de segurança do Gerenciamento Sol',
+      ),
+    );
+    return r.status != ShareResultStatus.dismissed;
+  },
+);
+
+/// Deixa ela escolher um arquivo (Drive, Downloads, WhatsApp...) e devolve uma
+/// cópia local dele. null = desistiu. Nos testes: substituído.
+final escolherArquivoProvider = Provider<Future<File?> Function()>(
+  (ref) => () async {
+    final escolhido = await FilePicker.pickFile();
+    if (escolhido == null) return null;
+    final destino = File(
+      '${(await getTemporaryDirectory()).path}/copia-para-restaurar.sqlite',
+    );
+    await destino.writeAsBytes(await escolhido.xFile.readAsBytes());
+    return destino;
+  },
+);
+
+/// "1.0.0" (o número de build do APK por arquitetura, ex. 2001, não ajuda ela).
+final versaoDoAppProvider = FutureProvider<String>(
+  (ref) async => (await PackageInfo.fromPlatform()).version,
+);

@@ -306,3 +306,11 @@ extension VendasConsultasDb on AppDatabase {
     ];
   }
 }
+
+extension TemVendasDb on AppDatabase {
+  /// Já existe alguma venda? (para lembrar da cópia de segurança)
+  Stream<bool> watchTemVendas() => customSelect(
+    'SELECT EXISTS (SELECT 1 FROM vendas) AS tem',
+    readsFrom: {vendas},
+  ).watchSingle().map((l) => l.read<bool>('tem'));
+}

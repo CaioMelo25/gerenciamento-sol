@@ -5,9 +5,9 @@ import '../../core/formatos.dart';
 import '../../data/relatorios.dart';
 import '../../data/resumo.dart';
 import '../../providers.dart';
+import '../ajustes/ajustes_screen.dart';
 import '../clientes/clientes_screen.dart';
 import '../comum/mes.dart';
-import '../contas/contas_screen.dart';
 import '../relatorios/compras_do_mes_screen.dart';
 import '../relatorios/grafico_categorias.dart';
 import '../relatorios/relatorios_screen.dart';
@@ -40,11 +40,6 @@ class HomePage extends ConsumerWidget {
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.mail_outline),
-            onPressed: () => abrir(const ContasScreen()),
-            tooltip: 'Contas de e-mail',
-          ),
-          IconButton(
             icon: const Icon(Icons.people_outline),
             onPressed: () => abrir(const ClientesScreen()),
             tooltip: 'Clientes e fiado',
@@ -58,6 +53,11 @@ class HomePage extends ConsumerWidget {
             icon: const Icon(Icons.bar_chart),
             onPressed: () => abrir(const RelatoriosScreen()),
             tooltip: 'Relatórios',
+          ),
+          IconButton(
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => abrir(const AjustesScreen()),
+            tooltip: 'Configurações',
           ),
         ],
       ),

@@ -7,7 +7,10 @@ import '../../providers.dart';
 
 /// Cadastro de uma conta do Gmail com senha de app (testa antes de salvar).
 class AdicionarContaScreen extends ConsumerStatefulWidget {
-  const AdicionarContaScreen({super.key});
+  const AdicionarContaScreen({super.key, this.endereco});
+
+  /// Conta já cadastrada: só digitar a senha de app de novo.
+  final String? endereco;
 
   @override
   ConsumerState<AdicionarContaScreen> createState() =>
@@ -15,7 +18,7 @@ class AdicionarContaScreen extends ConsumerStatefulWidget {
 }
 
 class _AdicionarContaScreenState extends ConsumerState<AdicionarContaScreen> {
-  final _email = TextEditingController();
+  late final _email = TextEditingController(text: widget.endereco);
   final _senha = TextEditingController();
   bool _testando = false;
   bool _mostrarSenha = false;
@@ -36,7 +39,8 @@ class _AdicionarContaScreenState extends ConsumerState<AdicionarContaScreen> {
       return;
     }
     final db = ref.read(bancoProvider);
-    if ((await db.contas()).any((c) => c.endereco == email)) {
+    final trocandoSenha = widget.endereco != null;
+    if (!trocandoSenha && (await db.contas()).any((c) => c.endereco == email)) {
       setState(() => _erro = 'Essa conta já está cadastrada.');
       return;
     }
@@ -45,10 +49,22 @@ class _AdicionarContaScreenState extends ConsumerState<AdicionarContaScreen> {
       _erro = null;
     });
     try {
-      await ref.read(sincronizadorProvider).adicionarConta(email, senha);
+      final sincronizador = ref.read(sincronizadorProvider);
+      if (trocandoSenha) {
+        await sincronizador.trocarSenha(email, senha);
+      } else {
+        await sincronizador.adicionarConta(email, senha);
+      }
+      ref.invalidate(contasSemSenhaProvider);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Conta adicionada. Buscando pedidos...')),
+        SnackBar(
+          content: Text(
+            trocandoSenha
+                ? 'Senha salva. Buscando pedidos...'
+                : 'Conta adicionada. Buscando pedidos...',
+          ),
+        ),
       );
       Navigator.of(context).pop();
       ref.read(buscaPedidosProvider.notifier).buscar().ignore();
@@ -79,12 +95,17 @@ class _AdicionarContaScreenState extends ConsumerState<AdicionarContaScreen> {
   Widget build(BuildContext context) {
     const texto = TextStyle(fontSize: 18);
     return Scaffold(
-      appBar: AppBar(title: const Text('Adicionar conta')),
+      appBar: AppBar(
+        title: Text(
+          widget.endereco == null ? 'Adicionar conta' : 'Senha de app',
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           TextField(
             controller: _email,
+            readOnly: widget.endereco != null,
             keyboardType: TextInputType.emailAddress,
             autocorrect: false,
             style: texto,
