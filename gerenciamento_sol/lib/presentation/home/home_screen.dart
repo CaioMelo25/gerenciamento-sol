@@ -1,29 +1,36 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:gerenciamento_sol/presentation/reports/reports_screen.dart';
-import 'package:gerenciamento_sol/providers.dart';
-import 'package:intl/intl.dart';
-import 'package:fl_chart/fl_chart.dart';
-import '../clientes/clientes_screen.dart';
-import '../contas/contas_screen.dart';
-import '../vendas/vendas_screen.dart';
-import '../reports/ranking_screen.dart';
-import 'faixa_de_avisos.dart';
-import '../../core/constants.dart';
+import 'package:material_ui/material_ui.dart';
 
+import '../../core/formatos.dart';
+import '../../data/relatorios.dart';
+import '../../data/resumo.dart';
+import '../../providers.dart';
+import '../clientes/clientes_screen.dart';
+import '../comum/mes.dart';
+import '../contas/contas_screen.dart';
+import '../relatorios/compras_do_mes_screen.dart';
+import '../relatorios/grafico_categorias.dart';
+import '../relatorios/relatorios_screen.dart';
+import '../vendas/vendas_screen.dart';
+import 'faixa_de_avisos.dart';
+
+const _verde = Color(0xFF15803D);
+const _vermelho = Color(0xFFB91C1C);
+
+/// Início: o mês dela em números (definições em docs/PLANO.md).
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final selectedYear = ref.watch(selectedYearProvider);
-    final selectedMonth = ref.watch(selectedMonthProvider);
-    final dashboardAsync = ref.watch(dashboardProvider);
+    final resumo = ref.watch(resumoMesProvider).valueOrNull;
+    // ao trocar de mês, não mostrar o lucro do mês anterior enquanto calcula
+    final lucroAsync = ref.watch(lucroMesProvider);
+    final lucro = lucroAsync.isLoading ? null : lucroAsync.valueOrNull;
+    final gastos = ref.watch(gastosPorCategoriaProvider).valueOrNull;
 
-    final formatadorMoeda = NumberFormat.currency(
-      locale: 'pt_BR',
-      symbol: 'R\$',
-    );
+    void abrir(Widget tela) =>
+        Navigator.of(context).push(MaterialPageRoute(builder: (_) => tela));
 
     return Scaffold(
       appBar: AppBar(
@@ -34,31 +41,23 @@ class HomePage extends ConsumerWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.mail_outline),
-            onPressed: () => Navigator.of(
-              context,
-            ).push(MaterialPageRoute(builder: (_) => const ContasScreen())),
+            onPressed: () => abrir(const ContasScreen()),
             tooltip: 'Contas de e-mail',
           ),
           IconButton(
-            icon: const Icon(Icons.assessment_outlined),
-            onPressed: () => Navigator.of(
-              context,
-            ).push(MaterialPageRoute(builder: (_) => const ReportsScreen())),
-            tooltip: 'Relatórios',
-          ),
-          IconButton(
             icon: const Icon(Icons.people_outline),
-            onPressed: () => Navigator.of(
-              context,
-            ).push(MaterialPageRoute(builder: (_) => const ClientesScreen())),
+            onPressed: () => abrir(const ClientesScreen()),
             tooltip: 'Clientes e fiado',
           ),
           IconButton(
             icon: const Icon(Icons.receipt_long_outlined),
-            onPressed: () => Navigator.of(
-              context,
-            ).push(MaterialPageRoute(builder: (_) => const VendasScreen())),
+            onPressed: () => abrir(const VendasScreen()),
             tooltip: 'Vendas',
+          ),
+          IconButton(
+            icon: const Icon(Icons.bar_chart),
+            onPressed: () => abrir(const RelatoriosScreen()),
+            tooltip: 'Relatórios',
           ),
         ],
       ),
@@ -67,76 +66,90 @@ class HomePage extends ConsumerWidget {
         children: [
           const FaixaDeAvisos(),
           Expanded(
-            child: dashboardAsync.when(
-              data: (data) => ListView(
-                padding: const EdgeInsets.all(16.0),
-                children: [
-                  Text(
-                    'Acompanhando as vendas de $selectedMonth/$selectedYear',
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.secondary,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  const _FilterCard(),
-                  const SizedBox(height: 16),
-                  Row(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
+              children: [
+                const SeletorDeMes(),
+                const SizedBox(height: 12),
+                if (resumo == null)
+                  const Padding(
+                    padding: EdgeInsets.all(32),
+                    child: Center(child: CircularProgressIndicator()),
+                  )
+                else ...[
+                  _CartaoCaixa(resumo),
+                  const SizedBox(height: 8),
+                  _Par(
                     children: [
                       Expanded(
-                        child: _DashboardCard(
-                          title: 'Entradas',
-                          value: formatadorMoeda.format(
-                            data['totalVendas'] ?? 0,
-                          ),
-                          icon: Icons.trending_up,
-                          iconColor: const Color(0xFF16A34A),
+                        child: CartaoNumero(
+                          titulo: 'Gastei',
+                          valor: resumo.gastei,
+                          detalhe: 'Compras na Natura',
+                          cor: _vermelho,
+                          aoTocar: () => abrir(const ComprasDoMesScreen()),
                         ),
                       ),
-                      const SizedBox(width: 16),
                       Expanded(
-                        child: GestureDetector(
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => ExpenditureRankingScreen(
-                                  year: selectedYear,
-                                  month: selectedMonth,
-                                ),
-                              ),
-                            );
-                          },
-                          child: _DashboardCard(
-                            title: 'Gastos',
-                            value: formatadorMoeda.format(
-                              data['totalCompras'] ?? 0,
-                            ),
-                            icon: Icons.trending_down,
-                            iconColor: const Color(0xFFDC2626),
-                          ),
+                        child: CartaoNumero(
+                          titulo: 'Recebi',
+                          valor: resumo.recebi,
+                          detalhe:
+                              'Clientes ${reais(resumo.recebiDeClientes)}\n'
+                              'Comissão ${reais(resumo.comissoes)}',
+                          cor: _verde,
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 16),
-                  _DashboardCard(
-                    title: 'Saldo do Mês',
-                    value: formatadorMoeda.format(
-                      (data['totalVendas'] ?? 0) - (data['totalCompras'] ?? 0),
-                    ),
-                    icon: Icons.account_balance_wallet_outlined,
-                    iconColor: Theme.of(context).colorScheme.secondary,
-                    isTotal: true,
+                  _Par(
+                    children: [
+                      Expanded(
+                        child: CartaoNumero(
+                          titulo: 'Vendi',
+                          valor: resumo.vendi,
+                          detalhe: 'Pagas ou não',
+                          aoTocar: () => abrir(const VendasScreen()),
+                        ),
+                      ),
+                      Expanded(
+                        child: CartaoNumero(
+                          titulo: 'A receber',
+                          valor: resumo.aReceber,
+                          detalhe: 'Fiado de todos os meses',
+                          cor: resumo.aReceber > 0 ? _vermelho : null,
+                          aoTocar: () => abrir(const ClientesScreen()),
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 24),
-                  const _GastosPieChartCard(),
-                  const SizedBox(height: 16),
-                  const _VendasPieChartCard(),
+                  if (lucro != null) ...[
+                    const SizedBox(height: 8),
+                    _CartaoLucro(lucro),
+                  ],
                 ],
-              ),
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (err, _) =>
-                  Center(child: Text('Erro ao carregar dashboard: $err')),
+                const SizedBox(height: 8),
+                Card(
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: () => abrir(const ComprasDoMesScreen()),
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Gastos por categoria',
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 12),
+                          if (gastos != null) GraficoCategorias(gastos),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -145,175 +158,54 @@ class HomePage extends ConsumerWidget {
   }
 }
 
-class _FilterCard extends ConsumerWidget {
-  const _FilterCard();
+/// Recebi − Gastei: quanto sobrou (ou faltou) de dinheiro no mês.
+/// Dois cartões lado a lado, com a mesma altura.
+class _Par extends StatelessWidget {
+  const _Par({required this.children});
+  final List<Widget> children;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final selectedYear = ref.watch(selectedYearProvider);
-    final selectedMonth = ref.watch(selectedMonthProvider);
-    final meses = {
-      1: 'Janeiro',
-      2: 'Fevereiro',
-      3: 'Março',
-      4: 'Abril',
-      5: 'Maio',
-      6: 'Junho',
-      7: 'Julho',
-      8: 'Agosto',
-      9: 'Setembro',
-      10: 'Outubro',
-      11: 'Novembro',
-      12: 'Dezembro',
-    };
-
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 16.0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            DropdownButton<int>(
-              value: selectedYear,
-              underline: const SizedBox(),
-              items: [2024, 2025, 2026]
-                  .map(
-                    (ano) => DropdownMenuItem(
-                      value: ano,
-                      child: Text(ano.toString()),
-                    ),
-                  )
-                  .toList(),
-              onChanged: (val) =>
-                  ref.read(selectedYearProvider.notifier).state = val!,
-            ),
-            DropdownButton<int>(
-              value: selectedMonth,
-              underline: const SizedBox(),
-              items: meses.entries
-                  .map(
-                    (mes) => DropdownMenuItem(
-                      value: mes.key,
-                      child: Text(mes.value),
-                    ),
-                  )
-                  .toList(),
-              onChanged: (val) =>
-                  ref.read(selectedMonthProvider.notifier).state = val!,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => IntrinsicHeight(
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: children,
+    ),
+  );
 }
 
-class _DashboardCard extends StatelessWidget {
-  final String title;
-  final String value;
-  final IconData icon;
-  final Color iconColor;
-  final bool isTotal;
-
-  const _DashboardCard({
-    required this.title,
-    required this.value,
-    required this.icon,
-    required this.iconColor,
-    this.isTotal = false,
-  });
+class _CartaoCaixa extends StatelessWidget {
+  const _CartaoCaixa(this.resumo);
+  final ResumoMes resumo;
 
   @override
   Widget build(BuildContext context) {
+    final caixa = resumo.caixa;
+    final cor = caixa >= 0 ? _verde : _vermelho;
     return Card(
+      color: caixa >= 0 ? const Color(0xFFDCFCE7) : const Color(0xFFFEE2E2),
       child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(title, style: Theme.of(context).textTheme.titleSmall),
-                Icon(icon, color: iconColor, size: 20),
-              ],
-            ),
-            const SizedBox(height: 8),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                value,
-                style: TextStyle(
-                  fontSize: isTotal ? 24 : 18,
-                  fontWeight: FontWeight.bold,
-                  color: iconColor,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _GastosPieChartCard extends ConsumerWidget {
-  const _GastosPieChartCard();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final gastosAsync = ref.watch(categoryMixProvider);
-
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              "Gastos por Categoria",
-              style: Theme.of(context).textTheme.titleMedium,
+              caixa >= 0 ? 'Sobrou no mês' : 'Faltou no mês',
+              style: const TextStyle(fontSize: 18),
             ),
-            const SizedBox(height: 24),
-            gastosAsync.when(
-              data: (data) => Column(
-                children: [
-                  SizedBox(
-                    height: 150,
-                    child: PieChart(
-                      PieChartData(
-                        sectionsSpace: 2,
-                        centerSpaceRadius: 40,
-                        sections: data
-                            .map(
-                              (e) => PieChartSectionData(
-                                value: (e['qtd_comprada'] as num).toDouble(),
-                                title: '',
-                                color: obterCorCategoria(e['categoria']),
-                                radius: 50,
-                              ),
-                            )
-                            .toList(),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  Wrap(
-                    spacing: 12,
-                    runSpacing: 8,
-                    children: data
-                        .map(
-                          (e) => _ItemLegenda(
-                            label: e['categoria'],
-                            cor: obterCorCategoria(e['categoria']),
-                          ),
-                        )
-                        .toList(),
-                  ),
-                ],
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                reais(caixa.abs()),
+                style: TextStyle(
+                  fontSize: 34,
+                  fontWeight: FontWeight.bold,
+                  color: cor,
+                ),
               ),
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => const Text("Erro ao carregar gráfico"),
+            ),
+            Text(
+              'Entrou ${reais(resumo.recebi)} · saiu ${reais(resumo.gastei)}',
+              style: const TextStyle(fontSize: 16),
             ),
           ],
         ),
@@ -322,35 +214,121 @@ class _GastosPieChartCard extends ConsumerWidget {
   }
 }
 
-class _ItemLegenda extends StatelessWidget {
-  final String label;
-  final Color cor;
-  const _ItemLegenda({required this.label, required this.cor});
+class CartaoNumero extends StatelessWidget {
+  const CartaoNumero({
+    super.key,
+    required this.titulo,
+    required this.valor,
+    required this.detalhe,
+    this.cor,
+    this.aoTocar,
+  });
+
+  final String titulo;
+  final int valor;
+  final String detalhe;
+  final Color? cor;
+  final VoidCallback? aoTocar;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    child: InkWell(
+      borderRadius: BorderRadius.circular(12),
+      onTap: aoTocar,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(titulo, style: const TextStyle(fontSize: 18)),
+                ),
+                if (aoTocar != null) const Icon(Icons.chevron_right, size: 20),
+              ],
+            ),
+            const SizedBox(height: 4),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                reais(valor),
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                  color: cor,
+                ),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(detalhe, style: const TextStyle(fontSize: 14)),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+class _CartaoLucro extends StatelessWidget {
+  const _CartaoLucro(this.lucro);
+  final LucroMes lucro;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
+    const texto = TextStyle(fontSize: 16);
+    Widget linha(String rotulo, String valor) => Row(
       children: [
-        Container(
-          width: 12,
-          height: 12,
-          decoration: BoxDecoration(color: cor, shape: BoxShape.circle),
-        ),
-        const SizedBox(width: 6),
-        Text(
-          label,
-          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
-        ),
+        Expanded(child: Text(rotulo, style: texto)),
+        Text(valor, style: texto),
       ],
     );
-  }
-}
-
-class _VendasPieChartCard extends ConsumerWidget {
-  const _VendasPieChartCard();
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return const SizedBox.shrink();
+    final semVendas = lucro.vendasComProdutos == 0;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Lucro estimado', style: TextStyle(fontSize: 18)),
+            if (semVendas)
+              const Padding(
+                padding: EdgeInsets.only(top: 8),
+                child: Text(
+                  'Para ver o lucro, escolha os produtos ao anotar as vendas.',
+                  style: texto,
+                ),
+              )
+            else ...[
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  reais(lucro.lucro),
+                  style: TextStyle(
+                    fontSize: 26,
+                    fontWeight: FontWeight.bold,
+                    color: lucro.lucro >= 0 ? _verde : _vermelho,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              linha('Vendas com produtos', reais(lucro.vendasComProdutos)),
+              linha('− Custo desses produtos', reais(lucro.custo)),
+              linha('+ Comissão Natura', reais(lucro.comissoes)),
+            ],
+            if (lucro.quantasSemProdutos > 0)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  lucro.quantasSemProdutos == 1
+                      ? '1 venda sem produtos escolhidos ficou fora desta conta.'
+                      : '${lucro.quantasSemProdutos} vendas sem produtos escolhidos '
+                            'ficaram fora desta conta.',
+                  style: const TextStyle(fontSize: 14),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
   }
 }

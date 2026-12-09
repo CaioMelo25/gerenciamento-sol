@@ -1,7 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'core/datas.dart';
 import 'data/contas.dart';
 import 'data/database.dart';
+import 'data/relatorios.dart';
+import 'data/resumo.dart';
 import 'data/revisao.dart';
 import 'data/vendas.dart';
 import 'ingestion/caixa_de_email.dart';
@@ -78,36 +81,42 @@ final buscaPedidosProvider = NotifierProvider<BuscaPedidos, EstadoBusca>(
   BuscaPedidos.new,
 );
 
-// Os providers abaixo ainda devolvem dados vazios: as telas passam a ler do banco
-// (resumo.dart, vendas.dart) na Fase 5.
+// Números do mês e relatórios.
 
-final selectedYearProvider = StateProvider<int>((ref) => DateTime.now().year);
-final selectedMonthProvider = StateProvider<int>((ref) => DateTime.now().month);
+/// Mês mostrado no Início e nas compras do mês (começa no mês atual, em Brasília).
+final mesSelecionadoProvider = StateProvider<({int ano, int mes})>(
+  (ref) => mesEmBrasilia(),
+);
 
-/// Linhas `{categoria, qtd_comprada}` do mês selecionado.
-final categoryMixProvider = FutureProvider<List<Map<String, dynamic>>>((
+final resumoMesProvider = StreamProvider<ResumoMes>((ref) {
+  final m = ref.watch(mesSelecionadoProvider);
+  return ref.watch(bancoProvider).watchResumoMes(m.ano, m.mes);
+});
+
+final gastosPorCategoriaProvider = StreamProvider<List<GastoCategoria>>((ref) {
+  final m = ref.watch(mesSelecionadoProvider);
+  return ref.watch(bancoProvider).watchGastosPorCategoria(m.ano, m.mes);
+});
+
+final lucroMesProvider = StreamProvider<LucroMes>((ref) {
+  final m = ref.watch(mesSelecionadoProvider);
+  return ref.watch(bancoProvider).watchLucroMes(m.ano, m.mes);
+});
+
+final comprasDoMesProvider = StreamProvider.autoDispose<List<CompraProduto>>((
   ref,
-) async {
-  ref.watch(selectedYearProvider);
-  ref.watch(selectedMonthProvider);
-  return const [];
+) {
+  final m = ref.watch(mesSelecionadoProvider);
+  return ref.watch(bancoProvider).watchComprasDoMes(m.ano, m.mes);
 });
 
-/// Totais do mês selecionado: `totalVendas` e `totalCompras`.
-final dashboardProvider = FutureProvider<Map<String, double>>((ref) async {
-  ref.watch(selectedYearProvider);
-  ref.watch(selectedMonthProvider);
-  return const {'totalVendas': 0.0, 'totalCompras': 0.0};
-});
+final anoProvider = StreamProvider.autoDispose.family<List<MesDoAno>, int>(
+  (ref, ano) => ref.watch(bancoProvider).watchAno(ano),
+);
 
-/// Ranking de compras `{nome, categoria, quantidade, valor_total}`.
-final expenditureRankingProvider =
-    FutureProvider.family<
-      List<Map<String, dynamic>>,
-      ({int? year, int? month})
-    >((ref, periodo) async {
-      return const [];
-    });
+final estoqueProvider = StreamProvider.autoDispose<List<ItemEstoque>>(
+  (ref) => ref.watch(bancoProvider).watchEstoque(),
+);
 
 // Vendas, clientes e fiado.
 

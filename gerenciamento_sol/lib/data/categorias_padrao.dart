@@ -1,7 +1,7 @@
 import '../ingestion/categorizador.dart';
 
 /// Cor (ARGB) de cada categoria criada no primeiro uso. Única fonte das cores:
-/// o banco é semeado daqui e `lib/core/constants.dart` lê daqui.
+/// o banco é semeado daqui; as telas leem a cor da tabela `categorias`.
 const coresPadrao = <String, int>{
   'Perfumes': 0xFFAB47BC,
   'Corpo': 0xFF66BB6A,

@@ -32,7 +32,7 @@ void main() {
 
     expect(find.text('Início'), findsOneWidget);
     expect(find.text('Nova venda'), findsOneWidget);
-    expect(find.text('Saldo do Mês'), findsOneWidget);
+    expect(find.text('Sobrou no mês'), findsOneWidget);
     expect(
       find.text('Cadastre o e-mail da Natura para importar as compras'),
       findsOneWidget,

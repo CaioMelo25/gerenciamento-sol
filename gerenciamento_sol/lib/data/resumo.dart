@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 
 import '../core/datas.dart';
 import 'database.dart';
+import 'relatorios.dart';
 
 /// Os números da tela inicial para um mês (definições em docs/PLANO.md).
 class ResumoMes {
@@ -95,49 +96,18 @@ extension ResumoDb on AppDatabase {
 
   /// Gasto real do mês por categoria: o gasto de cada pedido (total − cashback) é
   /// rateado entre os itens pelo valor pago (Por × qtd). Soma = `gastei` do resumo.
-  Stream<List<GastoCategoria>> watchGastosPorCategoria(int ano, int mes) {
-    final p = periodoDoMes(ano, mes);
-    final consulta =
-        select(itensCompra).join([
-          innerJoin(
-            pedidosCompra,
-            pedidosCompra.id.equalsExp(itensCompra.pedidoId),
-          ),
-          innerJoin(produtos, produtos.id.equalsExp(itensCompra.produtoId)),
-          innerJoin(categorias, categorias.id.equalsExp(produtos.categoriaId)),
-        ])..where(
-          pedidosCompra.data.isBiggerOrEqualValue(p.inicio) &
-              pedidosCompra.data.isSmallerThanValue(p.fim) &
-              pedidosCompra.status.equalsValue(StatusCompra.cancelado).not(),
-        );
-
-    return consulta.watch().map((linhas) {
-      final porPedido = <int, List<TypedResult>>{};
-      for (final l in linhas) {
-        porPedido.putIfAbsent(l.readTable(pedidosCompra).id, () => []).add(l);
-      }
-      final porCategoria = <int, ({String nome, int cor, int centavos})>{};
-      for (final itens in porPedido.values) {
-        final pedido = itens.first.readTable(pedidosCompra);
-        final gasto = (pedido.total ?? 0) - (pedido.cashback ?? 0);
-        final pesos = [
-          for (final l in itens)
-            l.readTable(itensCompra).precoPor *
-                l.readTable(itensCompra).quantidade,
-        ];
-        final partes = ratear(gasto, pesos);
-        for (var i = 0; i < itens.length; i++) {
-          final cat = itens[i].readTable(categorias);
-          final atual = porCategoria[cat.id];
-          porCategoria[cat.id] = (
-            nome: cat.nome,
-            cor: cat.cor,
-            centavos: (atual?.centavos ?? 0) + partes[i],
+  Stream<List<GastoCategoria>> watchGastosPorCategoria(int ano, int mes) =>
+      watchItensRateadosDoMes(ano, mes).map((itens) {
+        final porCategoria = <int, GastoCategoria>{};
+        for (final i in itens) {
+          final atual = porCategoria[i.categoria.id];
+          porCategoria[i.categoria.id] = (
+            nome: i.categoria.nome,
+            cor: i.categoria.cor,
+            centavos: (atual?.centavos ?? 0) + i.custo,
           );
         }
-      }
-      return porCategoria.values.toList()
-        ..sort((a, b) => b.centavos.compareTo(a.centavos));
-    });
-  }
+        return porCategoria.values.toList()
+          ..sort((a, b) => b.centavos.compareTo(a.centavos));
+      });
 }

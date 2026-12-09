@@ -15,7 +15,13 @@ AppDatabase bancoDeTeste() {
 }
 
 /// Pedido "ok" simples (De = Por, quantidade 1), para gravar com `gravarPedido`.
-PedidoExtraido pedidoDeTeste(DateTime data, List<(String, int)> itens) {
+PedidoExtraido pedidoDeTeste(
+  DateTime data,
+  List<(String, int)> itens, {
+  int consultoria = 0,
+  int frete = 0,
+  int? cashback,
+}) {
   final soma = itens.fold<int>(0, (s, i) => s + i.$2);
   return PedidoExtraido(
     modelo: ModeloEmail.cf,
@@ -33,11 +39,11 @@ PedidoExtraido pedidoDeTeste(DateTime data, List<(String, int)> itens) {
         ),
     ],
     subtotal: soma,
-    consultoria: 0,
+    consultoria: consultoria,
     desconto: 0,
-    cashback: null,
-    frete: 0,
-    total: soma,
+    cashback: cashback,
+    frete: frete,
+    total: soma + frete,
     formaPagamento: 'PIX',
     status: StatusPedido.ok,
     avisos: const [],

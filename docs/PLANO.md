@@ -124,6 +124,17 @@ pagamentos, receber e apagar venda lançada por engano. Valor digitado aceita "1
 - Início: Gastei / Vendi / Recebi / A receber do mês + Caixa. Reusar `_FilterCard`, `_DashboardCard` e os gráficos de pizza de `lib/presentation/home/home_screen.dart` e o ranking de `ranking_screen.dart`, agora lendo do Drift.
 - Lucro estimado, gastos por categoria e estoque estimado (comprado − vendido) quando as vendas tiverem itens.
 
+**Feito (dez/2026):** Início com seletor de mês (‹ › , não passa do mês atual), "Sobrou/Faltou no
+mês" (Recebi − Gastei), cartões Gastei (→ Compras do mês), Recebi (clientes + comissão), Vendi
+(→ Vendas), A receber (→ Clientes), Lucro estimado e pizza de gastos por categoria com valores.
+Compras do mês: categorias e produtos com o gasto real rateado. Relatórios: o ano mês a mês
+(totais, barras entrou × saiu, tocar no mês abre o Início nele) e Estoque estimado.
+Lucro estimado = vendas com todos os produtos escolhidos da lista − custo médio desses produtos
++ comissão do mês; vendas sem produtos ficam fora da conta e são contadas na tela. Custo médio de
+um produto = gasto real rateado ÷ unidades, de todas as compras não canceladas. Estoque = comprado
+− vendido (sem amostras grátis); só desconta vendas com produtos escolhidos, então sem isso mostra
+tudo o que foi comprado desde 2024. Sem mudança de esquema (continua v1).
+
 ### Fase 6 — Backup e entrega
 - "Exportar backup" (cópia do SQLite via compartilhar → Drive/WhatsApp) e "Restaurar"; manter Auto Backup do Android ligado. Compras se refazem pelos e-mails, mas vendas e fiado não.
 - Build: `flutter build apk --release --split-per-abi` → `app-arm64-v8a-release.apk`.

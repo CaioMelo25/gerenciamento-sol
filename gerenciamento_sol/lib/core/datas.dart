@@ -15,3 +15,9 @@ DateTime inicioDoMes(int ano, int mes) => DateTime.utc(ano, mes, 1).add(_fuso);
 /// "2026-12-08": o dia em Brasília daquele instante.
 String diaEmBrasilia(DateTime instante) =>
     instante.toUtc().subtract(_fuso).toIso8601String().substring(0, 10);
+
+/// Ano e mês em Brasília daquele instante (padrão: agora).
+({int ano, int mes}) mesEmBrasilia([DateTime? instante]) {
+  final b = (instante ?? DateTime.now()).toUtc().subtract(_fuso);
+  return (ano: b.year, mes: b.month);
+}
