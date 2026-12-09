@@ -162,6 +162,35 @@ void main() {
     ); // mais antiga quitou antes
   });
 
+  testWidgets('lista: venda sem produtos mostra a anotação', (tester) async {
+    final ana = await db.adicionarCliente('Ana');
+    await db.registrarVenda(
+      clienteId: ana,
+      data: DateTime.utc(2026, 12, 1, 15),
+      total: 4200,
+      observacao: 'Da agenda: batom + brilho',
+    );
+    await db.registrarVenda(
+      clienteId: ana,
+      data: DateTime.utc(2026, 12, 2, 15),
+      total: 3000,
+      pagoAgora: 3000,
+      observacao: 'para o aniversário',
+      itens: const [
+        (
+          descricao: 'Creme',
+          quantidade: 1,
+          precoUnitario: 3000,
+          produtoId: null,
+        ),
+      ],
+    );
+    await abrir(tester, const VendasScreen());
+    expect(find.textContaining('Da agenda: batom + brilho'), findsOneWidget);
+    expect(find.textContaining('1× Creme'), findsOneWidget);
+    expect(find.textContaining('para o aniversário'), findsNothing);
+  });
+
   testWidgets('apagar venda lançada por engano', (tester) async {
     await db.registrarVenda(
       data: DateTime.utc(2026, 12, 1, 15),

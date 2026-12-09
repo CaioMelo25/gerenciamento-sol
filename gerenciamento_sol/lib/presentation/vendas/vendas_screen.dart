@@ -100,7 +100,8 @@ class TileVenda extends StatelessWidget {
         subtitle: Text(
           [
             if (mostrarCliente) dataCurta(v.data),
-            if (v.itens != null) v.itens!,
+            // Sem produtos (venda rápida ou da agenda): mostra a anotação.
+            ?v.itens ?? v.observacao,
           ].join(' · '),
           style: const TextStyle(fontSize: 15),
           maxLines: 2,

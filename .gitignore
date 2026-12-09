@@ -58,3 +58,6 @@ app.*.map.json
 gerenciamento_sol/lib/core/supabase_config.dart
 # Dados pessoais locais (e-mails brutos, termos proibidos)
 dados-locais/
+# Fotos (ex.: agenda da mãe) nunca entram no repositório público
+*.heic
+*.HEIC

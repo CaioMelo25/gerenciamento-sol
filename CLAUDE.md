@@ -24,9 +24,13 @@ Plano completo e fases: `docs/PLANO.md`. Trabalhar uma fase por vez.
     `comum/campos.dart` tem o campo de valor, a escolha da forma de pagamento e o diálogo de receber; `comum/mes.dart` o seletor de mês. Providers em `lib/providers.dart`.
     Cores das categorias: tabela `categorias` (semeada de `lib/data/categorias_padrao.dart`).
   - `test/fixtures/emails/` — e-mails de teste **anonimizados** + `*.esperado.json`.
+  - `test/agenda/` — vendas antigas anotadas à mão na agenda dela (jul–nov/2026): `agenda.dart` lê a
+    planilha (`data;cliente;itens;total;pago;anotacao`) e grava no banco; `test/integracao/copia_agenda_test.dart`
+    monta com ela a cópia que ela restaura na 1ª instalação ("Restaurar uma cópia"). Só Natura.
 - `tools/` — scripts Python (só biblioteca padrão) para baixar, anonimizar e gerar o esperado dos e-mails.
   `tools/hooks/pre-commit` bloqueia dados pessoais (ativar: `git config core.hooksPath tools/hooks`).
-- `dados-locais/` — `.env` com as senhas de app, e-mails brutos, `termos-proibidos.txt`. **Gitignored, nunca commitar.**
+- `dados-locais/` — `.env` com as senhas de app, e-mails brutos, `termos-proibidos.txt`,
+  `agenda/` (fotos da agenda, `agenda-2026.csv` e a cópia gerada). **Gitignored, nunca commitar.**
 
 ## Comandos (rodar dentro de `gerenciamento_sol/`)
 
@@ -37,11 +41,14 @@ dart run drift_dev make-migrations                          # após subir schema
 flutter analyze
 flutter test
 IMAP_REAL=1 flutter test test/integracao                    # busca de verdade nas contas do .env (só contagens)
+AGENDA=1 flutter test test/integracao/copia_agenda_test.dart  # cópia com as vendas da agenda → dados-locais/agenda/
 flutter build apk --release --split-per-abi                 # APK: build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 ```
 
 Entrega de versão nova para o celular dela: `/entregar-apk` (sobe a versão, testa, confere a
 assinatura da keystore, gera o "o que mudou"). Nunca pedir para ela desinstalar o app.
+Na **1ª instalação**: restaurar a cópia da agenda (`dados-locais/agenda/gerenciamento-sol-copia-*.sqlite`,
+por `adb push` para `/sdcard/Download`) **antes** de cadastrar as contas de e-mail — restaurar troca tudo.
 
 ## Domínio (e-mail "Seu pedido foi aprovado!" da Natura)
 
