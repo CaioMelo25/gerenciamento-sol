@@ -11,13 +11,14 @@ Plano completo e fases: `docs/PLANO.md`. Trabalhar uma fase por vez.
 - `gerenciamento_sol/` — app Flutter (Riverpod 2, Drift/SQLite, fl_chart, intl).
   - `lib/data/` — banco Drift: `tabelas.dart` (esquema), `database.dart`, e as extensões
     `compras.dart`, `vendas.dart` (vendas, fiado, pagamentos), `resumo.dart` (números do mês), `relatorios.dart` (rateio por item, custo médio, lucro, ano, estoque), `contas.dart`, `revisao.dart`,
-    `backup.dart` (cópia de segurança: gerar, conferir, restaurar). Esquemas salvos em `drift_schemas/`.
+    `backup.dart` (cópia de segurança: gerar, conferir, restaurar), `emana_pay.dart` (relatório do Emana Pay:
+    importar, ligar aos pedidos dos e-mails, `comprasQueValem` = base de Gastei e comissão). Esquemas salvos em `drift_schemas/`.
   - `lib/core/datas.dart` — mês e dia sempre no fuso de Brasília.
   - `lib/core/tema.dart` — identidade visual "verde natureza" (`CoresSol`, `temaSol()`); letra Nunito
     embutida em `assets/fonts/` (funciona offline). Usar `CoresSol.entrou`/`saiu` para dinheiro
     que entra/sai, em vez de cores soltas. Ícone: `assets/icon.png` + `icon_foreground.png`
     → `dart run flutter_launcher_icons` (depois desfazer a mudança que ele faz no `project.pbxproj` do iOS).
-  - `lib/ingestion/` — parser dos e-mails, validação, categorizador, deduplicação,
+  - `lib/ingestion/` — parser dos e-mails, `relatorio_emana_pay.dart` (lê o .xlsx do Emana Pay), validação, categorizador, deduplicação,
     `importador.dart` (.eml → banco, reprocessar), `caixa_de_email.dart` (IMAP do Gmail),
     `cofre_senhas.dart` (senhas de app no armazenamento seguro) e `sincronizador.dart`.
   - `lib/presentation/` — telas (`ajustes/`, `contas/`, `revisao/`, `vendas/`, `clientes/`, `relatorios/`, `home/`);
@@ -66,6 +67,12 @@ por `adb push` para `/sdcard/Download`) **antes** de cadastrar as contas de e-ma
 - Pedidos chegam em várias contas Gmail → deduplicar entre contas (não só por Message-ID).
 - Custo efetivo de um item = Por × qtd × ((TOTAL − CASHBACK) / SUBTOTAL) (rateia frete, desconto extra e cashback).
 - Detalhes dos modelos de e-mail e armadilhas do parser: `docs/EMAILS-NATURA.md`.
+- **Relatório do Emana Pay** ("Exportar Vendas", .xlsx, até 90 dias; ela importa todo mês em Configurações):
+  apesar do nome, são os **pedidos dela** (não vendas a clientes). "Valor Total" = TOTAL − CASHBACK do e-mail;
+  "Lucro da Venda" = comissão que cai de verdade (≈ CONSULTORIA × 0,867 no Pix, × 0,85 no cartão; Minha Loja ≈ igual).
+  Pedido com relatório usa os números do relatório; pedido só no relatório (ex.: conta dela, que o app não lê)
+  conta sozinho, sem produtos. Ligação com o e-mail: valor pago (±3 dias) ou, sem dúvida, a comissão.
+  O extrato CSV do Emana Pay não tem nome nos Pix: não serve para vendas.
 
 ## Regras
 

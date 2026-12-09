@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:drift/drift.dart' show DatabaseConnection, driftRuntimeOptions;
 import 'package:drift/native.dart';
@@ -8,6 +9,7 @@ import 'package:gerenciamento_sol/core/formatos.dart';
 import 'package:gerenciamento_sol/data/backup.dart';
 import 'package:gerenciamento_sol/data/compras.dart';
 import 'package:gerenciamento_sol/data/database.dart';
+import 'package:gerenciamento_sol/data/resumo.dart';
 import 'package:gerenciamento_sol/data/vendas.dart';
 import 'package:gerenciamento_sol/presentation/ajustes/ajustes_screen.dart';
 import 'package:gerenciamento_sol/presentation/contas/adicionar_conta_screen.dart';
@@ -17,6 +19,8 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../ingestion/falsos.dart';
+import '../ingestion/planilha_falsa.dart';
+import 'rolar.dart';
 
 /// Arquivos de verdade (banco, cópia) precisam de `runAsync` nos testes de tela.
 void main() {
@@ -29,6 +33,7 @@ void main() {
   late ServidorFalso servidor;
   final compartilhados = <File>[];
   File? escolhido;
+  Uint8List? planilha;
 
   setUp(() async {
     driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -42,6 +47,7 @@ void main() {
     servidor = ServidorFalso();
     compartilhados.clear();
     escolhido = null;
+    planilha = null;
   });
   tearDown(() async {
     await pasta.delete(recursive: true);
@@ -73,6 +79,7 @@ void main() {
         return true;
       }),
       escolherArquivoProvider.overrideWithValue(() async => escolhido),
+      escolherPlanilhaProvider.overrideWithValue(() async => planilha),
       versaoDoAppProvider.overrideWith((ref) async => '1.0.0'),
     ],
     child: MaterialApp(home: tela),
@@ -123,13 +130,17 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Nenhuma cópia feita ainda.'), findsOneWidget);
+    await rolarAte(tester, find.textContaining('versão 1.0.0'));
     expect(find.textContaining('versão 1.0.0'), findsOneWidget);
 
     await tocar(tester, find.text('Fazer cópia agora'));
 
     expect(compartilhados, hasLength(1));
     expect(
-      CopiaDeSeguranca.conferir(compartilhados.single, versaoDoApp: 1).vendas,
+      CopiaDeSeguranca.conferir(
+        compartilhados.single,
+        versaoDoApp: AppDatabase.versaoDoEsquema,
+      ).vendas,
       1,
     );
     expect(
@@ -260,4 +271,67 @@ void main() {
       expect(contas, hasLength(1)); // não duplicou a conta
     },
   );
+
+  testWidgets('relatório do Emana Pay: importa e conta o que fez', (
+    tester,
+  ) async {
+    planilha = planilhaXlsx([
+      cabecalhoEmanaPay,
+      linhaEmanaPay(
+        '16/11/2026',
+        '100000003',
+        'Pago',
+        r'R$ 106,56',
+        r'R$ 27,71',
+      ),
+      linhaEmanaPay(
+        '20/11/2026',
+        '100000004',
+        'Cancelado',
+        r'R$ 246,78',
+        r'R$ 0,00',
+      ),
+    ]);
+    await tester.pumpWidget(app(const AjustesScreen()));
+    await esperar(tester);
+    final botao = find.text('Importar relatório do Emana Pay');
+    await rolarAte(tester, botao);
+    await tocar(tester, botao);
+
+    expect(find.text('Relatório importado'), findsOneWidget);
+    expect(
+      find.textContaining('1 entrou agora, sem os produtos.'),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining('Comissão que caiu na conta: ${reais(2771)}.'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('1 cancelado não conta.'), findsOneWidget);
+    await tester.tap(find.text('Entendi'));
+    await tester.pumpAndSettle();
+
+    final db = banco(tester, AjustesScreen);
+    final nov = await tester.runAsync(() => db.watchResumoMes(2026, 11).first);
+    expect(nov!.gastei, 10656);
+  });
+
+  testWidgets('relatório do Emana Pay: arquivo errado explica e não grava', (
+    tester,
+  ) async {
+    planilha = Uint8List.fromList([1, 2, 3]);
+    await tester.pumpWidget(app(const AjustesScreen()));
+    await esperar(tester);
+    final botao = find.text('Importar relatório do Emana Pay');
+    await rolarAte(tester, botao);
+    await tocar(tester, botao);
+    expect(find.text('Não dá para importar'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.textContaining('Exportar Vendas'),
+      ),
+      findsOneWidget,
+    );
+  });
 }

@@ -4,6 +4,9 @@
 import 'package:drift/drift.dart';
 
 import '../ingestion/pedido_extraido.dart';
+import '../ingestion/relatorio_emana_pay.dart' show StatusEmanaPay;
+
+export '../ingestion/relatorio_emana_pay.dart' show StatusEmanaPay;
 
 // Regras do esquema:
 // - Dinheiro sempre em centavos (int).
@@ -183,4 +186,33 @@ class Pagamentos extends Table {
   DateTimeColumn get data => dateTime()();
   IntColumn get valor => integer().check(valor.isBiggerThanValue(0))();
   TextColumn get forma => text().nullable()();
+}
+
+/// Pedido do relatório "Exportar Vendas" do Emana Pay (importado por ela todo mês).
+///
+/// Traz o que ela pagou e a comissão que caiu de verdade, mas não os produtos.
+/// Quando o mesmo pedido veio por e-mail, `pedidoId` liga os dois (refeito a cada
+/// pedido gravado, porque reprocessar os e-mails recria os pedidos); sem e-mail
+/// (ex.: feito na conta dela, que o app não lê), conta sozinho no Gastei e na comissão.
+@DataClassName('PedidoEmanaPay')
+class PedidosEmanaPay extends Table {
+  IntColumn get id => integer().autoIncrement()();
+
+  /// "Id do Pedido" (o número do pedido na Natura).
+  TextColumn get numero => text().unique()();
+  DateTimeColumn get data => dateTime()();
+
+  /// "Valor Total": o que ela pagou (TOTAL do e-mail − cashback).
+  IntColumn get valor => integer()();
+
+  /// "Lucro da Venda": comissão que cai na conta (0 se cancelado).
+  IntColumn get lucro => integer()();
+  TextColumn get status => textEnum<StatusEmanaPay>()();
+  TextColumn get formaPagamento => text().nullable()();
+  IntColumn get parcelas => integer().nullable()();
+  IntColumn get pedidoId => integer().nullable().unique().references(
+    PedidosCompra,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
 }

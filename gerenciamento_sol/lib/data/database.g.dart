@@ -4408,6 +4408,573 @@ class PagamentosCompanion extends UpdateCompanion<Pagamento> {
   }
 }
 
+class $PedidosEmanaPayTable extends PedidosEmanaPay
+    with TableInfo<$PedidosEmanaPayTable, PedidoEmanaPay> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PedidosEmanaPayTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _numeroMeta = const VerificationMeta('numero');
+  @override
+  late final GeneratedColumn<String> numero = GeneratedColumn<String>(
+    'numero',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _dataMeta = const VerificationMeta('data');
+  @override
+  late final GeneratedColumn<DateTime> data = GeneratedColumn<DateTime>(
+    'data',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _valorMeta = const VerificationMeta('valor');
+  @override
+  late final GeneratedColumn<int> valor = GeneratedColumn<int>(
+    'valor',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lucroMeta = const VerificationMeta('lucro');
+  @override
+  late final GeneratedColumn<int> lucro = GeneratedColumn<int>(
+    'lucro',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<StatusEmanaPay, String> status =
+      GeneratedColumn<String>(
+        'status',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<StatusEmanaPay>($PedidosEmanaPayTable.$converterstatus);
+  static const VerificationMeta _formaPagamentoMeta = const VerificationMeta(
+    'formaPagamento',
+  );
+  @override
+  late final GeneratedColumn<String> formaPagamento = GeneratedColumn<String>(
+    'forma_pagamento',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _parcelasMeta = const VerificationMeta(
+    'parcelas',
+  );
+  @override
+  late final GeneratedColumn<int> parcelas = GeneratedColumn<int>(
+    'parcelas',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pedidoIdMeta = const VerificationMeta(
+    'pedidoId',
+  );
+  @override
+  late final GeneratedColumn<int> pedidoId = GeneratedColumn<int>(
+    'pedido_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'UNIQUE REFERENCES pedidos_compra (id) ON DELETE SET NULL',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    numero,
+    data,
+    valor,
+    lucro,
+    status,
+    formaPagamento,
+    parcelas,
+    pedidoId,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'pedidos_emana_pay';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PedidoEmanaPay> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('numero')) {
+      context.handle(
+        _numeroMeta,
+        numero.isAcceptableOrUnknown(data['numero']!, _numeroMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_numeroMeta);
+    }
+    if (data.containsKey('data')) {
+      context.handle(
+        _dataMeta,
+        this.data.isAcceptableOrUnknown(data['data']!, _dataMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dataMeta);
+    }
+    if (data.containsKey('valor')) {
+      context.handle(
+        _valorMeta,
+        valor.isAcceptableOrUnknown(data['valor']!, _valorMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_valorMeta);
+    }
+    if (data.containsKey('lucro')) {
+      context.handle(
+        _lucroMeta,
+        lucro.isAcceptableOrUnknown(data['lucro']!, _lucroMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_lucroMeta);
+    }
+    if (data.containsKey('forma_pagamento')) {
+      context.handle(
+        _formaPagamentoMeta,
+        formaPagamento.isAcceptableOrUnknown(
+          data['forma_pagamento']!,
+          _formaPagamentoMeta,
+        ),
+      );
+    }
+    if (data.containsKey('parcelas')) {
+      context.handle(
+        _parcelasMeta,
+        parcelas.isAcceptableOrUnknown(data['parcelas']!, _parcelasMeta),
+      );
+    }
+    if (data.containsKey('pedido_id')) {
+      context.handle(
+        _pedidoIdMeta,
+        pedidoId.isAcceptableOrUnknown(data['pedido_id']!, _pedidoIdMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PedidoEmanaPay map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PedidoEmanaPay(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      numero: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}numero'],
+      )!,
+      data: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}data'],
+      )!,
+      valor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}valor'],
+      )!,
+      lucro: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}lucro'],
+      )!,
+      status: $PedidosEmanaPayTable.$converterstatus.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}status'],
+        )!,
+      ),
+      formaPagamento: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}forma_pagamento'],
+      ),
+      parcelas: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}parcelas'],
+      ),
+      pedidoId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}pedido_id'],
+      ),
+    );
+  }
+
+  @override
+  $PedidosEmanaPayTable createAlias(String alias) {
+    return $PedidosEmanaPayTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<StatusEmanaPay, String, String> $converterstatus =
+      const EnumNameConverter<StatusEmanaPay>(StatusEmanaPay.values);
+}
+
+class PedidoEmanaPay extends DataClass implements Insertable<PedidoEmanaPay> {
+  final int id;
+
+  /// "Id do Pedido" (o número do pedido na Natura).
+  final String numero;
+  final DateTime data;
+
+  /// "Valor Total": o que ela pagou (TOTAL do e-mail − cashback).
+  final int valor;
+
+  /// "Lucro da Venda": comissão que cai na conta (0 se cancelado).
+  final int lucro;
+  final StatusEmanaPay status;
+  final String? formaPagamento;
+  final int? parcelas;
+  final int? pedidoId;
+  const PedidoEmanaPay({
+    required this.id,
+    required this.numero,
+    required this.data,
+    required this.valor,
+    required this.lucro,
+    required this.status,
+    this.formaPagamento,
+    this.parcelas,
+    this.pedidoId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['numero'] = Variable<String>(numero);
+    map['data'] = Variable<DateTime>(data);
+    map['valor'] = Variable<int>(valor);
+    map['lucro'] = Variable<int>(lucro);
+    {
+      map['status'] = Variable<String>(
+        $PedidosEmanaPayTable.$converterstatus.toSql(status),
+      );
+    }
+    if (!nullToAbsent || formaPagamento != null) {
+      map['forma_pagamento'] = Variable<String>(formaPagamento);
+    }
+    if (!nullToAbsent || parcelas != null) {
+      map['parcelas'] = Variable<int>(parcelas);
+    }
+    if (!nullToAbsent || pedidoId != null) {
+      map['pedido_id'] = Variable<int>(pedidoId);
+    }
+    return map;
+  }
+
+  PedidosEmanaPayCompanion toCompanion(bool nullToAbsent) {
+    return PedidosEmanaPayCompanion(
+      id: Value(id),
+      numero: Value(numero),
+      data: Value(data),
+      valor: Value(valor),
+      lucro: Value(lucro),
+      status: Value(status),
+      formaPagamento: formaPagamento == null && nullToAbsent
+          ? const Value.absent()
+          : Value(formaPagamento),
+      parcelas: parcelas == null && nullToAbsent
+          ? const Value.absent()
+          : Value(parcelas),
+      pedidoId: pedidoId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pedidoId),
+    );
+  }
+
+  factory PedidoEmanaPay.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PedidoEmanaPay(
+      id: serializer.fromJson<int>(json['id']),
+      numero: serializer.fromJson<String>(json['numero']),
+      data: serializer.fromJson<DateTime>(json['data']),
+      valor: serializer.fromJson<int>(json['valor']),
+      lucro: serializer.fromJson<int>(json['lucro']),
+      status: $PedidosEmanaPayTable.$converterstatus.fromJson(
+        serializer.fromJson<String>(json['status']),
+      ),
+      formaPagamento: serializer.fromJson<String?>(json['formaPagamento']),
+      parcelas: serializer.fromJson<int?>(json['parcelas']),
+      pedidoId: serializer.fromJson<int?>(json['pedidoId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'numero': serializer.toJson<String>(numero),
+      'data': serializer.toJson<DateTime>(data),
+      'valor': serializer.toJson<int>(valor),
+      'lucro': serializer.toJson<int>(lucro),
+      'status': serializer.toJson<String>(
+        $PedidosEmanaPayTable.$converterstatus.toJson(status),
+      ),
+      'formaPagamento': serializer.toJson<String?>(formaPagamento),
+      'parcelas': serializer.toJson<int?>(parcelas),
+      'pedidoId': serializer.toJson<int?>(pedidoId),
+    };
+  }
+
+  PedidoEmanaPay copyWith({
+    int? id,
+    String? numero,
+    DateTime? data,
+    int? valor,
+    int? lucro,
+    StatusEmanaPay? status,
+    Value<String?> formaPagamento = const Value.absent(),
+    Value<int?> parcelas = const Value.absent(),
+    Value<int?> pedidoId = const Value.absent(),
+  }) => PedidoEmanaPay(
+    id: id ?? this.id,
+    numero: numero ?? this.numero,
+    data: data ?? this.data,
+    valor: valor ?? this.valor,
+    lucro: lucro ?? this.lucro,
+    status: status ?? this.status,
+    formaPagamento: formaPagamento.present
+        ? formaPagamento.value
+        : this.formaPagamento,
+    parcelas: parcelas.present ? parcelas.value : this.parcelas,
+    pedidoId: pedidoId.present ? pedidoId.value : this.pedidoId,
+  );
+  PedidoEmanaPay copyWithCompanion(PedidosEmanaPayCompanion data) {
+    return PedidoEmanaPay(
+      id: data.id.present ? data.id.value : this.id,
+      numero: data.numero.present ? data.numero.value : this.numero,
+      data: data.data.present ? data.data.value : this.data,
+      valor: data.valor.present ? data.valor.value : this.valor,
+      lucro: data.lucro.present ? data.lucro.value : this.lucro,
+      status: data.status.present ? data.status.value : this.status,
+      formaPagamento: data.formaPagamento.present
+          ? data.formaPagamento.value
+          : this.formaPagamento,
+      parcelas: data.parcelas.present ? data.parcelas.value : this.parcelas,
+      pedidoId: data.pedidoId.present ? data.pedidoId.value : this.pedidoId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PedidoEmanaPay(')
+          ..write('id: $id, ')
+          ..write('numero: $numero, ')
+          ..write('data: $data, ')
+          ..write('valor: $valor, ')
+          ..write('lucro: $lucro, ')
+          ..write('status: $status, ')
+          ..write('formaPagamento: $formaPagamento, ')
+          ..write('parcelas: $parcelas, ')
+          ..write('pedidoId: $pedidoId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    numero,
+    data,
+    valor,
+    lucro,
+    status,
+    formaPagamento,
+    parcelas,
+    pedidoId,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PedidoEmanaPay &&
+          other.id == this.id &&
+          other.numero == this.numero &&
+          other.data == this.data &&
+          other.valor == this.valor &&
+          other.lucro == this.lucro &&
+          other.status == this.status &&
+          other.formaPagamento == this.formaPagamento &&
+          other.parcelas == this.parcelas &&
+          other.pedidoId == this.pedidoId);
+}
+
+class PedidosEmanaPayCompanion extends UpdateCompanion<PedidoEmanaPay> {
+  final Value<int> id;
+  final Value<String> numero;
+  final Value<DateTime> data;
+  final Value<int> valor;
+  final Value<int> lucro;
+  final Value<StatusEmanaPay> status;
+  final Value<String?> formaPagamento;
+  final Value<int?> parcelas;
+  final Value<int?> pedidoId;
+  const PedidosEmanaPayCompanion({
+    this.id = const Value.absent(),
+    this.numero = const Value.absent(),
+    this.data = const Value.absent(),
+    this.valor = const Value.absent(),
+    this.lucro = const Value.absent(),
+    this.status = const Value.absent(),
+    this.formaPagamento = const Value.absent(),
+    this.parcelas = const Value.absent(),
+    this.pedidoId = const Value.absent(),
+  });
+  PedidosEmanaPayCompanion.insert({
+    this.id = const Value.absent(),
+    required String numero,
+    required DateTime data,
+    required int valor,
+    required int lucro,
+    required StatusEmanaPay status,
+    this.formaPagamento = const Value.absent(),
+    this.parcelas = const Value.absent(),
+    this.pedidoId = const Value.absent(),
+  }) : numero = Value(numero),
+       data = Value(data),
+       valor = Value(valor),
+       lucro = Value(lucro),
+       status = Value(status);
+  static Insertable<PedidoEmanaPay> custom({
+    Expression<int>? id,
+    Expression<String>? numero,
+    Expression<DateTime>? data,
+    Expression<int>? valor,
+    Expression<int>? lucro,
+    Expression<String>? status,
+    Expression<String>? formaPagamento,
+    Expression<int>? parcelas,
+    Expression<int>? pedidoId,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (numero != null) 'numero': numero,
+      if (data != null) 'data': data,
+      if (valor != null) 'valor': valor,
+      if (lucro != null) 'lucro': lucro,
+      if (status != null) 'status': status,
+      if (formaPagamento != null) 'forma_pagamento': formaPagamento,
+      if (parcelas != null) 'parcelas': parcelas,
+      if (pedidoId != null) 'pedido_id': pedidoId,
+    });
+  }
+
+  PedidosEmanaPayCompanion copyWith({
+    Value<int>? id,
+    Value<String>? numero,
+    Value<DateTime>? data,
+    Value<int>? valor,
+    Value<int>? lucro,
+    Value<StatusEmanaPay>? status,
+    Value<String?>? formaPagamento,
+    Value<int?>? parcelas,
+    Value<int?>? pedidoId,
+  }) {
+    return PedidosEmanaPayCompanion(
+      id: id ?? this.id,
+      numero: numero ?? this.numero,
+      data: data ?? this.data,
+      valor: valor ?? this.valor,
+      lucro: lucro ?? this.lucro,
+      status: status ?? this.status,
+      formaPagamento: formaPagamento ?? this.formaPagamento,
+      parcelas: parcelas ?? this.parcelas,
+      pedidoId: pedidoId ?? this.pedidoId,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (numero.present) {
+      map['numero'] = Variable<String>(numero.value);
+    }
+    if (data.present) {
+      map['data'] = Variable<DateTime>(data.value);
+    }
+    if (valor.present) {
+      map['valor'] = Variable<int>(valor.value);
+    }
+    if (lucro.present) {
+      map['lucro'] = Variable<int>(lucro.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(
+        $PedidosEmanaPayTable.$converterstatus.toSql(status.value),
+      );
+    }
+    if (formaPagamento.present) {
+      map['forma_pagamento'] = Variable<String>(formaPagamento.value);
+    }
+    if (parcelas.present) {
+      map['parcelas'] = Variable<int>(parcelas.value);
+    }
+    if (pedidoId.present) {
+      map['pedido_id'] = Variable<int>(pedidoId.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PedidosEmanaPayCompanion(')
+          ..write('id: $id, ')
+          ..write('numero: $numero, ')
+          ..write('data: $data, ')
+          ..write('valor: $valor, ')
+          ..write('lucro: $lucro, ')
+          ..write('status: $status, ')
+          ..write('formaPagamento: $formaPagamento, ')
+          ..write('parcelas: $parcelas, ')
+          ..write('pedidoId: $pedidoId')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4421,6 +4988,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $VendasTable vendas = $VendasTable(this);
   late final $ItensVendaTable itensVenda = $ItensVendaTable(this);
   late final $PagamentosTable pagamentos = $PagamentosTable(this);
+  late final $PedidosEmanaPayTable pedidosEmanaPay = $PedidosEmanaPayTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4436,6 +5006,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     vendas,
     itensVenda,
     pagamentos,
+    pedidosEmanaPay,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -4487,6 +5058,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('pagamentos', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'pedidos_compra',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('pedidos_emana_pay', kind: UpdateKind.update)],
     ),
   ]);
 }
@@ -5653,6 +6231,26 @@ final class $$PedidosCompraTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$PedidosEmanaPayTable, List<PedidoEmanaPay>>
+  _pedidosEmanaPayRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.pedidosEmanaPay,
+    aliasName: 'pedidos_compra__id__pedidos_emana_pay__pedido_id',
+  );
+
+  $$PedidosEmanaPayTableProcessedTableManager get pedidosEmanaPayRefs {
+    final manager = $$PedidosEmanaPayTableTableManager(
+      $_db,
+      $_db.pedidosEmanaPay,
+    ).filter((f) => f.pedidoId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _pedidosEmanaPayRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$PedidosCompraTableFilterComposer
@@ -5772,6 +6370,31 @@ class $$PedidosCompraTableFilterComposer
           }) => $$EmailsBrutosTableFilterComposer(
             $db: $db,
             $table: $db.emailsBrutos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> pedidosEmanaPayRefs(
+    Expression<bool> Function($$PedidosEmanaPayTableFilterComposer f) f,
+  ) {
+    final $$PedidosEmanaPayTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.pedidosEmanaPay,
+      getReferencedColumn: (t) => t.pedidoId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PedidosEmanaPayTableFilterComposer(
+            $db: $db,
+            $table: $db.pedidosEmanaPay,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -5960,6 +6583,31 @@ class $$PedidosCompraTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> pedidosEmanaPayRefs<T extends Object>(
+    Expression<T> Function($$PedidosEmanaPayTableAnnotationComposer a) f,
+  ) {
+    final $$PedidosEmanaPayTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.pedidosEmanaPay,
+      getReferencedColumn: (t) => t.pedidoId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PedidosEmanaPayTableAnnotationComposer(
+            $db: $db,
+            $table: $db.pedidosEmanaPay,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$PedidosCompraTableTableManager
@@ -5975,7 +6623,11 @@ class $$PedidosCompraTableTableManager
           $$PedidosCompraTableUpdateCompanionBuilder,
           (PedidoCompra, $$PedidosCompraTableReferences),
           PedidoCompra,
-          PrefetchHooks Function({bool itensCompraRefs, bool emailsBrutosRefs})
+          PrefetchHooks Function({
+            bool itensCompraRefs,
+            bool emailsBrutosRefs,
+            bool pedidosEmanaPayRefs,
+          })
         > {
   $$PedidosCompraTableTableManager(_$AppDatabase db, $PedidosCompraTable table)
     : super(
@@ -6057,12 +6709,17 @@ class $$PedidosCompraTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({itensCompraRefs = false, emailsBrutosRefs = false}) {
+              ({
+                itensCompraRefs = false,
+                emailsBrutosRefs = false,
+                pedidosEmanaPayRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (itensCompraRefs) db.itensCompra,
                     if (emailsBrutosRefs) db.emailsBrutos,
+                    if (pedidosEmanaPayRefs) db.pedidosEmanaPay,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -6107,6 +6764,26 @@ class $$PedidosCompraTableTableManager
                           referencedColumn: 'pedido_id',
                           typedResults: items,
                         ),
+                      if (pedidosEmanaPayRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PedidoCompra,
+                          $PedidosCompraTable,
+                          PedidoEmanaPay,
+                          $PedidosEmanaPayTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PedidosCompraTableReferences
+                              ._pedidosEmanaPayRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PedidosCompraTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).pedidosEmanaPayRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'pedido_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -6127,7 +6804,11 @@ typedef $$PedidosCompraTableProcessedTableManager =
       $$PedidosCompraTableUpdateCompanionBuilder,
       (PedidoCompra, $$PedidosCompraTableReferences),
       PedidoCompra,
-      PrefetchHooks Function({bool itensCompraRefs, bool emailsBrutosRefs})
+      PrefetchHooks Function({
+        bool itensCompraRefs,
+        bool emailsBrutosRefs,
+        bool pedidosEmanaPayRefs,
+      })
     >;
 typedef $$ItensCompraTableCreateCompanionBuilder =
     ItensCompraCompanion Function({
@@ -8614,6 +9295,406 @@ typedef $$PagamentosTableProcessedTableManager =
       Pagamento,
       PrefetchHooks Function({bool vendaId})
     >;
+typedef $$PedidosEmanaPayTableCreateCompanionBuilder =
+    PedidosEmanaPayCompanion Function({
+      Value<int> id,
+      required String numero,
+      required DateTime data,
+      required int valor,
+      required int lucro,
+      required StatusEmanaPay status,
+      Value<String?> formaPagamento,
+      Value<int?> parcelas,
+      Value<int?> pedidoId,
+    });
+typedef $$PedidosEmanaPayTableUpdateCompanionBuilder =
+    PedidosEmanaPayCompanion Function({
+      Value<int> id,
+      Value<String> numero,
+      Value<DateTime> data,
+      Value<int> valor,
+      Value<int> lucro,
+      Value<StatusEmanaPay> status,
+      Value<String?> formaPagamento,
+      Value<int?> parcelas,
+      Value<int?> pedidoId,
+    });
+
+final class $$PedidosEmanaPayTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $PedidosEmanaPayTable, PedidoEmanaPay> {
+  $$PedidosEmanaPayTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $PedidosCompraTable _pedidoIdTable(_$AppDatabase db) => db
+      .pedidosCompra
+      .createAlias('pedidos_emana_pay__pedido_id__pedidos_compra__id');
+
+  $$PedidosCompraTableProcessedTableManager? get pedidoId {
+    final $_column = $_itemColumn<int>('pedido_id');
+    if ($_column == null) return null;
+    final manager = $$PedidosCompraTableTableManager(
+      $_db,
+      $_db.pedidosCompra,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_pedidoIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$PedidosEmanaPayTableFilterComposer
+    extends Composer<_$AppDatabase, $PedidosEmanaPayTable> {
+  $$PedidosEmanaPayTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get numero => $composableBuilder(
+    column: $table.numero,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get data => $composableBuilder(
+    column: $table.data,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get valor => $composableBuilder(
+    column: $table.valor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lucro => $composableBuilder(
+    column: $table.lucro,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<StatusEmanaPay, StatusEmanaPay, String>
+  get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<String> get formaPagamento => $composableBuilder(
+    column: $table.formaPagamento,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get parcelas => $composableBuilder(
+    column: $table.parcelas,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$PedidosCompraTableFilterComposer get pedidoId {
+    final $$PedidosCompraTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.pedidoId,
+      referencedTable: $db.pedidosCompra,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PedidosCompraTableFilterComposer(
+            $db: $db,
+            $table: $db.pedidosCompra,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PedidosEmanaPayTableOrderingComposer
+    extends Composer<_$AppDatabase, $PedidosEmanaPayTable> {
+  $$PedidosEmanaPayTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get numero => $composableBuilder(
+    column: $table.numero,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get data => $composableBuilder(
+    column: $table.data,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get valor => $composableBuilder(
+    column: $table.valor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lucro => $composableBuilder(
+    column: $table.lucro,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get formaPagamento => $composableBuilder(
+    column: $table.formaPagamento,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get parcelas => $composableBuilder(
+    column: $table.parcelas,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$PedidosCompraTableOrderingComposer get pedidoId {
+    final $$PedidosCompraTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.pedidoId,
+      referencedTable: $db.pedidosCompra,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PedidosCompraTableOrderingComposer(
+            $db: $db,
+            $table: $db.pedidosCompra,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PedidosEmanaPayTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PedidosEmanaPayTable> {
+  $$PedidosEmanaPayTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get numero =>
+      $composableBuilder(column: $table.numero, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get data =>
+      $composableBuilder(column: $table.data, builder: (column) => column);
+
+  GeneratedColumn<int> get valor =>
+      $composableBuilder(column: $table.valor, builder: (column) => column);
+
+  GeneratedColumn<int> get lucro =>
+      $composableBuilder(column: $table.lucro, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<StatusEmanaPay, String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get formaPagamento => $composableBuilder(
+    column: $table.formaPagamento,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get parcelas =>
+      $composableBuilder(column: $table.parcelas, builder: (column) => column);
+
+  $$PedidosCompraTableAnnotationComposer get pedidoId {
+    final $$PedidosCompraTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.pedidoId,
+      referencedTable: $db.pedidosCompra,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PedidosCompraTableAnnotationComposer(
+            $db: $db,
+            $table: $db.pedidosCompra,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PedidosEmanaPayTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PedidosEmanaPayTable,
+          PedidoEmanaPay,
+          $$PedidosEmanaPayTableFilterComposer,
+          $$PedidosEmanaPayTableOrderingComposer,
+          $$PedidosEmanaPayTableAnnotationComposer,
+          $$PedidosEmanaPayTableCreateCompanionBuilder,
+          $$PedidosEmanaPayTableUpdateCompanionBuilder,
+          (PedidoEmanaPay, $$PedidosEmanaPayTableReferences),
+          PedidoEmanaPay,
+          PrefetchHooks Function({bool pedidoId})
+        > {
+  $$PedidosEmanaPayTableTableManager(
+    _$AppDatabase db,
+    $PedidosEmanaPayTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PedidosEmanaPayTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PedidosEmanaPayTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PedidosEmanaPayTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> numero = const Value.absent(),
+                Value<DateTime> data = const Value.absent(),
+                Value<int> valor = const Value.absent(),
+                Value<int> lucro = const Value.absent(),
+                Value<StatusEmanaPay> status = const Value.absent(),
+                Value<String?> formaPagamento = const Value.absent(),
+                Value<int?> parcelas = const Value.absent(),
+                Value<int?> pedidoId = const Value.absent(),
+              }) => PedidosEmanaPayCompanion(
+                id: id,
+                numero: numero,
+                data: data,
+                valor: valor,
+                lucro: lucro,
+                status: status,
+                formaPagamento: formaPagamento,
+                parcelas: parcelas,
+                pedidoId: pedidoId,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String numero,
+                required DateTime data,
+                required int valor,
+                required int lucro,
+                required StatusEmanaPay status,
+                Value<String?> formaPagamento = const Value.absent(),
+                Value<int?> parcelas = const Value.absent(),
+                Value<int?> pedidoId = const Value.absent(),
+              }) => PedidosEmanaPayCompanion.insert(
+                id: id,
+                numero: numero,
+                data: data,
+                valor: valor,
+                lucro: lucro,
+                status: status,
+                formaPagamento: formaPagamento,
+                parcelas: parcelas,
+                pedidoId: pedidoId,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PedidosEmanaPayTable, PedidoEmanaPay>(table),
+                  $$PedidosEmanaPayTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({pedidoId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (pedidoId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.pedidoId,
+                                referencedTable:
+                                    $$PedidosEmanaPayTableReferences
+                                        ._pedidoIdTable(db),
+                                referencedColumn:
+                                    $$PedidosEmanaPayTableReferences
+                                        ._pedidoIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$PedidosEmanaPayTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PedidosEmanaPayTable,
+      PedidoEmanaPay,
+      $$PedidosEmanaPayTableFilterComposer,
+      $$PedidosEmanaPayTableOrderingComposer,
+      $$PedidosEmanaPayTableAnnotationComposer,
+      $$PedidosEmanaPayTableCreateCompanionBuilder,
+      $$PedidosEmanaPayTableUpdateCompanionBuilder,
+      (PedidoEmanaPay, $$PedidosEmanaPayTableReferences),
+      PedidoEmanaPay,
+      PrefetchHooks Function({bool pedidoId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -8638,4 +9719,6 @@ class $AppDatabaseManager {
       $$ItensVendaTableTableManager(_db, _db.itensVenda);
   $$PagamentosTableTableManager get pagamentos =>
       $$PagamentosTableTableManager(_db, _db.pagamentos);
+  $$PedidosEmanaPayTableTableManager get pedidosEmanaPay =>
+      $$PedidosEmanaPayTableTableManager(_db, _db.pedidosEmanaPay);
 }

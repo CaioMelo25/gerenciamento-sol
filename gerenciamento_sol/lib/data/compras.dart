@@ -4,6 +4,7 @@ import '../ingestion/categorizador.dart' show categorizar;
 import '../ingestion/deduplicacao.dart';
 import '../ingestion/pedido_extraido.dart';
 import 'database.dart';
+import 'emana_pay.dart';
 
 /// Resultado de gravar um pedido: `novo` = não existia (nem vindo de outra conta).
 typedef PedidoGravado = ({int id, bool novo});
@@ -11,47 +12,50 @@ typedef PedidoGravado = ({int id, bool novo});
 extension ComprasDb on AppDatabase {
   /// Grava o pedido, a não ser que ele já exista (mesma impressão digital): nesse caso
   /// devolve o existente. Produtos novos ganham a categoria automática.
-  Future<PedidoGravado> gravarPedido(PedidoExtraido pedido) =>
-      transaction(() async {
-        final digital = impressaoDigital(pedido);
-        final existente = await (select(
-          pedidosCompra,
-        )..where((t) => t.impressaoDigital.equals(digital))).getSingleOrNull();
-        if (existente != null) return (id: existente.id, novo: false);
+  Future<PedidoGravado> gravarPedido(
+    PedidoExtraido pedido,
+  ) => transaction(() async {
+    final digital = impressaoDigital(pedido);
+    final existente = await (select(
+      pedidosCompra,
+    )..where((t) => t.impressaoDigital.equals(digital))).getSingleOrNull();
+    if (existente != null) return (id: existente.id, novo: false);
 
-        final id = await into(pedidosCompra).insert(
-          PedidosCompraCompanion.insert(
-            data: pedido.data,
-            modelo: pedido.modelo,
-            subtotal: Value(pedido.subtotal),
-            consultoria: Value(pedido.consultoria),
-            desconto: Value(pedido.desconto),
-            cashback: Value(pedido.cashback),
-            frete: Value(pedido.frete),
-            total: Value(pedido.total),
-            formaPagamento: Value(pedido.formaPagamento),
-            impressaoDigital: digital,
-            status: pedido.status == StatusPedido.ok
-                ? StatusCompra.ok
-                : StatusCompra.revisar,
-            avisos: Value(pedido.avisos.join('\n')),
-          ),
-        );
-        for (final item in pedido.itens) {
-          await into(itensCompra).insert(
-            ItensCompraCompanion.insert(
-              pedidoId: id,
-              produtoId: await _produtoPara(item.nome),
-              marca: Value(item.marca),
-              quantidade: item.quantidade,
-              precoDe: item.precoDe,
-              precoPor: item.precoPor,
-              valor: item.valor,
-            ),
-          );
-        }
-        return (id: id, novo: true);
-      });
+    final id = await into(pedidosCompra).insert(
+      PedidosCompraCompanion.insert(
+        data: pedido.data,
+        modelo: pedido.modelo,
+        subtotal: Value(pedido.subtotal),
+        consultoria: Value(pedido.consultoria),
+        desconto: Value(pedido.desconto),
+        cashback: Value(pedido.cashback),
+        frete: Value(pedido.frete),
+        total: Value(pedido.total),
+        formaPagamento: Value(pedido.formaPagamento),
+        impressaoDigital: digital,
+        status: pedido.status == StatusPedido.ok
+            ? StatusCompra.ok
+            : StatusCompra.revisar,
+        avisos: Value(pedido.avisos.join('\n')),
+      ),
+    );
+    for (final item in pedido.itens) {
+      await into(itensCompra).insert(
+        ItensCompraCompanion.insert(
+          pedidoId: id,
+          produtoId: await _produtoPara(item.nome),
+          marca: Value(item.marca),
+          quantidade: item.quantidade,
+          precoDe: item.precoDe,
+          precoPor: item.precoPor,
+          valor: item.valor,
+        ),
+      );
+    }
+    // O relatório do Emana Pay pode ter chegado antes (ou o pedido foi refeito).
+    await ligarEmanaPay();
+    return (id: id, novo: true);
+  });
 
   Future<int> _produtoPara(String nome) async {
     final normalizado = nomeNormalizado(nome);

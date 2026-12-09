@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 
 import '../core/datas.dart';
 import 'database.dart';
+import 'emana_pay.dart';
 import 'resumo.dart';
 
 /// Um item comprado com o gasto real que coube a ele: o gasto do pedido
@@ -176,12 +177,18 @@ extension RelatoriosDb on AppDatabase {
         Variable.withDateTime(p.inicio),
         Variable.withDateTime(p.fim),
       ],
-      readsFrom: {vendas, itensVenda, itensCompra, pedidosCompra},
+      readsFrom: {
+        vendas,
+        itensVenda,
+        itensCompra,
+        pedidosCompra,
+        pedidosEmanaPay,
+      },
     ).watch().asyncMap((linhas) async {
       final custos = await custosMedios();
       final comissoes = (await customSelect(
-        '''SELECT COALESCE(SUM(consultoria), 0) AS c FROM pedidos_compra
-           WHERE status <> 'cancelado' AND data >= ?1 AND data < ?2''',
+        '''SELECT COALESCE(SUM(comissao), 0) AS c FROM ($comprasQueValem)
+           WHERE data >= ?1 AND data < ?2''',
         variables: [
           Variable.withDateTime(p.inicio),
           Variable.withDateTime(p.fim),
@@ -225,11 +232,11 @@ extension RelatoriosDb on AppDatabase {
     const noAno = 'data >= ?1 AND data < ?2';
     return customSelect(
       '''
-      SELECT 'g' AS tipo, $mesBr, SUM(COALESCE(total, 0) - COALESCE(cashback, 0)) AS v
-        FROM pedidos_compra WHERE status <> 'cancelado' AND $noAno GROUP BY 2
+      SELECT 'g' AS tipo, $mesBr, SUM(gasto) AS v
+        FROM ($comprasQueValem) WHERE $noAno GROUP BY 2
       UNION ALL
-      SELECT 'c', $mesBr, SUM(COALESCE(consultoria, 0))
-        FROM pedidos_compra WHERE status <> 'cancelado' AND $noAno GROUP BY 2
+      SELECT 'c', $mesBr, SUM(comissao)
+        FROM ($comprasQueValem) WHERE $noAno GROUP BY 2
       UNION ALL
       SELECT 'v', $mesBr, SUM(total) FROM vendas WHERE $noAno GROUP BY 2
       UNION ALL
@@ -239,7 +246,7 @@ extension RelatoriosDb on AppDatabase {
         Variable.withDateTime(inicioDoMes(ano, 1)),
         Variable.withDateTime(inicioDoMes(ano + 1, 1)),
       ],
-      readsFrom: {pedidosCompra, vendas, pagamentos},
+      readsFrom: {pedidosCompra, pedidosEmanaPay, vendas, pagamentos},
     ).watch().map((linhas) {
       final valores = <(String, int), int>{
         for (final l in linhas)

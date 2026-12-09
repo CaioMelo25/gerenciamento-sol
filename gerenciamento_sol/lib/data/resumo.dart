@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 
 import '../core/datas.dart';
 import 'database.dart';
+import 'emana_pay.dart';
 import 'relatorios.dart';
 
 /// Os números da tela inicial para um mês (definições em docs/PLANO.md).
@@ -15,10 +16,12 @@ class ResumoMes {
     required this.pedidosParaRevisar,
   });
 
-  /// Σ (total − cashback) dos pedidos do mês (cancelados não contam).
+  /// Σ do que ela pagou nos pedidos do mês (cancelados não contam): o valor do
+  /// relatório do Emana Pay quando há, senão total − cashback do e-mail.
   final int gastei;
 
-  /// Σ CONSULTORIA dos pedidos do mês: comissão que ela recebe em dinheiro.
+  /// Comissão dos pedidos do mês, recebida em dinheiro: o "Lucro da Venda" do
+  /// relatório do Emana Pay quando há (o que caiu de verdade), senão a CONSULTORIA.
   final int comissoes;
 
   /// Σ vendas do mês (pagas ou não).
@@ -67,10 +70,10 @@ extension ResumoDb on AppDatabase {
     return customSelect(
       '''
       SELECT
-        (SELECT COALESCE(SUM(COALESCE(total, 0) - COALESCE(cashback, 0)), 0)
-           FROM pedidos_compra WHERE status <> 'cancelado' AND $noMes) AS gastei,
-        (SELECT COALESCE(SUM(consultoria), 0)
-           FROM pedidos_compra WHERE status <> 'cancelado' AND $noMes) AS comissoes,
+        (SELECT COALESCE(SUM(gasto), 0)
+           FROM ($comprasQueValem) WHERE $noMes) AS gastei,
+        (SELECT COALESCE(SUM(comissao), 0)
+           FROM ($comprasQueValem) WHERE $noMes) AS comissoes,
         (SELECT COALESCE(SUM(total), 0) FROM vendas WHERE $noMes) AS vendi,
         (SELECT COALESCE(SUM(valor), 0) FROM pagamentos WHERE $noMes) AS recebi,
         (SELECT COALESCE(SUM(total), 0) FROM vendas)
@@ -81,7 +84,7 @@ extension ResumoDb on AppDatabase {
         Variable.withDateTime(p.inicio),
         Variable.withDateTime(p.fim),
       ],
-      readsFrom: {pedidosCompra, vendas, pagamentos},
+      readsFrom: {pedidosCompra, pedidosEmanaPay, vendas, pagamentos},
     ).watchSingle().map(
       (l) => ResumoMes(
         gastei: l.read<int>('gastei'),

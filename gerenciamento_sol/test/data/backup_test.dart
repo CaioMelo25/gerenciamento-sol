@@ -43,10 +43,13 @@ void main() {
 
     final copia = await copias.gerar(db, agora: dez);
     expect(p(copia), 'gerenciamento-sol-copia-2026-12-05.sqlite');
-    final resumo = CopiaDeSeguranca.conferir(copia, versaoDoApp: 1);
+    final resumo = CopiaDeSeguranca.conferir(
+      copia,
+      versaoDoApp: db.schemaVersion,
+    );
     expect(
       (resumo.versao, resumo.pedidos, resumo.vendas, resumo.clientes),
-      (1, 1, 1, 1),
+      (db.schemaVersion, 1, 1, 1),
     );
     expect(resumo.ultimaVenda, dez);
 

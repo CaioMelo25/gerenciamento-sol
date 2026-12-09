@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
@@ -217,6 +218,15 @@ final escolherArquivoProvider = Provider<Future<File?> Function()>(
     );
     await destino.writeAsBytes(await escolhido.xFile.readAsBytes());
     return destino;
+  },
+);
+
+/// Escolhe uma planilha no celular (o relatório do Emana Pay) e devolve o conteúdo.
+/// Trocado nos testes.
+final escolherPlanilhaProvider = Provider<Future<Uint8List?> Function()>(
+  (ref) => () async {
+    final escolhido = await FilePicker.pickFile();
+    return escolhido == null ? null : await escolhido.xFile.readAsBytes();
   },
 );
 

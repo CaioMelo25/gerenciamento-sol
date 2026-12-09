@@ -5,7 +5,7 @@ import 'dart:typed_data' as i2;
 //
 import 'package:drift/drift.dart';
 
-class Categorias extends Table with TableInfo {
+class Categorias extends Table with TableInfo<Categorias, CategoriasData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -54,8 +54,26 @@ class Categorias extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  CategoriasData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CategoriasData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      nome: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nome'],
+      )!,
+      cor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cor'],
+      )!,
+      ordem: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}ordem'],
+      )!,
+    );
   }
 
   @override
@@ -67,7 +85,175 @@ class Categorias extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class Produtos extends Table with TableInfo {
+class CategoriasData extends DataClass implements Insertable<CategoriasData> {
+  final int id;
+  final String nome;
+  final int cor;
+  final int ordem;
+  const CategoriasData({
+    required this.id,
+    required this.nome,
+    required this.cor,
+    required this.ordem,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['nome'] = Variable<String>(nome);
+    map['cor'] = Variable<int>(cor);
+    map['ordem'] = Variable<int>(ordem);
+    return map;
+  }
+
+  CategoriasCompanion toCompanion(bool nullToAbsent) {
+    return CategoriasCompanion(
+      id: Value(id),
+      nome: Value(nome),
+      cor: Value(cor),
+      ordem: Value(ordem),
+    );
+  }
+
+  factory CategoriasData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CategoriasData(
+      id: serializer.fromJson<int>(json['id']),
+      nome: serializer.fromJson<String>(json['nome']),
+      cor: serializer.fromJson<int>(json['cor']),
+      ordem: serializer.fromJson<int>(json['ordem']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'nome': serializer.toJson<String>(nome),
+      'cor': serializer.toJson<int>(cor),
+      'ordem': serializer.toJson<int>(ordem),
+    };
+  }
+
+  CategoriasData copyWith({int? id, String? nome, int? cor, int? ordem}) =>
+      CategoriasData(
+        id: id ?? this.id,
+        nome: nome ?? this.nome,
+        cor: cor ?? this.cor,
+        ordem: ordem ?? this.ordem,
+      );
+  CategoriasData copyWithCompanion(CategoriasCompanion data) {
+    return CategoriasData(
+      id: data.id.present ? data.id.value : this.id,
+      nome: data.nome.present ? data.nome.value : this.nome,
+      cor: data.cor.present ? data.cor.value : this.cor,
+      ordem: data.ordem.present ? data.ordem.value : this.ordem,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CategoriasData(')
+          ..write('id: $id, ')
+          ..write('nome: $nome, ')
+          ..write('cor: $cor, ')
+          ..write('ordem: $ordem')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, nome, cor, ordem);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CategoriasData &&
+          other.id == this.id &&
+          other.nome == this.nome &&
+          other.cor == this.cor &&
+          other.ordem == this.ordem);
+}
+
+class CategoriasCompanion extends UpdateCompanion<CategoriasData> {
+  final Value<int> id;
+  final Value<String> nome;
+  final Value<int> cor;
+  final Value<int> ordem;
+  const CategoriasCompanion({
+    this.id = const Value.absent(),
+    this.nome = const Value.absent(),
+    this.cor = const Value.absent(),
+    this.ordem = const Value.absent(),
+  });
+  CategoriasCompanion.insert({
+    this.id = const Value.absent(),
+    required String nome,
+    required int cor,
+    this.ordem = const Value.absent(),
+  }) : nome = Value(nome),
+       cor = Value(cor);
+  static Insertable<CategoriasData> custom({
+    Expression<int>? id,
+    Expression<String>? nome,
+    Expression<int>? cor,
+    Expression<int>? ordem,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (nome != null) 'nome': nome,
+      if (cor != null) 'cor': cor,
+      if (ordem != null) 'ordem': ordem,
+    });
+  }
+
+  CategoriasCompanion copyWith({
+    Value<int>? id,
+    Value<String>? nome,
+    Value<int>? cor,
+    Value<int>? ordem,
+  }) {
+    return CategoriasCompanion(
+      id: id ?? this.id,
+      nome: nome ?? this.nome,
+      cor: cor ?? this.cor,
+      ordem: ordem ?? this.ordem,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (nome.present) {
+      map['nome'] = Variable<String>(nome.value);
+    }
+    if (cor.present) {
+      map['cor'] = Variable<int>(cor.value);
+    }
+    if (ordem.present) {
+      map['ordem'] = Variable<int>(ordem.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CategoriasCompanion(')
+          ..write('id: $id, ')
+          ..write('nome: $nome, ')
+          ..write('cor: $cor, ')
+          ..write('ordem: $ordem')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class Produtos extends Table with TableInfo<Produtos, ProdutosData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -130,8 +316,30 @@ class Produtos extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  ProdutosData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ProdutosData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      nome: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nome'],
+      )!,
+      nomeNormalizado: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nome_normalizado'],
+      )!,
+      categoriaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}categoria_id'],
+      )!,
+      categoriaManual: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}categoria_manual'],
+      )!,
+    );
   }
 
   @override
@@ -143,7 +351,209 @@ class Produtos extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class ContasEmail extends Table with TableInfo {
+class ProdutosData extends DataClass implements Insertable<ProdutosData> {
+  final int id;
+  final String nome;
+  final String nomeNormalizado;
+  final int categoriaId;
+  final int categoriaManual;
+  const ProdutosData({
+    required this.id,
+    required this.nome,
+    required this.nomeNormalizado,
+    required this.categoriaId,
+    required this.categoriaManual,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['nome'] = Variable<String>(nome);
+    map['nome_normalizado'] = Variable<String>(nomeNormalizado);
+    map['categoria_id'] = Variable<int>(categoriaId);
+    map['categoria_manual'] = Variable<int>(categoriaManual);
+    return map;
+  }
+
+  ProdutosCompanion toCompanion(bool nullToAbsent) {
+    return ProdutosCompanion(
+      id: Value(id),
+      nome: Value(nome),
+      nomeNormalizado: Value(nomeNormalizado),
+      categoriaId: Value(categoriaId),
+      categoriaManual: Value(categoriaManual),
+    );
+  }
+
+  factory ProdutosData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ProdutosData(
+      id: serializer.fromJson<int>(json['id']),
+      nome: serializer.fromJson<String>(json['nome']),
+      nomeNormalizado: serializer.fromJson<String>(json['nomeNormalizado']),
+      categoriaId: serializer.fromJson<int>(json['categoriaId']),
+      categoriaManual: serializer.fromJson<int>(json['categoriaManual']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'nome': serializer.toJson<String>(nome),
+      'nomeNormalizado': serializer.toJson<String>(nomeNormalizado),
+      'categoriaId': serializer.toJson<int>(categoriaId),
+      'categoriaManual': serializer.toJson<int>(categoriaManual),
+    };
+  }
+
+  ProdutosData copyWith({
+    int? id,
+    String? nome,
+    String? nomeNormalizado,
+    int? categoriaId,
+    int? categoriaManual,
+  }) => ProdutosData(
+    id: id ?? this.id,
+    nome: nome ?? this.nome,
+    nomeNormalizado: nomeNormalizado ?? this.nomeNormalizado,
+    categoriaId: categoriaId ?? this.categoriaId,
+    categoriaManual: categoriaManual ?? this.categoriaManual,
+  );
+  ProdutosData copyWithCompanion(ProdutosCompanion data) {
+    return ProdutosData(
+      id: data.id.present ? data.id.value : this.id,
+      nome: data.nome.present ? data.nome.value : this.nome,
+      nomeNormalizado: data.nomeNormalizado.present
+          ? data.nomeNormalizado.value
+          : this.nomeNormalizado,
+      categoriaId: data.categoriaId.present
+          ? data.categoriaId.value
+          : this.categoriaId,
+      categoriaManual: data.categoriaManual.present
+          ? data.categoriaManual.value
+          : this.categoriaManual,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProdutosData(')
+          ..write('id: $id, ')
+          ..write('nome: $nome, ')
+          ..write('nomeNormalizado: $nomeNormalizado, ')
+          ..write('categoriaId: $categoriaId, ')
+          ..write('categoriaManual: $categoriaManual')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, nome, nomeNormalizado, categoriaId, categoriaManual);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ProdutosData &&
+          other.id == this.id &&
+          other.nome == this.nome &&
+          other.nomeNormalizado == this.nomeNormalizado &&
+          other.categoriaId == this.categoriaId &&
+          other.categoriaManual == this.categoriaManual);
+}
+
+class ProdutosCompanion extends UpdateCompanion<ProdutosData> {
+  final Value<int> id;
+  final Value<String> nome;
+  final Value<String> nomeNormalizado;
+  final Value<int> categoriaId;
+  final Value<int> categoriaManual;
+  const ProdutosCompanion({
+    this.id = const Value.absent(),
+    this.nome = const Value.absent(),
+    this.nomeNormalizado = const Value.absent(),
+    this.categoriaId = const Value.absent(),
+    this.categoriaManual = const Value.absent(),
+  });
+  ProdutosCompanion.insert({
+    this.id = const Value.absent(),
+    required String nome,
+    required String nomeNormalizado,
+    required int categoriaId,
+    this.categoriaManual = const Value.absent(),
+  }) : nome = Value(nome),
+       nomeNormalizado = Value(nomeNormalizado),
+       categoriaId = Value(categoriaId);
+  static Insertable<ProdutosData> custom({
+    Expression<int>? id,
+    Expression<String>? nome,
+    Expression<String>? nomeNormalizado,
+    Expression<int>? categoriaId,
+    Expression<int>? categoriaManual,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (nome != null) 'nome': nome,
+      if (nomeNormalizado != null) 'nome_normalizado': nomeNormalizado,
+      if (categoriaId != null) 'categoria_id': categoriaId,
+      if (categoriaManual != null) 'categoria_manual': categoriaManual,
+    });
+  }
+
+  ProdutosCompanion copyWith({
+    Value<int>? id,
+    Value<String>? nome,
+    Value<String>? nomeNormalizado,
+    Value<int>? categoriaId,
+    Value<int>? categoriaManual,
+  }) {
+    return ProdutosCompanion(
+      id: id ?? this.id,
+      nome: nome ?? this.nome,
+      nomeNormalizado: nomeNormalizado ?? this.nomeNormalizado,
+      categoriaId: categoriaId ?? this.categoriaId,
+      categoriaManual: categoriaManual ?? this.categoriaManual,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (nome.present) {
+      map['nome'] = Variable<String>(nome.value);
+    }
+    if (nomeNormalizado.present) {
+      map['nome_normalizado'] = Variable<String>(nomeNormalizado.value);
+    }
+    if (categoriaId.present) {
+      map['categoria_id'] = Variable<int>(categoriaId.value);
+    }
+    if (categoriaManual.present) {
+      map['categoria_manual'] = Variable<int>(categoriaManual.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ProdutosCompanion(')
+          ..write('id: $id, ')
+          ..write('nome: $nome, ')
+          ..write('nomeNormalizado: $nomeNormalizado, ')
+          ..write('categoriaId: $categoriaId, ')
+          ..write('categoriaManual: $categoriaManual')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class ContasEmail extends Table with TableInfo<ContasEmail, ContasEmailData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -205,8 +615,30 @@ class ContasEmail extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  ContasEmailData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ContasEmailData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      endereco: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}endereco'],
+      )!,
+      uidValidity: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}uid_validity'],
+      ),
+      ultimoUid: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}ultimo_uid'],
+      ),
+      ultimaSync: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}ultima_sync'],
+      ),
+    );
   }
 
   @override
@@ -218,7 +650,218 @@ class ContasEmail extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class PedidosCompra extends Table with TableInfo {
+class ContasEmailData extends DataClass implements Insertable<ContasEmailData> {
+  final int id;
+  final String endereco;
+  final int? uidValidity;
+  final int? ultimoUid;
+  final int? ultimaSync;
+  const ContasEmailData({
+    required this.id,
+    required this.endereco,
+    this.uidValidity,
+    this.ultimoUid,
+    this.ultimaSync,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['endereco'] = Variable<String>(endereco);
+    if (!nullToAbsent || uidValidity != null) {
+      map['uid_validity'] = Variable<int>(uidValidity);
+    }
+    if (!nullToAbsent || ultimoUid != null) {
+      map['ultimo_uid'] = Variable<int>(ultimoUid);
+    }
+    if (!nullToAbsent || ultimaSync != null) {
+      map['ultima_sync'] = Variable<int>(ultimaSync);
+    }
+    return map;
+  }
+
+  ContasEmailCompanion toCompanion(bool nullToAbsent) {
+    return ContasEmailCompanion(
+      id: Value(id),
+      endereco: Value(endereco),
+      uidValidity: uidValidity == null && nullToAbsent
+          ? const Value.absent()
+          : Value(uidValidity),
+      ultimoUid: ultimoUid == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ultimoUid),
+      ultimaSync: ultimaSync == null && nullToAbsent
+          ? const Value.absent()
+          : Value(ultimaSync),
+    );
+  }
+
+  factory ContasEmailData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ContasEmailData(
+      id: serializer.fromJson<int>(json['id']),
+      endereco: serializer.fromJson<String>(json['endereco']),
+      uidValidity: serializer.fromJson<int?>(json['uidValidity']),
+      ultimoUid: serializer.fromJson<int?>(json['ultimoUid']),
+      ultimaSync: serializer.fromJson<int?>(json['ultimaSync']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'endereco': serializer.toJson<String>(endereco),
+      'uidValidity': serializer.toJson<int?>(uidValidity),
+      'ultimoUid': serializer.toJson<int?>(ultimoUid),
+      'ultimaSync': serializer.toJson<int?>(ultimaSync),
+    };
+  }
+
+  ContasEmailData copyWith({
+    int? id,
+    String? endereco,
+    Value<int?> uidValidity = const Value.absent(),
+    Value<int?> ultimoUid = const Value.absent(),
+    Value<int?> ultimaSync = const Value.absent(),
+  }) => ContasEmailData(
+    id: id ?? this.id,
+    endereco: endereco ?? this.endereco,
+    uidValidity: uidValidity.present ? uidValidity.value : this.uidValidity,
+    ultimoUid: ultimoUid.present ? ultimoUid.value : this.ultimoUid,
+    ultimaSync: ultimaSync.present ? ultimaSync.value : this.ultimaSync,
+  );
+  ContasEmailData copyWithCompanion(ContasEmailCompanion data) {
+    return ContasEmailData(
+      id: data.id.present ? data.id.value : this.id,
+      endereco: data.endereco.present ? data.endereco.value : this.endereco,
+      uidValidity: data.uidValidity.present
+          ? data.uidValidity.value
+          : this.uidValidity,
+      ultimoUid: data.ultimoUid.present ? data.ultimoUid.value : this.ultimoUid,
+      ultimaSync: data.ultimaSync.present
+          ? data.ultimaSync.value
+          : this.ultimaSync,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ContasEmailData(')
+          ..write('id: $id, ')
+          ..write('endereco: $endereco, ')
+          ..write('uidValidity: $uidValidity, ')
+          ..write('ultimoUid: $ultimoUid, ')
+          ..write('ultimaSync: $ultimaSync')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, endereco, uidValidity, ultimoUid, ultimaSync);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ContasEmailData &&
+          other.id == this.id &&
+          other.endereco == this.endereco &&
+          other.uidValidity == this.uidValidity &&
+          other.ultimoUid == this.ultimoUid &&
+          other.ultimaSync == this.ultimaSync);
+}
+
+class ContasEmailCompanion extends UpdateCompanion<ContasEmailData> {
+  final Value<int> id;
+  final Value<String> endereco;
+  final Value<int?> uidValidity;
+  final Value<int?> ultimoUid;
+  final Value<int?> ultimaSync;
+  const ContasEmailCompanion({
+    this.id = const Value.absent(),
+    this.endereco = const Value.absent(),
+    this.uidValidity = const Value.absent(),
+    this.ultimoUid = const Value.absent(),
+    this.ultimaSync = const Value.absent(),
+  });
+  ContasEmailCompanion.insert({
+    this.id = const Value.absent(),
+    required String endereco,
+    this.uidValidity = const Value.absent(),
+    this.ultimoUid = const Value.absent(),
+    this.ultimaSync = const Value.absent(),
+  }) : endereco = Value(endereco);
+  static Insertable<ContasEmailData> custom({
+    Expression<int>? id,
+    Expression<String>? endereco,
+    Expression<int>? uidValidity,
+    Expression<int>? ultimoUid,
+    Expression<int>? ultimaSync,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (endereco != null) 'endereco': endereco,
+      if (uidValidity != null) 'uid_validity': uidValidity,
+      if (ultimoUid != null) 'ultimo_uid': ultimoUid,
+      if (ultimaSync != null) 'ultima_sync': ultimaSync,
+    });
+  }
+
+  ContasEmailCompanion copyWith({
+    Value<int>? id,
+    Value<String>? endereco,
+    Value<int?>? uidValidity,
+    Value<int?>? ultimoUid,
+    Value<int?>? ultimaSync,
+  }) {
+    return ContasEmailCompanion(
+      id: id ?? this.id,
+      endereco: endereco ?? this.endereco,
+      uidValidity: uidValidity ?? this.uidValidity,
+      ultimoUid: ultimoUid ?? this.ultimoUid,
+      ultimaSync: ultimaSync ?? this.ultimaSync,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (endereco.present) {
+      map['endereco'] = Variable<String>(endereco.value);
+    }
+    if (uidValidity.present) {
+      map['uid_validity'] = Variable<int>(uidValidity.value);
+    }
+    if (ultimoUid.present) {
+      map['ultimo_uid'] = Variable<int>(ultimoUid.value);
+    }
+    if (ultimaSync.present) {
+      map['ultima_sync'] = Variable<int>(ultimaSync.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ContasEmailCompanion(')
+          ..write('id: $id, ')
+          ..write('endereco: $endereco, ')
+          ..write('uidValidity: $uidValidity, ')
+          ..write('ultimoUid: $ultimoUid, ')
+          ..write('ultimaSync: $ultimaSync')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class PedidosCompra extends Table
+    with TableInfo<PedidosCompra, PedidosCompraData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -353,8 +996,62 @@ class PedidosCompra extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  PedidosCompraData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PedidosCompraData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      data: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}data'],
+      )!,
+      modelo: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}modelo'],
+      )!,
+      subtotal: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}subtotal'],
+      ),
+      consultoria: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}consultoria'],
+      ),
+      desconto: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}desconto'],
+      ),
+      cashback: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cashback'],
+      ),
+      frete: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}frete'],
+      ),
+      total: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total'],
+      ),
+      formaPagamento: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}forma_pagamento'],
+      ),
+      impressaoDigital: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}impressao_digital'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      avisos: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}avisos'],
+      )!,
+    );
   }
 
   @override
@@ -366,7 +1063,430 @@ class PedidosCompra extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class ItensCompra extends Table with TableInfo {
+class PedidosCompraData extends DataClass
+    implements Insertable<PedidosCompraData> {
+  final int id;
+  final int data;
+  final String modelo;
+  final int? subtotal;
+  final int? consultoria;
+  final int? desconto;
+  final int? cashback;
+  final int? frete;
+  final int? total;
+  final String? formaPagamento;
+  final String impressaoDigital;
+  final String status;
+  final String avisos;
+  const PedidosCompraData({
+    required this.id,
+    required this.data,
+    required this.modelo,
+    this.subtotal,
+    this.consultoria,
+    this.desconto,
+    this.cashback,
+    this.frete,
+    this.total,
+    this.formaPagamento,
+    required this.impressaoDigital,
+    required this.status,
+    required this.avisos,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['data'] = Variable<int>(data);
+    map['modelo'] = Variable<String>(modelo);
+    if (!nullToAbsent || subtotal != null) {
+      map['subtotal'] = Variable<int>(subtotal);
+    }
+    if (!nullToAbsent || consultoria != null) {
+      map['consultoria'] = Variable<int>(consultoria);
+    }
+    if (!nullToAbsent || desconto != null) {
+      map['desconto'] = Variable<int>(desconto);
+    }
+    if (!nullToAbsent || cashback != null) {
+      map['cashback'] = Variable<int>(cashback);
+    }
+    if (!nullToAbsent || frete != null) {
+      map['frete'] = Variable<int>(frete);
+    }
+    if (!nullToAbsent || total != null) {
+      map['total'] = Variable<int>(total);
+    }
+    if (!nullToAbsent || formaPagamento != null) {
+      map['forma_pagamento'] = Variable<String>(formaPagamento);
+    }
+    map['impressao_digital'] = Variable<String>(impressaoDigital);
+    map['status'] = Variable<String>(status);
+    map['avisos'] = Variable<String>(avisos);
+    return map;
+  }
+
+  PedidosCompraCompanion toCompanion(bool nullToAbsent) {
+    return PedidosCompraCompanion(
+      id: Value(id),
+      data: Value(data),
+      modelo: Value(modelo),
+      subtotal: subtotal == null && nullToAbsent
+          ? const Value.absent()
+          : Value(subtotal),
+      consultoria: consultoria == null && nullToAbsent
+          ? const Value.absent()
+          : Value(consultoria),
+      desconto: desconto == null && nullToAbsent
+          ? const Value.absent()
+          : Value(desconto),
+      cashback: cashback == null && nullToAbsent
+          ? const Value.absent()
+          : Value(cashback),
+      frete: frete == null && nullToAbsent
+          ? const Value.absent()
+          : Value(frete),
+      total: total == null && nullToAbsent
+          ? const Value.absent()
+          : Value(total),
+      formaPagamento: formaPagamento == null && nullToAbsent
+          ? const Value.absent()
+          : Value(formaPagamento),
+      impressaoDigital: Value(impressaoDigital),
+      status: Value(status),
+      avisos: Value(avisos),
+    );
+  }
+
+  factory PedidosCompraData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PedidosCompraData(
+      id: serializer.fromJson<int>(json['id']),
+      data: serializer.fromJson<int>(json['data']),
+      modelo: serializer.fromJson<String>(json['modelo']),
+      subtotal: serializer.fromJson<int?>(json['subtotal']),
+      consultoria: serializer.fromJson<int?>(json['consultoria']),
+      desconto: serializer.fromJson<int?>(json['desconto']),
+      cashback: serializer.fromJson<int?>(json['cashback']),
+      frete: serializer.fromJson<int?>(json['frete']),
+      total: serializer.fromJson<int?>(json['total']),
+      formaPagamento: serializer.fromJson<String?>(json['formaPagamento']),
+      impressaoDigital: serializer.fromJson<String>(json['impressaoDigital']),
+      status: serializer.fromJson<String>(json['status']),
+      avisos: serializer.fromJson<String>(json['avisos']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'data': serializer.toJson<int>(data),
+      'modelo': serializer.toJson<String>(modelo),
+      'subtotal': serializer.toJson<int?>(subtotal),
+      'consultoria': serializer.toJson<int?>(consultoria),
+      'desconto': serializer.toJson<int?>(desconto),
+      'cashback': serializer.toJson<int?>(cashback),
+      'frete': serializer.toJson<int?>(frete),
+      'total': serializer.toJson<int?>(total),
+      'formaPagamento': serializer.toJson<String?>(formaPagamento),
+      'impressaoDigital': serializer.toJson<String>(impressaoDigital),
+      'status': serializer.toJson<String>(status),
+      'avisos': serializer.toJson<String>(avisos),
+    };
+  }
+
+  PedidosCompraData copyWith({
+    int? id,
+    int? data,
+    String? modelo,
+    Value<int?> subtotal = const Value.absent(),
+    Value<int?> consultoria = const Value.absent(),
+    Value<int?> desconto = const Value.absent(),
+    Value<int?> cashback = const Value.absent(),
+    Value<int?> frete = const Value.absent(),
+    Value<int?> total = const Value.absent(),
+    Value<String?> formaPagamento = const Value.absent(),
+    String? impressaoDigital,
+    String? status,
+    String? avisos,
+  }) => PedidosCompraData(
+    id: id ?? this.id,
+    data: data ?? this.data,
+    modelo: modelo ?? this.modelo,
+    subtotal: subtotal.present ? subtotal.value : this.subtotal,
+    consultoria: consultoria.present ? consultoria.value : this.consultoria,
+    desconto: desconto.present ? desconto.value : this.desconto,
+    cashback: cashback.present ? cashback.value : this.cashback,
+    frete: frete.present ? frete.value : this.frete,
+    total: total.present ? total.value : this.total,
+    formaPagamento: formaPagamento.present
+        ? formaPagamento.value
+        : this.formaPagamento,
+    impressaoDigital: impressaoDigital ?? this.impressaoDigital,
+    status: status ?? this.status,
+    avisos: avisos ?? this.avisos,
+  );
+  PedidosCompraData copyWithCompanion(PedidosCompraCompanion data) {
+    return PedidosCompraData(
+      id: data.id.present ? data.id.value : this.id,
+      data: data.data.present ? data.data.value : this.data,
+      modelo: data.modelo.present ? data.modelo.value : this.modelo,
+      subtotal: data.subtotal.present ? data.subtotal.value : this.subtotal,
+      consultoria: data.consultoria.present
+          ? data.consultoria.value
+          : this.consultoria,
+      desconto: data.desconto.present ? data.desconto.value : this.desconto,
+      cashback: data.cashback.present ? data.cashback.value : this.cashback,
+      frete: data.frete.present ? data.frete.value : this.frete,
+      total: data.total.present ? data.total.value : this.total,
+      formaPagamento: data.formaPagamento.present
+          ? data.formaPagamento.value
+          : this.formaPagamento,
+      impressaoDigital: data.impressaoDigital.present
+          ? data.impressaoDigital.value
+          : this.impressaoDigital,
+      status: data.status.present ? data.status.value : this.status,
+      avisos: data.avisos.present ? data.avisos.value : this.avisos,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PedidosCompraData(')
+          ..write('id: $id, ')
+          ..write('data: $data, ')
+          ..write('modelo: $modelo, ')
+          ..write('subtotal: $subtotal, ')
+          ..write('consultoria: $consultoria, ')
+          ..write('desconto: $desconto, ')
+          ..write('cashback: $cashback, ')
+          ..write('frete: $frete, ')
+          ..write('total: $total, ')
+          ..write('formaPagamento: $formaPagamento, ')
+          ..write('impressaoDigital: $impressaoDigital, ')
+          ..write('status: $status, ')
+          ..write('avisos: $avisos')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    data,
+    modelo,
+    subtotal,
+    consultoria,
+    desconto,
+    cashback,
+    frete,
+    total,
+    formaPagamento,
+    impressaoDigital,
+    status,
+    avisos,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PedidosCompraData &&
+          other.id == this.id &&
+          other.data == this.data &&
+          other.modelo == this.modelo &&
+          other.subtotal == this.subtotal &&
+          other.consultoria == this.consultoria &&
+          other.desconto == this.desconto &&
+          other.cashback == this.cashback &&
+          other.frete == this.frete &&
+          other.total == this.total &&
+          other.formaPagamento == this.formaPagamento &&
+          other.impressaoDigital == this.impressaoDigital &&
+          other.status == this.status &&
+          other.avisos == this.avisos);
+}
+
+class PedidosCompraCompanion extends UpdateCompanion<PedidosCompraData> {
+  final Value<int> id;
+  final Value<int> data;
+  final Value<String> modelo;
+  final Value<int?> subtotal;
+  final Value<int?> consultoria;
+  final Value<int?> desconto;
+  final Value<int?> cashback;
+  final Value<int?> frete;
+  final Value<int?> total;
+  final Value<String?> formaPagamento;
+  final Value<String> impressaoDigital;
+  final Value<String> status;
+  final Value<String> avisos;
+  const PedidosCompraCompanion({
+    this.id = const Value.absent(),
+    this.data = const Value.absent(),
+    this.modelo = const Value.absent(),
+    this.subtotal = const Value.absent(),
+    this.consultoria = const Value.absent(),
+    this.desconto = const Value.absent(),
+    this.cashback = const Value.absent(),
+    this.frete = const Value.absent(),
+    this.total = const Value.absent(),
+    this.formaPagamento = const Value.absent(),
+    this.impressaoDigital = const Value.absent(),
+    this.status = const Value.absent(),
+    this.avisos = const Value.absent(),
+  });
+  PedidosCompraCompanion.insert({
+    this.id = const Value.absent(),
+    required int data,
+    required String modelo,
+    this.subtotal = const Value.absent(),
+    this.consultoria = const Value.absent(),
+    this.desconto = const Value.absent(),
+    this.cashback = const Value.absent(),
+    this.frete = const Value.absent(),
+    this.total = const Value.absent(),
+    this.formaPagamento = const Value.absent(),
+    required String impressaoDigital,
+    required String status,
+    this.avisos = const Value.absent(),
+  }) : data = Value(data),
+       modelo = Value(modelo),
+       impressaoDigital = Value(impressaoDigital),
+       status = Value(status);
+  static Insertable<PedidosCompraData> custom({
+    Expression<int>? id,
+    Expression<int>? data,
+    Expression<String>? modelo,
+    Expression<int>? subtotal,
+    Expression<int>? consultoria,
+    Expression<int>? desconto,
+    Expression<int>? cashback,
+    Expression<int>? frete,
+    Expression<int>? total,
+    Expression<String>? formaPagamento,
+    Expression<String>? impressaoDigital,
+    Expression<String>? status,
+    Expression<String>? avisos,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (data != null) 'data': data,
+      if (modelo != null) 'modelo': modelo,
+      if (subtotal != null) 'subtotal': subtotal,
+      if (consultoria != null) 'consultoria': consultoria,
+      if (desconto != null) 'desconto': desconto,
+      if (cashback != null) 'cashback': cashback,
+      if (frete != null) 'frete': frete,
+      if (total != null) 'total': total,
+      if (formaPagamento != null) 'forma_pagamento': formaPagamento,
+      if (impressaoDigital != null) 'impressao_digital': impressaoDigital,
+      if (status != null) 'status': status,
+      if (avisos != null) 'avisos': avisos,
+    });
+  }
+
+  PedidosCompraCompanion copyWith({
+    Value<int>? id,
+    Value<int>? data,
+    Value<String>? modelo,
+    Value<int?>? subtotal,
+    Value<int?>? consultoria,
+    Value<int?>? desconto,
+    Value<int?>? cashback,
+    Value<int?>? frete,
+    Value<int?>? total,
+    Value<String?>? formaPagamento,
+    Value<String>? impressaoDigital,
+    Value<String>? status,
+    Value<String>? avisos,
+  }) {
+    return PedidosCompraCompanion(
+      id: id ?? this.id,
+      data: data ?? this.data,
+      modelo: modelo ?? this.modelo,
+      subtotal: subtotal ?? this.subtotal,
+      consultoria: consultoria ?? this.consultoria,
+      desconto: desconto ?? this.desconto,
+      cashback: cashback ?? this.cashback,
+      frete: frete ?? this.frete,
+      total: total ?? this.total,
+      formaPagamento: formaPagamento ?? this.formaPagamento,
+      impressaoDigital: impressaoDigital ?? this.impressaoDigital,
+      status: status ?? this.status,
+      avisos: avisos ?? this.avisos,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (data.present) {
+      map['data'] = Variable<int>(data.value);
+    }
+    if (modelo.present) {
+      map['modelo'] = Variable<String>(modelo.value);
+    }
+    if (subtotal.present) {
+      map['subtotal'] = Variable<int>(subtotal.value);
+    }
+    if (consultoria.present) {
+      map['consultoria'] = Variable<int>(consultoria.value);
+    }
+    if (desconto.present) {
+      map['desconto'] = Variable<int>(desconto.value);
+    }
+    if (cashback.present) {
+      map['cashback'] = Variable<int>(cashback.value);
+    }
+    if (frete.present) {
+      map['frete'] = Variable<int>(frete.value);
+    }
+    if (total.present) {
+      map['total'] = Variable<int>(total.value);
+    }
+    if (formaPagamento.present) {
+      map['forma_pagamento'] = Variable<String>(formaPagamento.value);
+    }
+    if (impressaoDigital.present) {
+      map['impressao_digital'] = Variable<String>(impressaoDigital.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (avisos.present) {
+      map['avisos'] = Variable<String>(avisos.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PedidosCompraCompanion(')
+          ..write('id: $id, ')
+          ..write('data: $data, ')
+          ..write('modelo: $modelo, ')
+          ..write('subtotal: $subtotal, ')
+          ..write('consultoria: $consultoria, ')
+          ..write('desconto: $desconto, ')
+          ..write('cashback: $cashback, ')
+          ..write('frete: $frete, ')
+          ..write('total: $total, ')
+          ..write('formaPagamento: $formaPagamento, ')
+          ..write('impressaoDigital: $impressaoDigital, ')
+          ..write('status: $status, ')
+          ..write('avisos: $avisos')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class ItensCompra extends Table with TableInfo<ItensCompra, ItensCompraData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -456,8 +1576,42 @@ class ItensCompra extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  ItensCompraData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ItensCompraData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      pedidoId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}pedido_id'],
+      )!,
+      produtoId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}produto_id'],
+      )!,
+      marca: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}marca'],
+      ),
+      quantidade: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}quantidade'],
+      )!,
+      precoDe: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}preco_de'],
+      )!,
+      precoPor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}preco_por'],
+      )!,
+      valor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}valor'],
+      )!,
+    );
   }
 
   @override
@@ -469,7 +1623,287 @@ class ItensCompra extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class EmailsBrutos extends Table with TableInfo {
+class ItensCompraData extends DataClass implements Insertable<ItensCompraData> {
+  final int id;
+  final int pedidoId;
+  final int produtoId;
+  final String? marca;
+  final int quantidade;
+  final int precoDe;
+  final int precoPor;
+  final int valor;
+  const ItensCompraData({
+    required this.id,
+    required this.pedidoId,
+    required this.produtoId,
+    this.marca,
+    required this.quantidade,
+    required this.precoDe,
+    required this.precoPor,
+    required this.valor,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['pedido_id'] = Variable<int>(pedidoId);
+    map['produto_id'] = Variable<int>(produtoId);
+    if (!nullToAbsent || marca != null) {
+      map['marca'] = Variable<String>(marca);
+    }
+    map['quantidade'] = Variable<int>(quantidade);
+    map['preco_de'] = Variable<int>(precoDe);
+    map['preco_por'] = Variable<int>(precoPor);
+    map['valor'] = Variable<int>(valor);
+    return map;
+  }
+
+  ItensCompraCompanion toCompanion(bool nullToAbsent) {
+    return ItensCompraCompanion(
+      id: Value(id),
+      pedidoId: Value(pedidoId),
+      produtoId: Value(produtoId),
+      marca: marca == null && nullToAbsent
+          ? const Value.absent()
+          : Value(marca),
+      quantidade: Value(quantidade),
+      precoDe: Value(precoDe),
+      precoPor: Value(precoPor),
+      valor: Value(valor),
+    );
+  }
+
+  factory ItensCompraData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ItensCompraData(
+      id: serializer.fromJson<int>(json['id']),
+      pedidoId: serializer.fromJson<int>(json['pedidoId']),
+      produtoId: serializer.fromJson<int>(json['produtoId']),
+      marca: serializer.fromJson<String?>(json['marca']),
+      quantidade: serializer.fromJson<int>(json['quantidade']),
+      precoDe: serializer.fromJson<int>(json['precoDe']),
+      precoPor: serializer.fromJson<int>(json['precoPor']),
+      valor: serializer.fromJson<int>(json['valor']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'pedidoId': serializer.toJson<int>(pedidoId),
+      'produtoId': serializer.toJson<int>(produtoId),
+      'marca': serializer.toJson<String?>(marca),
+      'quantidade': serializer.toJson<int>(quantidade),
+      'precoDe': serializer.toJson<int>(precoDe),
+      'precoPor': serializer.toJson<int>(precoPor),
+      'valor': serializer.toJson<int>(valor),
+    };
+  }
+
+  ItensCompraData copyWith({
+    int? id,
+    int? pedidoId,
+    int? produtoId,
+    Value<String?> marca = const Value.absent(),
+    int? quantidade,
+    int? precoDe,
+    int? precoPor,
+    int? valor,
+  }) => ItensCompraData(
+    id: id ?? this.id,
+    pedidoId: pedidoId ?? this.pedidoId,
+    produtoId: produtoId ?? this.produtoId,
+    marca: marca.present ? marca.value : this.marca,
+    quantidade: quantidade ?? this.quantidade,
+    precoDe: precoDe ?? this.precoDe,
+    precoPor: precoPor ?? this.precoPor,
+    valor: valor ?? this.valor,
+  );
+  ItensCompraData copyWithCompanion(ItensCompraCompanion data) {
+    return ItensCompraData(
+      id: data.id.present ? data.id.value : this.id,
+      pedidoId: data.pedidoId.present ? data.pedidoId.value : this.pedidoId,
+      produtoId: data.produtoId.present ? data.produtoId.value : this.produtoId,
+      marca: data.marca.present ? data.marca.value : this.marca,
+      quantidade: data.quantidade.present
+          ? data.quantidade.value
+          : this.quantidade,
+      precoDe: data.precoDe.present ? data.precoDe.value : this.precoDe,
+      precoPor: data.precoPor.present ? data.precoPor.value : this.precoPor,
+      valor: data.valor.present ? data.valor.value : this.valor,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ItensCompraData(')
+          ..write('id: $id, ')
+          ..write('pedidoId: $pedidoId, ')
+          ..write('produtoId: $produtoId, ')
+          ..write('marca: $marca, ')
+          ..write('quantidade: $quantidade, ')
+          ..write('precoDe: $precoDe, ')
+          ..write('precoPor: $precoPor, ')
+          ..write('valor: $valor')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    pedidoId,
+    produtoId,
+    marca,
+    quantidade,
+    precoDe,
+    precoPor,
+    valor,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ItensCompraData &&
+          other.id == this.id &&
+          other.pedidoId == this.pedidoId &&
+          other.produtoId == this.produtoId &&
+          other.marca == this.marca &&
+          other.quantidade == this.quantidade &&
+          other.precoDe == this.precoDe &&
+          other.precoPor == this.precoPor &&
+          other.valor == this.valor);
+}
+
+class ItensCompraCompanion extends UpdateCompanion<ItensCompraData> {
+  final Value<int> id;
+  final Value<int> pedidoId;
+  final Value<int> produtoId;
+  final Value<String?> marca;
+  final Value<int> quantidade;
+  final Value<int> precoDe;
+  final Value<int> precoPor;
+  final Value<int> valor;
+  const ItensCompraCompanion({
+    this.id = const Value.absent(),
+    this.pedidoId = const Value.absent(),
+    this.produtoId = const Value.absent(),
+    this.marca = const Value.absent(),
+    this.quantidade = const Value.absent(),
+    this.precoDe = const Value.absent(),
+    this.precoPor = const Value.absent(),
+    this.valor = const Value.absent(),
+  });
+  ItensCompraCompanion.insert({
+    this.id = const Value.absent(),
+    required int pedidoId,
+    required int produtoId,
+    this.marca = const Value.absent(),
+    required int quantidade,
+    required int precoDe,
+    required int precoPor,
+    required int valor,
+  }) : pedidoId = Value(pedidoId),
+       produtoId = Value(produtoId),
+       quantidade = Value(quantidade),
+       precoDe = Value(precoDe),
+       precoPor = Value(precoPor),
+       valor = Value(valor);
+  static Insertable<ItensCompraData> custom({
+    Expression<int>? id,
+    Expression<int>? pedidoId,
+    Expression<int>? produtoId,
+    Expression<String>? marca,
+    Expression<int>? quantidade,
+    Expression<int>? precoDe,
+    Expression<int>? precoPor,
+    Expression<int>? valor,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (pedidoId != null) 'pedido_id': pedidoId,
+      if (produtoId != null) 'produto_id': produtoId,
+      if (marca != null) 'marca': marca,
+      if (quantidade != null) 'quantidade': quantidade,
+      if (precoDe != null) 'preco_de': precoDe,
+      if (precoPor != null) 'preco_por': precoPor,
+      if (valor != null) 'valor': valor,
+    });
+  }
+
+  ItensCompraCompanion copyWith({
+    Value<int>? id,
+    Value<int>? pedidoId,
+    Value<int>? produtoId,
+    Value<String?>? marca,
+    Value<int>? quantidade,
+    Value<int>? precoDe,
+    Value<int>? precoPor,
+    Value<int>? valor,
+  }) {
+    return ItensCompraCompanion(
+      id: id ?? this.id,
+      pedidoId: pedidoId ?? this.pedidoId,
+      produtoId: produtoId ?? this.produtoId,
+      marca: marca ?? this.marca,
+      quantidade: quantidade ?? this.quantidade,
+      precoDe: precoDe ?? this.precoDe,
+      precoPor: precoPor ?? this.precoPor,
+      valor: valor ?? this.valor,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (pedidoId.present) {
+      map['pedido_id'] = Variable<int>(pedidoId.value);
+    }
+    if (produtoId.present) {
+      map['produto_id'] = Variable<int>(produtoId.value);
+    }
+    if (marca.present) {
+      map['marca'] = Variable<String>(marca.value);
+    }
+    if (quantidade.present) {
+      map['quantidade'] = Variable<int>(quantidade.value);
+    }
+    if (precoDe.present) {
+      map['preco_de'] = Variable<int>(precoDe.value);
+    }
+    if (precoPor.present) {
+      map['preco_por'] = Variable<int>(precoPor.value);
+    }
+    if (valor.present) {
+      map['valor'] = Variable<int>(valor.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ItensCompraCompanion(')
+          ..write('id: $id, ')
+          ..write('pedidoId: $pedidoId, ')
+          ..write('produtoId: $produtoId, ')
+          ..write('marca: $marca, ')
+          ..write('quantidade: $quantidade, ')
+          ..write('precoDe: $precoDe, ')
+          ..write('precoPor: $precoPor, ')
+          ..write('valor: $valor')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class EmailsBrutos extends Table
+    with TableInfo<EmailsBrutos, EmailsBrutosData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -590,8 +2024,54 @@ class EmailsBrutos extends Table with TableInfo {
     {contaId, messageId},
   ];
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  EmailsBrutosData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return EmailsBrutosData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      contaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}conta_id'],
+      )!,
+      messageId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}message_id'],
+      )!,
+      uid: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}uid'],
+      ),
+      data: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}data'],
+      )!,
+      assunto: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}assunto'],
+      )!,
+      conteudoGzip: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}conteudo_gzip'],
+      )!,
+      versaoParser: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}versao_parser'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      erro: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}erro'],
+      ),
+      pedidoId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}pedido_id'],
+      ),
+    );
   }
 
   @override
@@ -605,7 +2085,363 @@ class EmailsBrutos extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class Clientes extends Table with TableInfo {
+class EmailsBrutosData extends DataClass
+    implements Insertable<EmailsBrutosData> {
+  final int id;
+  final int contaId;
+  final String messageId;
+  final int? uid;
+  final int data;
+  final String assunto;
+  final i2.Uint8List conteudoGzip;
+  final int versaoParser;
+  final String status;
+  final String? erro;
+  final int? pedidoId;
+  const EmailsBrutosData({
+    required this.id,
+    required this.contaId,
+    required this.messageId,
+    this.uid,
+    required this.data,
+    required this.assunto,
+    required this.conteudoGzip,
+    required this.versaoParser,
+    required this.status,
+    this.erro,
+    this.pedidoId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['conta_id'] = Variable<int>(contaId);
+    map['message_id'] = Variable<String>(messageId);
+    if (!nullToAbsent || uid != null) {
+      map['uid'] = Variable<int>(uid);
+    }
+    map['data'] = Variable<int>(data);
+    map['assunto'] = Variable<String>(assunto);
+    map['conteudo_gzip'] = Variable<i2.Uint8List>(conteudoGzip);
+    map['versao_parser'] = Variable<int>(versaoParser);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || erro != null) {
+      map['erro'] = Variable<String>(erro);
+    }
+    if (!nullToAbsent || pedidoId != null) {
+      map['pedido_id'] = Variable<int>(pedidoId);
+    }
+    return map;
+  }
+
+  EmailsBrutosCompanion toCompanion(bool nullToAbsent) {
+    return EmailsBrutosCompanion(
+      id: Value(id),
+      contaId: Value(contaId),
+      messageId: Value(messageId),
+      uid: uid == null && nullToAbsent ? const Value.absent() : Value(uid),
+      data: Value(data),
+      assunto: Value(assunto),
+      conteudoGzip: Value(conteudoGzip),
+      versaoParser: Value(versaoParser),
+      status: Value(status),
+      erro: erro == null && nullToAbsent ? const Value.absent() : Value(erro),
+      pedidoId: pedidoId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(pedidoId),
+    );
+  }
+
+  factory EmailsBrutosData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return EmailsBrutosData(
+      id: serializer.fromJson<int>(json['id']),
+      contaId: serializer.fromJson<int>(json['contaId']),
+      messageId: serializer.fromJson<String>(json['messageId']),
+      uid: serializer.fromJson<int?>(json['uid']),
+      data: serializer.fromJson<int>(json['data']),
+      assunto: serializer.fromJson<String>(json['assunto']),
+      conteudoGzip: serializer.fromJson<i2.Uint8List>(json['conteudoGzip']),
+      versaoParser: serializer.fromJson<int>(json['versaoParser']),
+      status: serializer.fromJson<String>(json['status']),
+      erro: serializer.fromJson<String?>(json['erro']),
+      pedidoId: serializer.fromJson<int?>(json['pedidoId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'contaId': serializer.toJson<int>(contaId),
+      'messageId': serializer.toJson<String>(messageId),
+      'uid': serializer.toJson<int?>(uid),
+      'data': serializer.toJson<int>(data),
+      'assunto': serializer.toJson<String>(assunto),
+      'conteudoGzip': serializer.toJson<i2.Uint8List>(conteudoGzip),
+      'versaoParser': serializer.toJson<int>(versaoParser),
+      'status': serializer.toJson<String>(status),
+      'erro': serializer.toJson<String?>(erro),
+      'pedidoId': serializer.toJson<int?>(pedidoId),
+    };
+  }
+
+  EmailsBrutosData copyWith({
+    int? id,
+    int? contaId,
+    String? messageId,
+    Value<int?> uid = const Value.absent(),
+    int? data,
+    String? assunto,
+    i2.Uint8List? conteudoGzip,
+    int? versaoParser,
+    String? status,
+    Value<String?> erro = const Value.absent(),
+    Value<int?> pedidoId = const Value.absent(),
+  }) => EmailsBrutosData(
+    id: id ?? this.id,
+    contaId: contaId ?? this.contaId,
+    messageId: messageId ?? this.messageId,
+    uid: uid.present ? uid.value : this.uid,
+    data: data ?? this.data,
+    assunto: assunto ?? this.assunto,
+    conteudoGzip: conteudoGzip ?? this.conteudoGzip,
+    versaoParser: versaoParser ?? this.versaoParser,
+    status: status ?? this.status,
+    erro: erro.present ? erro.value : this.erro,
+    pedidoId: pedidoId.present ? pedidoId.value : this.pedidoId,
+  );
+  EmailsBrutosData copyWithCompanion(EmailsBrutosCompanion data) {
+    return EmailsBrutosData(
+      id: data.id.present ? data.id.value : this.id,
+      contaId: data.contaId.present ? data.contaId.value : this.contaId,
+      messageId: data.messageId.present ? data.messageId.value : this.messageId,
+      uid: data.uid.present ? data.uid.value : this.uid,
+      data: data.data.present ? data.data.value : this.data,
+      assunto: data.assunto.present ? data.assunto.value : this.assunto,
+      conteudoGzip: data.conteudoGzip.present
+          ? data.conteudoGzip.value
+          : this.conteudoGzip,
+      versaoParser: data.versaoParser.present
+          ? data.versaoParser.value
+          : this.versaoParser,
+      status: data.status.present ? data.status.value : this.status,
+      erro: data.erro.present ? data.erro.value : this.erro,
+      pedidoId: data.pedidoId.present ? data.pedidoId.value : this.pedidoId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EmailsBrutosData(')
+          ..write('id: $id, ')
+          ..write('contaId: $contaId, ')
+          ..write('messageId: $messageId, ')
+          ..write('uid: $uid, ')
+          ..write('data: $data, ')
+          ..write('assunto: $assunto, ')
+          ..write('conteudoGzip: $conteudoGzip, ')
+          ..write('versaoParser: $versaoParser, ')
+          ..write('status: $status, ')
+          ..write('erro: $erro, ')
+          ..write('pedidoId: $pedidoId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    contaId,
+    messageId,
+    uid,
+    data,
+    assunto,
+    $driftBlobEquality.hash(conteudoGzip),
+    versaoParser,
+    status,
+    erro,
+    pedidoId,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is EmailsBrutosData &&
+          other.id == this.id &&
+          other.contaId == this.contaId &&
+          other.messageId == this.messageId &&
+          other.uid == this.uid &&
+          other.data == this.data &&
+          other.assunto == this.assunto &&
+          $driftBlobEquality.equals(other.conteudoGzip, this.conteudoGzip) &&
+          other.versaoParser == this.versaoParser &&
+          other.status == this.status &&
+          other.erro == this.erro &&
+          other.pedidoId == this.pedidoId);
+}
+
+class EmailsBrutosCompanion extends UpdateCompanion<EmailsBrutosData> {
+  final Value<int> id;
+  final Value<int> contaId;
+  final Value<String> messageId;
+  final Value<int?> uid;
+  final Value<int> data;
+  final Value<String> assunto;
+  final Value<i2.Uint8List> conteudoGzip;
+  final Value<int> versaoParser;
+  final Value<String> status;
+  final Value<String?> erro;
+  final Value<int?> pedidoId;
+  const EmailsBrutosCompanion({
+    this.id = const Value.absent(),
+    this.contaId = const Value.absent(),
+    this.messageId = const Value.absent(),
+    this.uid = const Value.absent(),
+    this.data = const Value.absent(),
+    this.assunto = const Value.absent(),
+    this.conteudoGzip = const Value.absent(),
+    this.versaoParser = const Value.absent(),
+    this.status = const Value.absent(),
+    this.erro = const Value.absent(),
+    this.pedidoId = const Value.absent(),
+  });
+  EmailsBrutosCompanion.insert({
+    this.id = const Value.absent(),
+    required int contaId,
+    required String messageId,
+    this.uid = const Value.absent(),
+    required int data,
+    required String assunto,
+    required i2.Uint8List conteudoGzip,
+    required int versaoParser,
+    required String status,
+    this.erro = const Value.absent(),
+    this.pedidoId = const Value.absent(),
+  }) : contaId = Value(contaId),
+       messageId = Value(messageId),
+       data = Value(data),
+       assunto = Value(assunto),
+       conteudoGzip = Value(conteudoGzip),
+       versaoParser = Value(versaoParser),
+       status = Value(status);
+  static Insertable<EmailsBrutosData> custom({
+    Expression<int>? id,
+    Expression<int>? contaId,
+    Expression<String>? messageId,
+    Expression<int>? uid,
+    Expression<int>? data,
+    Expression<String>? assunto,
+    Expression<i2.Uint8List>? conteudoGzip,
+    Expression<int>? versaoParser,
+    Expression<String>? status,
+    Expression<String>? erro,
+    Expression<int>? pedidoId,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (contaId != null) 'conta_id': contaId,
+      if (messageId != null) 'message_id': messageId,
+      if (uid != null) 'uid': uid,
+      if (data != null) 'data': data,
+      if (assunto != null) 'assunto': assunto,
+      if (conteudoGzip != null) 'conteudo_gzip': conteudoGzip,
+      if (versaoParser != null) 'versao_parser': versaoParser,
+      if (status != null) 'status': status,
+      if (erro != null) 'erro': erro,
+      if (pedidoId != null) 'pedido_id': pedidoId,
+    });
+  }
+
+  EmailsBrutosCompanion copyWith({
+    Value<int>? id,
+    Value<int>? contaId,
+    Value<String>? messageId,
+    Value<int?>? uid,
+    Value<int>? data,
+    Value<String>? assunto,
+    Value<i2.Uint8List>? conteudoGzip,
+    Value<int>? versaoParser,
+    Value<String>? status,
+    Value<String?>? erro,
+    Value<int?>? pedidoId,
+  }) {
+    return EmailsBrutosCompanion(
+      id: id ?? this.id,
+      contaId: contaId ?? this.contaId,
+      messageId: messageId ?? this.messageId,
+      uid: uid ?? this.uid,
+      data: data ?? this.data,
+      assunto: assunto ?? this.assunto,
+      conteudoGzip: conteudoGzip ?? this.conteudoGzip,
+      versaoParser: versaoParser ?? this.versaoParser,
+      status: status ?? this.status,
+      erro: erro ?? this.erro,
+      pedidoId: pedidoId ?? this.pedidoId,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (contaId.present) {
+      map['conta_id'] = Variable<int>(contaId.value);
+    }
+    if (messageId.present) {
+      map['message_id'] = Variable<String>(messageId.value);
+    }
+    if (uid.present) {
+      map['uid'] = Variable<int>(uid.value);
+    }
+    if (data.present) {
+      map['data'] = Variable<int>(data.value);
+    }
+    if (assunto.present) {
+      map['assunto'] = Variable<String>(assunto.value);
+    }
+    if (conteudoGzip.present) {
+      map['conteudo_gzip'] = Variable<i2.Uint8List>(conteudoGzip.value);
+    }
+    if (versaoParser.present) {
+      map['versao_parser'] = Variable<int>(versaoParser.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (erro.present) {
+      map['erro'] = Variable<String>(erro.value);
+    }
+    if (pedidoId.present) {
+      map['pedido_id'] = Variable<int>(pedidoId.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('EmailsBrutosCompanion(')
+          ..write('id: $id, ')
+          ..write('contaId: $contaId, ')
+          ..write('messageId: $messageId, ')
+          ..write('uid: $uid, ')
+          ..write('data: $data, ')
+          ..write('assunto: $assunto, ')
+          ..write('conteudoGzip: $conteudoGzip, ')
+          ..write('versaoParser: $versaoParser, ')
+          ..write('status: $status, ')
+          ..write('erro: $erro, ')
+          ..write('pedidoId: $pedidoId')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class Clientes extends Table with TableInfo<Clientes, ClientesData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -657,8 +2493,26 @@ class Clientes extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  ClientesData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ClientesData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      nome: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nome'],
+      )!,
+      telefone: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}telefone'],
+      ),
+      criadoEm: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}criado_em'],
+      )!,
+    );
   }
 
   @override
@@ -670,7 +2524,182 @@ class Clientes extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class Vendas extends Table with TableInfo {
+class ClientesData extends DataClass implements Insertable<ClientesData> {
+  final int id;
+  final String nome;
+  final String? telefone;
+  final int criadoEm;
+  const ClientesData({
+    required this.id,
+    required this.nome,
+    this.telefone,
+    required this.criadoEm,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['nome'] = Variable<String>(nome);
+    if (!nullToAbsent || telefone != null) {
+      map['telefone'] = Variable<String>(telefone);
+    }
+    map['criado_em'] = Variable<int>(criadoEm);
+    return map;
+  }
+
+  ClientesCompanion toCompanion(bool nullToAbsent) {
+    return ClientesCompanion(
+      id: Value(id),
+      nome: Value(nome),
+      telefone: telefone == null && nullToAbsent
+          ? const Value.absent()
+          : Value(telefone),
+      criadoEm: Value(criadoEm),
+    );
+  }
+
+  factory ClientesData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ClientesData(
+      id: serializer.fromJson<int>(json['id']),
+      nome: serializer.fromJson<String>(json['nome']),
+      telefone: serializer.fromJson<String?>(json['telefone']),
+      criadoEm: serializer.fromJson<int>(json['criadoEm']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'nome': serializer.toJson<String>(nome),
+      'telefone': serializer.toJson<String?>(telefone),
+      'criadoEm': serializer.toJson<int>(criadoEm),
+    };
+  }
+
+  ClientesData copyWith({
+    int? id,
+    String? nome,
+    Value<String?> telefone = const Value.absent(),
+    int? criadoEm,
+  }) => ClientesData(
+    id: id ?? this.id,
+    nome: nome ?? this.nome,
+    telefone: telefone.present ? telefone.value : this.telefone,
+    criadoEm: criadoEm ?? this.criadoEm,
+  );
+  ClientesData copyWithCompanion(ClientesCompanion data) {
+    return ClientesData(
+      id: data.id.present ? data.id.value : this.id,
+      nome: data.nome.present ? data.nome.value : this.nome,
+      telefone: data.telefone.present ? data.telefone.value : this.telefone,
+      criadoEm: data.criadoEm.present ? data.criadoEm.value : this.criadoEm,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ClientesData(')
+          ..write('id: $id, ')
+          ..write('nome: $nome, ')
+          ..write('telefone: $telefone, ')
+          ..write('criadoEm: $criadoEm')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, nome, telefone, criadoEm);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ClientesData &&
+          other.id == this.id &&
+          other.nome == this.nome &&
+          other.telefone == this.telefone &&
+          other.criadoEm == this.criadoEm);
+}
+
+class ClientesCompanion extends UpdateCompanion<ClientesData> {
+  final Value<int> id;
+  final Value<String> nome;
+  final Value<String?> telefone;
+  final Value<int> criadoEm;
+  const ClientesCompanion({
+    this.id = const Value.absent(),
+    this.nome = const Value.absent(),
+    this.telefone = const Value.absent(),
+    this.criadoEm = const Value.absent(),
+  });
+  ClientesCompanion.insert({
+    this.id = const Value.absent(),
+    required String nome,
+    this.telefone = const Value.absent(),
+    this.criadoEm = const Value.absent(),
+  }) : nome = Value(nome);
+  static Insertable<ClientesData> custom({
+    Expression<int>? id,
+    Expression<String>? nome,
+    Expression<String>? telefone,
+    Expression<int>? criadoEm,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (nome != null) 'nome': nome,
+      if (telefone != null) 'telefone': telefone,
+      if (criadoEm != null) 'criado_em': criadoEm,
+    });
+  }
+
+  ClientesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? nome,
+    Value<String?>? telefone,
+    Value<int>? criadoEm,
+  }) {
+    return ClientesCompanion(
+      id: id ?? this.id,
+      nome: nome ?? this.nome,
+      telefone: telefone ?? this.telefone,
+      criadoEm: criadoEm ?? this.criadoEm,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (nome.present) {
+      map['nome'] = Variable<String>(nome.value);
+    }
+    if (telefone.present) {
+      map['telefone'] = Variable<String>(telefone.value);
+    }
+    if (criadoEm.present) {
+      map['criado_em'] = Variable<int>(criadoEm.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ClientesCompanion(')
+          ..write('id: $id, ')
+          ..write('nome: $nome, ')
+          ..write('telefone: $telefone, ')
+          ..write('criadoEm: $criadoEm')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class Vendas extends Table with TableInfo<Vendas, VendasData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -732,8 +2761,30 @@ class Vendas extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  VendasData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return VendasData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      clienteId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cliente_id'],
+      ),
+      data: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}data'],
+      )!,
+      total: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total'],
+      )!,
+      observacao: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}observacao'],
+      ),
+    );
   }
 
   @override
@@ -745,7 +2796,211 @@ class Vendas extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class ItensVenda extends Table with TableInfo {
+class VendasData extends DataClass implements Insertable<VendasData> {
+  final int id;
+  final int? clienteId;
+  final int data;
+  final int total;
+  final String? observacao;
+  const VendasData({
+    required this.id,
+    this.clienteId,
+    required this.data,
+    required this.total,
+    this.observacao,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    if (!nullToAbsent || clienteId != null) {
+      map['cliente_id'] = Variable<int>(clienteId);
+    }
+    map['data'] = Variable<int>(data);
+    map['total'] = Variable<int>(total);
+    if (!nullToAbsent || observacao != null) {
+      map['observacao'] = Variable<String>(observacao);
+    }
+    return map;
+  }
+
+  VendasCompanion toCompanion(bool nullToAbsent) {
+    return VendasCompanion(
+      id: Value(id),
+      clienteId: clienteId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(clienteId),
+      data: Value(data),
+      total: Value(total),
+      observacao: observacao == null && nullToAbsent
+          ? const Value.absent()
+          : Value(observacao),
+    );
+  }
+
+  factory VendasData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return VendasData(
+      id: serializer.fromJson<int>(json['id']),
+      clienteId: serializer.fromJson<int?>(json['clienteId']),
+      data: serializer.fromJson<int>(json['data']),
+      total: serializer.fromJson<int>(json['total']),
+      observacao: serializer.fromJson<String?>(json['observacao']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'clienteId': serializer.toJson<int?>(clienteId),
+      'data': serializer.toJson<int>(data),
+      'total': serializer.toJson<int>(total),
+      'observacao': serializer.toJson<String?>(observacao),
+    };
+  }
+
+  VendasData copyWith({
+    int? id,
+    Value<int?> clienteId = const Value.absent(),
+    int? data,
+    int? total,
+    Value<String?> observacao = const Value.absent(),
+  }) => VendasData(
+    id: id ?? this.id,
+    clienteId: clienteId.present ? clienteId.value : this.clienteId,
+    data: data ?? this.data,
+    total: total ?? this.total,
+    observacao: observacao.present ? observacao.value : this.observacao,
+  );
+  VendasData copyWithCompanion(VendasCompanion data) {
+    return VendasData(
+      id: data.id.present ? data.id.value : this.id,
+      clienteId: data.clienteId.present ? data.clienteId.value : this.clienteId,
+      data: data.data.present ? data.data.value : this.data,
+      total: data.total.present ? data.total.value : this.total,
+      observacao: data.observacao.present
+          ? data.observacao.value
+          : this.observacao,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('VendasData(')
+          ..write('id: $id, ')
+          ..write('clienteId: $clienteId, ')
+          ..write('data: $data, ')
+          ..write('total: $total, ')
+          ..write('observacao: $observacao')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, clienteId, data, total, observacao);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is VendasData &&
+          other.id == this.id &&
+          other.clienteId == this.clienteId &&
+          other.data == this.data &&
+          other.total == this.total &&
+          other.observacao == this.observacao);
+}
+
+class VendasCompanion extends UpdateCompanion<VendasData> {
+  final Value<int> id;
+  final Value<int?> clienteId;
+  final Value<int> data;
+  final Value<int> total;
+  final Value<String?> observacao;
+  const VendasCompanion({
+    this.id = const Value.absent(),
+    this.clienteId = const Value.absent(),
+    this.data = const Value.absent(),
+    this.total = const Value.absent(),
+    this.observacao = const Value.absent(),
+  });
+  VendasCompanion.insert({
+    this.id = const Value.absent(),
+    this.clienteId = const Value.absent(),
+    required int data,
+    required int total,
+    this.observacao = const Value.absent(),
+  }) : data = Value(data),
+       total = Value(total);
+  static Insertable<VendasData> custom({
+    Expression<int>? id,
+    Expression<int>? clienteId,
+    Expression<int>? data,
+    Expression<int>? total,
+    Expression<String>? observacao,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (clienteId != null) 'cliente_id': clienteId,
+      if (data != null) 'data': data,
+      if (total != null) 'total': total,
+      if (observacao != null) 'observacao': observacao,
+    });
+  }
+
+  VendasCompanion copyWith({
+    Value<int>? id,
+    Value<int?>? clienteId,
+    Value<int>? data,
+    Value<int>? total,
+    Value<String?>? observacao,
+  }) {
+    return VendasCompanion(
+      id: id ?? this.id,
+      clienteId: clienteId ?? this.clienteId,
+      data: data ?? this.data,
+      total: total ?? this.total,
+      observacao: observacao ?? this.observacao,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (clienteId.present) {
+      map['cliente_id'] = Variable<int>(clienteId.value);
+    }
+    if (data.present) {
+      map['data'] = Variable<int>(data.value);
+    }
+    if (total.present) {
+      map['total'] = Variable<int>(total.value);
+    }
+    if (observacao.present) {
+      map['observacao'] = Variable<String>(observacao.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('VendasCompanion(')
+          ..write('id: $id, ')
+          ..write('clienteId: $clienteId, ')
+          ..write('data: $data, ')
+          ..write('total: $total, ')
+          ..write('observacao: $observacao')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class ItensVenda extends Table with TableInfo<ItensVenda, ItensVendaData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -816,8 +3071,34 @@ class ItensVenda extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  ItensVendaData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ItensVendaData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      vendaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}venda_id'],
+      )!,
+      produtoId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}produto_id'],
+      ),
+      descricao: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}descricao'],
+      )!,
+      quantidade: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}quantidade'],
+      )!,
+      precoUnitario: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}preco_unitario'],
+      )!,
+    );
   }
 
   @override
@@ -829,7 +3110,234 @@ class ItensVenda extends Table with TableInfo {
   bool get dontWriteConstraints => true;
 }
 
-class Pagamentos extends Table with TableInfo {
+class ItensVendaData extends DataClass implements Insertable<ItensVendaData> {
+  final int id;
+  final int vendaId;
+  final int? produtoId;
+  final String descricao;
+  final int quantidade;
+  final int precoUnitario;
+  const ItensVendaData({
+    required this.id,
+    required this.vendaId,
+    this.produtoId,
+    required this.descricao,
+    required this.quantidade,
+    required this.precoUnitario,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['venda_id'] = Variable<int>(vendaId);
+    if (!nullToAbsent || produtoId != null) {
+      map['produto_id'] = Variable<int>(produtoId);
+    }
+    map['descricao'] = Variable<String>(descricao);
+    map['quantidade'] = Variable<int>(quantidade);
+    map['preco_unitario'] = Variable<int>(precoUnitario);
+    return map;
+  }
+
+  ItensVendaCompanion toCompanion(bool nullToAbsent) {
+    return ItensVendaCompanion(
+      id: Value(id),
+      vendaId: Value(vendaId),
+      produtoId: produtoId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(produtoId),
+      descricao: Value(descricao),
+      quantidade: Value(quantidade),
+      precoUnitario: Value(precoUnitario),
+    );
+  }
+
+  factory ItensVendaData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ItensVendaData(
+      id: serializer.fromJson<int>(json['id']),
+      vendaId: serializer.fromJson<int>(json['vendaId']),
+      produtoId: serializer.fromJson<int?>(json['produtoId']),
+      descricao: serializer.fromJson<String>(json['descricao']),
+      quantidade: serializer.fromJson<int>(json['quantidade']),
+      precoUnitario: serializer.fromJson<int>(json['precoUnitario']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'vendaId': serializer.toJson<int>(vendaId),
+      'produtoId': serializer.toJson<int?>(produtoId),
+      'descricao': serializer.toJson<String>(descricao),
+      'quantidade': serializer.toJson<int>(quantidade),
+      'precoUnitario': serializer.toJson<int>(precoUnitario),
+    };
+  }
+
+  ItensVendaData copyWith({
+    int? id,
+    int? vendaId,
+    Value<int?> produtoId = const Value.absent(),
+    String? descricao,
+    int? quantidade,
+    int? precoUnitario,
+  }) => ItensVendaData(
+    id: id ?? this.id,
+    vendaId: vendaId ?? this.vendaId,
+    produtoId: produtoId.present ? produtoId.value : this.produtoId,
+    descricao: descricao ?? this.descricao,
+    quantidade: quantidade ?? this.quantidade,
+    precoUnitario: precoUnitario ?? this.precoUnitario,
+  );
+  ItensVendaData copyWithCompanion(ItensVendaCompanion data) {
+    return ItensVendaData(
+      id: data.id.present ? data.id.value : this.id,
+      vendaId: data.vendaId.present ? data.vendaId.value : this.vendaId,
+      produtoId: data.produtoId.present ? data.produtoId.value : this.produtoId,
+      descricao: data.descricao.present ? data.descricao.value : this.descricao,
+      quantidade: data.quantidade.present
+          ? data.quantidade.value
+          : this.quantidade,
+      precoUnitario: data.precoUnitario.present
+          ? data.precoUnitario.value
+          : this.precoUnitario,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ItensVendaData(')
+          ..write('id: $id, ')
+          ..write('vendaId: $vendaId, ')
+          ..write('produtoId: $produtoId, ')
+          ..write('descricao: $descricao, ')
+          ..write('quantidade: $quantidade, ')
+          ..write('precoUnitario: $precoUnitario')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, vendaId, produtoId, descricao, quantidade, precoUnitario);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ItensVendaData &&
+          other.id == this.id &&
+          other.vendaId == this.vendaId &&
+          other.produtoId == this.produtoId &&
+          other.descricao == this.descricao &&
+          other.quantidade == this.quantidade &&
+          other.precoUnitario == this.precoUnitario);
+}
+
+class ItensVendaCompanion extends UpdateCompanion<ItensVendaData> {
+  final Value<int> id;
+  final Value<int> vendaId;
+  final Value<int?> produtoId;
+  final Value<String> descricao;
+  final Value<int> quantidade;
+  final Value<int> precoUnitario;
+  const ItensVendaCompanion({
+    this.id = const Value.absent(),
+    this.vendaId = const Value.absent(),
+    this.produtoId = const Value.absent(),
+    this.descricao = const Value.absent(),
+    this.quantidade = const Value.absent(),
+    this.precoUnitario = const Value.absent(),
+  });
+  ItensVendaCompanion.insert({
+    this.id = const Value.absent(),
+    required int vendaId,
+    this.produtoId = const Value.absent(),
+    required String descricao,
+    required int quantidade,
+    required int precoUnitario,
+  }) : vendaId = Value(vendaId),
+       descricao = Value(descricao),
+       quantidade = Value(quantidade),
+       precoUnitario = Value(precoUnitario);
+  static Insertable<ItensVendaData> custom({
+    Expression<int>? id,
+    Expression<int>? vendaId,
+    Expression<int>? produtoId,
+    Expression<String>? descricao,
+    Expression<int>? quantidade,
+    Expression<int>? precoUnitario,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (vendaId != null) 'venda_id': vendaId,
+      if (produtoId != null) 'produto_id': produtoId,
+      if (descricao != null) 'descricao': descricao,
+      if (quantidade != null) 'quantidade': quantidade,
+      if (precoUnitario != null) 'preco_unitario': precoUnitario,
+    });
+  }
+
+  ItensVendaCompanion copyWith({
+    Value<int>? id,
+    Value<int>? vendaId,
+    Value<int?>? produtoId,
+    Value<String>? descricao,
+    Value<int>? quantidade,
+    Value<int>? precoUnitario,
+  }) {
+    return ItensVendaCompanion(
+      id: id ?? this.id,
+      vendaId: vendaId ?? this.vendaId,
+      produtoId: produtoId ?? this.produtoId,
+      descricao: descricao ?? this.descricao,
+      quantidade: quantidade ?? this.quantidade,
+      precoUnitario: precoUnitario ?? this.precoUnitario,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (vendaId.present) {
+      map['venda_id'] = Variable<int>(vendaId.value);
+    }
+    if (produtoId.present) {
+      map['produto_id'] = Variable<int>(produtoId.value);
+    }
+    if (descricao.present) {
+      map['descricao'] = Variable<String>(descricao.value);
+    }
+    if (quantidade.present) {
+      map['quantidade'] = Variable<int>(quantidade.value);
+    }
+    if (precoUnitario.present) {
+      map['preco_unitario'] = Variable<int>(precoUnitario.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ItensVendaCompanion(')
+          ..write('id: $id, ')
+          ..write('vendaId: $vendaId, ')
+          ..write('produtoId: $produtoId, ')
+          ..write('descricao: $descricao, ')
+          ..write('quantidade: $quantidade, ')
+          ..write('precoUnitario: $precoUnitario')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class Pagamentos extends Table with TableInfo<Pagamentos, PagamentosData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -885,8 +3393,30 @@ class Pagamentos extends Table with TableInfo {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Never map(Map<String, dynamic> data, {String? tablePrefix}) {
-    throw UnsupportedError('TableInfo.map in schema verification code');
+  PagamentosData map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PagamentosData(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      vendaId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}venda_id'],
+      )!,
+      data: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}data'],
+      )!,
+      valor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}valor'],
+      )!,
+      forma: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}forma'],
+      ),
+    );
   }
 
   @override
@@ -896,6 +3426,205 @@ class Pagamentos extends Table with TableInfo {
 
   @override
   bool get dontWriteConstraints => true;
+}
+
+class PagamentosData extends DataClass implements Insertable<PagamentosData> {
+  final int id;
+  final int vendaId;
+  final int data;
+  final int valor;
+  final String? forma;
+  const PagamentosData({
+    required this.id,
+    required this.vendaId,
+    required this.data,
+    required this.valor,
+    this.forma,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['venda_id'] = Variable<int>(vendaId);
+    map['data'] = Variable<int>(data);
+    map['valor'] = Variable<int>(valor);
+    if (!nullToAbsent || forma != null) {
+      map['forma'] = Variable<String>(forma);
+    }
+    return map;
+  }
+
+  PagamentosCompanion toCompanion(bool nullToAbsent) {
+    return PagamentosCompanion(
+      id: Value(id),
+      vendaId: Value(vendaId),
+      data: Value(data),
+      valor: Value(valor),
+      forma: forma == null && nullToAbsent
+          ? const Value.absent()
+          : Value(forma),
+    );
+  }
+
+  factory PagamentosData.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PagamentosData(
+      id: serializer.fromJson<int>(json['id']),
+      vendaId: serializer.fromJson<int>(json['vendaId']),
+      data: serializer.fromJson<int>(json['data']),
+      valor: serializer.fromJson<int>(json['valor']),
+      forma: serializer.fromJson<String?>(json['forma']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'vendaId': serializer.toJson<int>(vendaId),
+      'data': serializer.toJson<int>(data),
+      'valor': serializer.toJson<int>(valor),
+      'forma': serializer.toJson<String?>(forma),
+    };
+  }
+
+  PagamentosData copyWith({
+    int? id,
+    int? vendaId,
+    int? data,
+    int? valor,
+    Value<String?> forma = const Value.absent(),
+  }) => PagamentosData(
+    id: id ?? this.id,
+    vendaId: vendaId ?? this.vendaId,
+    data: data ?? this.data,
+    valor: valor ?? this.valor,
+    forma: forma.present ? forma.value : this.forma,
+  );
+  PagamentosData copyWithCompanion(PagamentosCompanion data) {
+    return PagamentosData(
+      id: data.id.present ? data.id.value : this.id,
+      vendaId: data.vendaId.present ? data.vendaId.value : this.vendaId,
+      data: data.data.present ? data.data.value : this.data,
+      valor: data.valor.present ? data.valor.value : this.valor,
+      forma: data.forma.present ? data.forma.value : this.forma,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PagamentosData(')
+          ..write('id: $id, ')
+          ..write('vendaId: $vendaId, ')
+          ..write('data: $data, ')
+          ..write('valor: $valor, ')
+          ..write('forma: $forma')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, vendaId, data, valor, forma);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PagamentosData &&
+          other.id == this.id &&
+          other.vendaId == this.vendaId &&
+          other.data == this.data &&
+          other.valor == this.valor &&
+          other.forma == this.forma);
+}
+
+class PagamentosCompanion extends UpdateCompanion<PagamentosData> {
+  final Value<int> id;
+  final Value<int> vendaId;
+  final Value<int> data;
+  final Value<int> valor;
+  final Value<String?> forma;
+  const PagamentosCompanion({
+    this.id = const Value.absent(),
+    this.vendaId = const Value.absent(),
+    this.data = const Value.absent(),
+    this.valor = const Value.absent(),
+    this.forma = const Value.absent(),
+  });
+  PagamentosCompanion.insert({
+    this.id = const Value.absent(),
+    required int vendaId,
+    required int data,
+    required int valor,
+    this.forma = const Value.absent(),
+  }) : vendaId = Value(vendaId),
+       data = Value(data),
+       valor = Value(valor);
+  static Insertable<PagamentosData> custom({
+    Expression<int>? id,
+    Expression<int>? vendaId,
+    Expression<int>? data,
+    Expression<int>? valor,
+    Expression<String>? forma,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (vendaId != null) 'venda_id': vendaId,
+      if (data != null) 'data': data,
+      if (valor != null) 'valor': valor,
+      if (forma != null) 'forma': forma,
+    });
+  }
+
+  PagamentosCompanion copyWith({
+    Value<int>? id,
+    Value<int>? vendaId,
+    Value<int>? data,
+    Value<int>? valor,
+    Value<String?>? forma,
+  }) {
+    return PagamentosCompanion(
+      id: id ?? this.id,
+      vendaId: vendaId ?? this.vendaId,
+      data: data ?? this.data,
+      valor: valor ?? this.valor,
+      forma: forma ?? this.forma,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (vendaId.present) {
+      map['venda_id'] = Variable<int>(vendaId.value);
+    }
+    if (data.present) {
+      map['data'] = Variable<int>(data.value);
+    }
+    if (valor.present) {
+      map['valor'] = Variable<int>(valor.value);
+    }
+    if (forma.present) {
+      map['forma'] = Variable<String>(forma.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PagamentosCompanion(')
+          ..write('id: $id, ')
+          ..write('vendaId: $vendaId, ')
+          ..write('data: $data, ')
+          ..write('valor: $valor, ')
+          ..write('forma: $forma')
+          ..write(')'))
+        .toString();
+  }
 }
 
 class DatabaseAtV1 extends GeneratedDatabase {

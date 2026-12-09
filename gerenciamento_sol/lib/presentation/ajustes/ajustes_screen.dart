@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/formatos.dart';
 import '../../data/backup.dart';
+import '../../data/emana_pay.dart';
+import '../../ingestion/relatorio_emana_pay.dart';
 import '../../providers.dart';
 import '../comum/campos.dart';
 import '../contas/contas_screen.dart';
@@ -98,6 +100,58 @@ class _AjustesScreenState extends ConsumerState<AjustesScreen> {
     Navigator.of(context).popUntil((r) => r.isFirst);
   }
 
+  Future<void> _importarEmanaPay() async {
+    final bytes = await ref.read(escolherPlanilhaProvider)();
+    if (bytes == null || !mounted) return;
+    final List<LinhaEmanaPay> linhas;
+    try {
+      linhas = lerRelatorioEmanaPay(bytes);
+    } on RelatorioInvalido catch (e) {
+      await _mostrar('Não dá para importar', e.motivo);
+      return;
+    }
+    setState(() => _ocupado = true);
+    final ResultadoEmanaPay r;
+    try {
+      r = await ref.read(bancoProvider).importarEmanaPay(linhas);
+    } finally {
+      if (mounted) setState(() => _ocupado = false);
+    }
+    if (!mounted) return;
+    final pedidos = r.comEmail + r.semEmail;
+    await _mostrar(
+      'Relatório importado',
+      [
+        if (r.desde != null)
+          'De ${dataCurta(r.desde!)} a ${dataCurta(r.ate!)}: $pedidos '
+              '${pedidos == 1 ? 'pedido' : 'pedidos'}.',
+        if (r.comEmail > 0)
+          '${r.comEmail} já ${r.comEmail == 1 ? 'estava' : 'estavam'} no app '
+              'pelos e-mails.',
+        if (r.semEmail > 0)
+          '${r.semEmail} ${r.semEmail == 1 ? 'entrou' : 'entraram'} agora, '
+              'sem os produtos.',
+        'Comissão que caiu na conta: ${reais(r.comissao)}.',
+        if (r.cancelados > 0)
+          '${r.cancelados} ${r.cancelados == 1 ? 'cancelado não conta' : 'cancelados não contam'}.',
+      ].join('\n\n'),
+    );
+  }
+
+  Future<void> _mostrar(String titulo, String texto) => showDialog<void>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(titulo),
+      content: Text(texto, style: textoGrande),
+      actions: [
+        FilledButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: const Text('Entendi'),
+        ),
+      ],
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final ultima = ref.watch(ultimaCopiaProvider).valueOrNull;
@@ -153,6 +207,23 @@ class _AjustesScreenState extends ConsumerState<AjustesScreen> {
             onPressed: _ocupado ? null : _restaurar,
             icon: const Icon(Icons.restore),
             label: const Text('Restaurar uma cópia'),
+          ),
+          const SizedBox(height: 32),
+          Text('Emana Pay', style: titulo),
+          const SizedBox(height: 8),
+          const Text(
+            'Todo mês, no app Emana Pay, use "Exportar Vendas" com "Mês '
+            'anterior" e "Todos", abra o e-mail que chegar e escolha o arquivo '
+            'aqui. Assim entram os pedidos que não vieram por e-mail e a '
+            'comissão que caiu de verdade.',
+            style: TextStyle(fontSize: 16),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            style: botaoGrandeContorno,
+            onPressed: _ocupado ? null : _importarEmanaPay,
+            icon: const Icon(Icons.upload_file),
+            label: const Text('Importar relatório do Emana Pay'),
           ),
           if (_ocupado) ...[
             const SizedBox(height: 16),

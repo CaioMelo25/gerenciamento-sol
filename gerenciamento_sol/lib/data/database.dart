@@ -3,6 +3,7 @@ import 'package:drift_flutter/drift_flutter.dart';
 
 import '../ingestion/pedido_extraido.dart';
 import 'categorias_padrao.dart';
+import 'database.steps.dart';
 import 'tabelas.dart';
 
 export 'tabelas.dart';
@@ -25,6 +26,7 @@ part 'database.g.dart';
     Vendas,
     ItensVenda,
     Pagamentos,
+    PedidosEmanaPay,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -33,13 +35,20 @@ class AppDatabase extends _$AppDatabase {
     : super(executor ?? driftDatabase(name: 'gerenciamento_sol'));
 
   /// Subir a cada mudança de esquema (ver regras em tabelas.dart).
+  static const versaoDoEsquema = 2;
+
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => versaoDoEsquema;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
-    // Versão 1 é a primeira: ainda não há passos de atualização.
+    onUpgrade: stepByStep(
+      // v2: pedidos do relatório do Emana Pay.
+      from1To2: (m, schema) async {
+        await m.createTable(schema.pedidosEmanaPay);
+      },
+    ),
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
       await _garantirCategoriasPadrao();

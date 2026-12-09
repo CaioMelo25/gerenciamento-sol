@@ -53,4 +53,34 @@ void main() {
       }
     },
   );
+
+  test(
+    'v1 → v2: pedidos, vendas e fiado continuam; chega a tabela do Emana Pay',
+    () async {
+      final esquema = await verificador.schemaAt(1);
+      esquema.rawDatabase
+        ..execute(
+          "INSERT INTO clientes (nome, criado_em) VALUES ('Fulana', 1764000000)",
+        )
+        ..execute(
+          'INSERT INTO vendas (cliente_id, data, total) VALUES (1, 1764000000, 5000)',
+        )
+        ..execute(
+          'INSERT INTO pagamentos (venda_id, data, valor) VALUES (1, 1764000000, 2000)',
+        )
+        ..execute(
+          "INSERT INTO pedidos_compra (data, modelo, consultoria, total, cashback, "
+          "impressao_digital, status, avisos) "
+          "VALUES (1764000000, 'cf', 4265, 16384, 2167, 'x', 'ok', '')",
+        );
+      final db = AppDatabase(esquema.newConnection());
+      await verificador.migrateAndValidate(db, 2);
+
+      expect((await db.select(db.pedidosCompra).getSingle()).consultoria, 4265);
+      expect((await db.select(db.vendas).getSingle()).total, 5000);
+      expect((await db.select(db.pagamentos).getSingle()).valor, 2000);
+      expect(await db.select(db.pedidosEmanaPay).get(), isEmpty);
+      await db.close();
+    },
+  );
 }
