@@ -10,12 +10,13 @@ Plano completo e fases: `docs/PLANO.md`. Trabalhar uma fase por vez.
 
 - `gerenciamento_sol/` — app Flutter (Riverpod 2, Drift/SQLite, fl_chart, intl).
   - `lib/data/` — banco Drift: `tabelas.dart` (esquema), `database.dart`, e as extensões
-    `compras.dart`, `vendas.dart`, `resumo.dart`. Esquemas salvos em `drift_schemas/`.
+    `compras.dart`, `vendas.dart` (vendas, fiado, pagamentos), `resumo.dart`, `contas.dart`, `revisao.dart`. Esquemas salvos em `drift_schemas/`.
   - `lib/core/datas.dart` — mês e dia sempre no fuso de Brasília.
   - `lib/ingestion/` — parser dos e-mails, validação, categorizador, deduplicação,
     `importador.dart` (.eml → banco, reprocessar), `caixa_de_email.dart` (IMAP do Gmail),
     `cofre_senhas.dart` (senhas de app no armazenamento seguro) e `sincronizador.dart`.
-  - `lib/presentation/` — telas (`contas/`, `revisao/`, `home/`...). Providers em `lib/providers.dart`. `lib/core/constants.dart` — cores das categorias.
+  - `lib/presentation/` — telas (`contas/`, `revisao/`, `vendas/`, `clientes/`, `home/`...);
+    `comum/campos.dart` tem o campo de valor, a escolha da forma de pagamento e o diálogo de receber. Providers em `lib/providers.dart`. `lib/core/constants.dart` — cores das categorias.
   - `test/fixtures/emails/` — e-mails de teste **anonimizados** + `*.esperado.json`.
 - `tools/` — scripts Python (só biblioteca padrão) para baixar, anonimizar e gerar o esperado dos e-mails.
   `tools/hooks/pre-commit` bloqueia dados pessoais (ativar: `git config core.hooksPath tools/hooks`).
@@ -53,6 +54,8 @@ flutter build apk --release --split-per-abi                 # APK: build/app/out
 ## Regras
 
 - Dinheiro sempre em **centavos (int)**, nunca `double`.
+  Valor digitado por ela: `lerReais` (`lib/core/formatos.dart`); `centavos()` de `money.dart` é só
+  para os e-mails (lá "15,5" viraria R$ 155).
 - O repositório é **público**: e-mail real, nome, endereço, telefone ou senha nunca entram no git.
   Fixtures só depois de anonimizadas.
 - Mudança no parser começa por um e-mail de teste (fixture) com o JSON esperado conferido

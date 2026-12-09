@@ -30,7 +30,8 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Controle Financeiro'), findsOneWidget);
+    expect(find.text('Início'), findsOneWidget);
+    expect(find.text('Nova venda'), findsOneWidget);
     expect(find.text('Saldo do Mês'), findsOneWidget);
     expect(
       find.text('Cadastre o e-mail da Natura para importar as compras'),

@@ -7,13 +7,13 @@ import '../../data/compras.dart';
 import '../../data/revisao.dart';
 import '../../ingestion/html_texto.dart';
 import '../../ingestion/importador.dart';
-import '../../ingestion/money.dart';
 import '../../providers.dart';
+import '../comum/campos.dart';
 
 /// Avisos do parser em palavras simples.
 String avisoParaLer(String aviso) => switch (aviso) {
   'pago com cashback, mas o e-mail não informa o valor usado' =>
-    'O e-mail não diz quanto de cashback foi usado. Veja no app da Natura.',
+    'O e-mail não diz quanto de cashback foi usado.',
   'total não fecha com itens − desconto + frete' =>
     'O total do e-mail não bate com a soma dos produtos.',
   'soma dos itens difere do subtotal' =>
@@ -106,14 +106,18 @@ class _RevisarPedidoScreenState extends ConsumerState<RevisarPedidoScreen> {
   }
 
   Future<void> _conferir() async {
-    int? cashback;
-    if (_cashback.text.trim().isNotEmpty) {
-      try {
-        cashback = centavos(_cashback.text);
-      } on FormatException {
-        setState(() => _erroCashback = 'Valor inválido. Exemplo: 21,67');
-        return;
-      }
+    final cashback = lerReais(_cashback.text);
+    if (_cashback.text.trim().isNotEmpty && cashback == null) {
+      setState(() => _erroCashback = 'Valor inválido. Exemplo: 21,67');
+      return;
+    }
+    final total = (await _pedido).pedido.total;
+    if (cashback != null && total != null && cashback > total) {
+      setState(
+        () => _erroCashback =
+            'O cashback não pode passar do total (${reais(total)}).',
+      );
+      return;
     }
     await ref
         .read(bancoProvider)
@@ -192,6 +196,31 @@ class _RevisarPedidoScreenState extends ConsumerState<RevisarPedidoScreen> {
                   ),
                 ),
               ),
+              if (_faltaCashback(pedido.avisos)) ...[
+                const SizedBox(height: 16),
+                CampoValor(
+                  controller: _cashback,
+                  rotulo: 'Cashback usado neste pedido',
+                  ajuda:
+                      'Veja no app da Natura: Meus pedidos > pedido de '
+                      '${dataCurta(pedido.data)}. Depois toque em "Está certo".',
+                  erro: _erroCashback,
+                ),
+                if (pedido.total != null)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton(
+                      onPressed: () => setState(() {
+                        _cashback.text = reaisSemSimbolo(pedido.total!);
+                        _erroCashback = null;
+                      }),
+                      child: Text(
+                        'Foi tudo com cashback (${reais(pedido.total!)})',
+                        style: const TextStyle(fontSize: 16),
+                      ),
+                    ),
+                  ),
+              ],
               const SizedBox(height: 12),
               for (final (rotulo, v) in [
                 ('Subtotal', valor(pedido.subtotal)),
@@ -230,22 +259,6 @@ class _RevisarPedidoScreenState extends ConsumerState<RevisarPedidoScreen> {
                 ),
               _EmailOriginal(pedidoId: widget.pedidoId),
               const Divider(height: 32),
-              if (_faltaCashback(pedido.avisos)) ...[
-                TextField(
-                  controller: _cashback,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  style: texto,
-                  decoration: InputDecoration(
-                    labelText: 'Cashback usado neste pedido (R\$)',
-                    helperText: 'No app da Natura: Meus pedidos > este pedido',
-                    errorText: _erroCashback,
-                    border: const OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: 16),
-              ],
               FilledButton(
                 style: FilledButton.styleFrom(
                   minimumSize: const Size.fromHeight(56),

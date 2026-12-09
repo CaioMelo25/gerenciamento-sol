@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gerenciamento_sol/core/formatos.dart';
 import 'package:gerenciamento_sol/data/compras.dart';
 import 'package:gerenciamento_sol/data/contas.dart';
 import 'package:gerenciamento_sol/data/database.dart';
@@ -13,6 +14,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/banco_de_teste.dart';
 import '../ingestion/falsos.dart';
+import 'rolar.dart';
 
 void main() {
   setUpAll(() => initializeDateFormatting('pt_BR', null));
@@ -63,7 +65,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(AdicionarContaScreen), findsNothing);
-    expect(find.text('conta1@example.com'), findsOneWidget);
+    expect(find.text(emailQuebravel('conta1@example.com')), findsOneWidget);
     expect(find.textContaining('pedidos novos'), findsOneWidget);
     expect(await db.select(db.pedidosCompra).get(), isNotEmpty);
   });
@@ -81,20 +83,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Revisar pedido'), findsOneWidget);
 
-    final lista = find
-        .byType(Scrollable)
-        .last; // a tela de revisão fica por baixo
-    await tester.scrollUntilVisible(
-      find.byType(TextField),
-      300,
-      scrollable: lista,
-    );
     await tester.enterText(find.byType(TextField), '15,00');
-    await tester.scrollUntilVisible(
-      find.text('Está certo'),
-      200,
-      scrollable: lista,
-    );
+    await rolarAte(tester, find.text('Está certo'));
     await tester.tap(find.text('Está certo'));
     await tester.pumpAndSettle();
 

@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:gerenciamento_sol/presentation/history/history_screen.dart';
 import 'package:gerenciamento_sol/presentation/reports/reports_screen.dart';
-import 'package:gerenciamento_sol/presentation/transactions/add_transaction_screen.dart';
 import 'package:gerenciamento_sol/providers.dart';
 import 'package:intl/intl.dart';
 import 'package:fl_chart/fl_chart.dart';
+import '../clientes/clientes_screen.dart';
 import '../contas/contas_screen.dart';
+import '../vendas/vendas_screen.dart';
 import '../reports/ranking_screen.dart';
 import 'faixa_de_avisos.dart';
 import '../../core/constants.dart';
@@ -28,10 +28,9 @@ class HomePage extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text(
-          'Controle Financeiro',
+          'Início',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
-        centerTitle: true,
         actions: [
           IconButton(
             icon: const Icon(Icons.mail_outline),
@@ -48,20 +47,22 @@ class HomePage extends ConsumerWidget {
             tooltip: 'Relatórios',
           ),
           IconButton(
-            icon: const Icon(Icons.history),
+            icon: const Icon(Icons.people_outline),
             onPressed: () => Navigator.of(
               context,
-            ).push(MaterialPageRoute(builder: (_) => const HistoryScreen())),
-            tooltip: 'Histórico',
+            ).push(MaterialPageRoute(builder: (_) => const ClientesScreen())),
+            tooltip: 'Clientes e fiado',
+          ),
+          IconButton(
+            icon: const Icon(Icons.receipt_long_outlined),
+            onPressed: () => Navigator.of(
+              context,
+            ).push(MaterialPageRoute(builder: (_) => const VendasScreen())),
+            tooltip: 'Vendas',
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => Navigator.of(
-          context,
-        ).push(MaterialPageRoute(builder: (_) => const AddTransactionScreen())),
-        child: const Icon(Icons.add),
-      ),
+      floatingActionButton: const BotaoNovaVenda(),
       body: Column(
         children: [
           const FaixaDeAvisos(),

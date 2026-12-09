@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'data/contas.dart';
 import 'data/database.dart';
 import 'data/revisao.dart';
+import 'data/vendas.dart';
 import 'ingestion/caixa_de_email.dart';
 import 'ingestion/cofre_senhas.dart';
 import 'ingestion/importador.dart';
@@ -107,3 +108,34 @@ final expenditureRankingProvider =
     >((ref, periodo) async {
       return const [];
     });
+
+// Vendas, clientes e fiado.
+
+final saldosClientesProvider = StreamProvider<List<SaldoCliente>>(
+  (ref) => ref.watch(bancoProvider).watchSaldosClientes(),
+);
+
+final clienteProvider = StreamProvider.autoDispose.family<Cliente, int>(
+  (ref, id) => ref.watch(bancoProvider).watchCliente(id),
+);
+
+/// Vendas de um cliente, ou todas (null).
+final vendasProvider = StreamProvider.autoDispose
+    .family<List<VendaResumo>, int?>(
+      (ref, clienteId) =>
+          ref.watch(bancoProvider).watchVendas(clienteId: clienteId),
+    );
+
+final vendaProvider = StreamProvider.autoDispose.family<VendaResumo?, int>(
+  (ref, id) => ref.watch(bancoProvider).watchVenda(id),
+);
+
+final itensDaVendaProvider = StreamProvider.autoDispose
+    .family<List<ItemVenda>, int>(
+      (ref, id) => ref.watch(bancoProvider).watchItensDaVenda(id),
+    );
+
+final pagamentosDaVendaProvider = StreamProvider.autoDispose
+    .family<List<Pagamento>, int>(
+      (ref, id) => ref.watch(bancoProvider).watchPagamentosDaVenda(id),
+    );

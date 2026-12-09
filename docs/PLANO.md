@@ -112,6 +112,14 @@ decifra; hoje o app só pede a senha de novo).
 - Clientes/Fiado: quem deve quanto, registrar pagamento com 1 toque.
 - Reaproveitar formulário e histórico da versão Drift (`git show 1ac4d13:gerenciamento_sol/lib/presentation/transactions/add_transaction_screen.dart` e `.../history/history_screen.dart`).
 
+**Feito (dez/2026):** Nova venda (valor, cliente opcional, "Pagou tudo / Pagou parte / Fiado",
+Dinheiro/PIX/Cartão, produtos opcionais escolhidos entre os já comprados com "Você pagou R$ X na
+Natura", soma vira o total, data e anotação). Fiado ou parcial exige cliente, que pode ser
+cadastrado na hora. Clientes e fiado: quem deve mais primeiro, total a receber, "Recebi um
+pagamento" quita as vendas mais antigas primeiro. Vendas: histórico por mês, detalhe com produtos e
+pagamentos, receber e apagar venda lançada por engano. Valor digitado aceita "15", "15,5",
+"1.234,56" e "15.50". Sem mudança de esquema (continua v1).
+
 ### Fase 5 — Início e relatórios
 - Início: Gastei / Vendi / Recebi / A receber do mês + Caixa. Reusar `_FilterCard`, `_DashboardCard` e os gráficos de pizza de `lib/presentation/home/home_screen.dart` e o ranking de `ranking_screen.dart`, agora lendo do Drift.
 - Lucro estimado, gastos por categoria e estoque estimado (comprado − vendido) quando as vendas tiverem itens.

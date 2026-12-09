@@ -86,7 +86,10 @@ class _CartaoConta extends ConsumerWidget {
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         leading: const Icon(Icons.mail_outline, size: 32),
-        title: Text(conta.endereco, style: const TextStyle(fontSize: 18)),
+        title: Text(
+          emailQuebravel(conta.endereco),
+          style: const TextStyle(fontSize: 18),
+        ),
         subtitle: Text(
           conta.ultimaSync == null
               ? 'Ainda não buscou pedidos'
@@ -149,11 +152,14 @@ class _ResultadoDaBusca extends StatelessWidget {
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 8),
-            for (final r in resultados)
+            // mesma ordem da lista de contas, logo abaixo
+            for (final r in [
+              ...resultados,
+            ]..sort((a, b) => a.endereco.compareTo(b.endereco)))
               Padding(
                 padding: const EdgeInsets.only(bottom: 6),
                 child: Text(
-                  '${r.endereco}: ${_texto(r)}',
+                  '${emailQuebravel(r.endereco)}: ${_texto(r)}',
                   style: TextStyle(
                     fontSize: 16,
                     color: r.ok ? null : cores.error,
